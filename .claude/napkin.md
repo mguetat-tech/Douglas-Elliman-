@@ -50,6 +50,24 @@
 8. **[2026-12-04] Format de sortie**
    Do instead: email = objet, corps, signature de la bonne marque (détails dans le skill `emails-clients-immo`) ; SMS/WhatsApp signé « Mathias » ; deux variantes seulement si l'approche est réellement discutable.
 
+## Avis de valeur
+1. **[2026-12-04] Chaque chiffre doit être sourcé, rien d'inventé**
+   Do instead: citer les sources (DVF, annonces, baromètres notaires) ; laisser `[à compléter]` pour toute surface ou caractéristique inconnue ; demander les infos manquantes en une seule fois.
+2. **[2026-12-04] Ce n'est pas une expertise**
+   Do instead: toujours mettre en pied « Avis de valeur établi à titre indicatif, ne constituant pas une expertise », avec date et signature de la bonne marque (détails dans le skill `avis-de-valeur`).
+3. **[2026-12-04] Calculs vérifiables, faits avec un outil**
+   Do instead: méthode par comparaison (4 à 8 comparables DVF des 24 derniers mois) avec pondérations explicites en % (étage, vue, état, exposition, extérieur, DPE, parking), présentée en tableau ; ne jamais calculer de tête.
+4. **[2026-12-04] Luxe alpin : DVF souvent pauvre ou trompeur**
+   Do instead: le signaler, s'appuyer davantage sur les annonces comparables prestige et demander à Mathias ses références de ventes récentes.
+5. **[2026-12-04] Synthèse lisible en 30 secondes, en tête de document**
+   Do instead: fourchette de valeur + prix de présentation conseillé (honoraires inclus) + prix net vendeur correspondant.
+6. **[2026-12-04] Registre selon la marque**
+   Do instead: Excellia = clair, pédagogique, rassurant ; Douglas Elliman = éditorial, discret, version EN si le vendeur n'est pas francophone.
+7. **[2026-12-04] Structure du document**
+   Do instead: Synthèse — Le bien — Le marché — Comparables — Calcul — Stratégie de commercialisation (dont intérêt du mandat exclusif) — Honoraires — Pied légal — Sources.
+8. **[2026-12-04] Signaler les points fragiles à Mathias, à part**
+   Do instead: lister séparément du document vendeur les hypothèses fragiles et les `[à compléter]`.
+
 ## User Directives
 1. **[2026-12-04] User is a luxury real-estate agency president & lifestyle consultant; communicates in French**
    Do instead: reply in French, with a professional, premium tone.

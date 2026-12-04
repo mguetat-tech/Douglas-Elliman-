@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne confie pas mon installation à quelqu'un que personne de mon cercle ne m'a recommandé, et l'argument phare, le golf, ne me concerne pas : je ne joue pas au golf. Le prix n'est pas le sujet.",
+  "objection": "Je ne connais pas ce conseiller ni son carnet d'adresses ; une offre construite autour du golf me dit qu'elle n'est pas pensée pour quelqu'un comme moi qui veut simplement bien vivre à l'année à Megève.",
+  "would_change_my_mind": "Qu'une amie proche déjà installée à Megève me dise qu'elle l'a utilisé et que les artisans et le personnel trouvés étaient vraiment fiables.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

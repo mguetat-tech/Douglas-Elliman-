@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Le chalet tourne déjà : ma conciergerie de Megève gère artisans, personnel et gardiennage, et mon assistante s'occupe des moniteurs et des inscriptions. Je ne m'installe pas, je suis là depuis des années, donc une offre de mise en route sur 12 mois ne me concerne pas.",
+  "objection": "Ça fait doublon avec ce que j'ai déjà, et je n'ai aucune envie de faire passer mes artisans et mon personnel par l'agence qui m'a vendu le bien. Le golf, ce n'est pas ce qui me manque.",
+  "would_change_my_mind": "Que ma conciergerie actuelle me lâche ou que j'achète un second bien à rénover entièrement, et alors seulement sur recommandation d'amis qui l'ont testé.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

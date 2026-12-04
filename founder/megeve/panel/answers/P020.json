@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Le chalet tourne déjà : mon family office et notre majordome gèrent les artisans, le personnel et le gardiennage depuis des années. Payer 15 000 € pour une \"installation\" alors que je ne suis là que six semaines par an, ce serait payer en double pour quelque chose qui est déjà fait.",
+  "objection": "C'est conçu pour quelqu'un qui arrive, pas pour quelqu'un qui est déjà installé, et ça ressemble à un produit d'appel de l'agence pour vendre autre chose. Douze mois de conseiller dédié, j'en utiliserais peut-être trois semaines.",
+  "would_change_my_mind": "Si j'achetais un second bien à Megève (pour un de mes enfants par exemple) et que l'agence prenait tout en charge jusqu'aux clés, en coordination directe avec mon family office, avec des références d'autres propriétaires étrangers.",
+  "price_too_cheap": 2000,
+  "price_cheap": 5000,
+  "price_expensive": 10000,
+  "price_too_expensive": 15000
+}

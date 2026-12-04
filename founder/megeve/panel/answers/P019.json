@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je viens à Megève depuis l'enfance, j'ai déjà mes artisans, mon moniteur, mes amis au Mont d'Arbois : payer 15 000 € pour qu'on m'ouvre un carnet d'adresses que j'ai déjà, ça n'a aucun sens pour moi. C'est fait pour quelqu'un qui débarque, pas pour moi.",
+  "objection": "La discrétion : une agence immobilière et un conseiller qui connaît tout le monde à Megève, c'est exactement la personne par qui tout le village saurait ce que je fais chez moi, qui je reçois et combien je dépense.",
+  "would_change_my_mind": "Une prestation ponctuelle et confidentielle, contractuellement discrète, centrée sur la gestion locative et l'entretien du chalet quand je n'y suis pas, plutôt qu'un forfait d'installation d'un an.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

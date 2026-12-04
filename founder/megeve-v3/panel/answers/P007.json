@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà mon gardien, mes artisans, mes moniteurs et mes amis ici depuis vingt ans ; tout tourne. Le golf avec le fondateur et l'introduction dans les clubs, très peu pour moi, je connais déjà tout le monde.",
+  "objection": "Ajouter un intermédiaire entre moi et des gens en qui j'ai confiance depuis des années, et laisser une agence qui vend des chalets entrer chez moi : leurs engagements écrits ne remplacent pas vingt ans de relations.",
+  "would_change_my_mind": "Que mon gardien actuel arrête ou me lâche en pleine saison ; là seulement je regarderais, surtout pour le gestionnaire nommé qui reprend mes artisans tels quels.",
+  "price_too_cheap": 4000,
+  "price_cheap": 7000,
+  "price_expensive": 18000,
+  "price_too_expensive": 30000
+}

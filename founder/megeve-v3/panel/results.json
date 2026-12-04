@@ -1,0 +1,159 @@
+{
+ "business": "Conciergerie d'installation de prestige à Megève, proposée par une agence immobilière haut de gamme",
+ "seed": 361948,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Genevois ou résident suisse",
+   5,
+   0.0
+  ],
+  [
+   "Famille parisienne fortunée, résidence secondaire",
+   7,
+   0.0
+  ],
+  [
+   "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+   5,
+   0.0
+  ],
+  [
+   "Entrepreneur ou retraité aisé qui s'installe à l'année",
+   3,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Délègue tout",
+   4,
+   0.0
+  ],
+  [
+   "Statut et cercles fermés",
+   3,
+   0.0
+  ],
+  [
+   "Négociateur",
+   2,
+   0.0
+  ],
+  [
+   "Connaît Megève depuis 20 ans",
+   3,
+   0.0
+  ],
+  [
+   "N'achète que sur recommandation",
+   3,
+   0.0
+  ],
+  [
+   "Famille et ski",
+   2,
+   0.0
+  ],
+  [
+   "A déjà sa conciergerie locale",
+   3,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "under $855,000",
+   6,
+   0.0
+  ],
+  [
+   "$1,261,000 and up",
+   7,
+   0.0
+  ],
+  [
+   "$855,000 to $1,261,000",
+   7,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   12,
+   [
+    "J'ai déjà quelqu'un qui s'occupe du chalet et ça tourne ; à trois semaines des fêtes, avec la maison pleine d'amis, je ne change rien. Je transmettrai peut-être à mon family office pour le printemps, sans plus.",
+    "J'ai déjà un gardien et mes artisans, et je paie à la prestation : je sais exactement ce que me coûte chaque séjour. Un forfait de 12 000 € par an pour des services que je ne consomme que quelques semaines par saison, je ne vois pas pourquoi je changerais un système qui marche."
+   ],
+   [
+    "P001",
+    "P003"
+   ]
+  ],
+  [
+   "trust",
+   5,
+   [
+    "Le prix n'est pas le sujet, 12 000 € c'est rien pour la tranquillité. Mais confier mes clés, mes allées et venues et mes invités à une agence immobilière qui vend des chalets dans la station, c'est précisément ce que je veux éviter, et mon gardien actuel fait l'affaire.",
+    "Je ne confie pas les clés de ma maison à quelqu'un que personne de mon entourage ne m'a recommandé, et l'argument d'entrée, c'est du golf, que je ne pratique pas. Je vais m'installer à l'année : je n'ai pas besoin qu'on prépare mes séjours, j'ai besoin de quelqu'un de fiable pour la maison, et ça, je le trouve par mes amis, pas par une agence qui vend des biens."
+   ],
+   [
+    "P002",
+    "P006"
+   ]
+  ],
+  [
+   "price",
+   2,
+   [
+    "Mon chalet est loué quand je n'y suis pas et ma conciergerie actuelle se paie sur les locations et à la prestation ; je ne vois pas pourquoi j'ajouterais 12 000 € fixes par an par-dessus une commission de location dont on ne me donne même pas le taux. Le golf et l'entrée dans les clubs me tentent, mais je n'achète pas un forfait annuel pour un déjeuner.",
+    "Je préfère payer à la prestation, pas un forfait annuel de 12 000 € dont je ne sais pas ce qu'il couvre vraiment. Mon gardien actuel me facture à l'intervention et je compare les devis à chaque fois ; ici je ne peux rien comparer."
+   ],
+   [
+    "P004",
+    "P009"
+   ]
+  ],
+  [
+   "need",
+   1,
+   [
+    "Je viens à Megève depuis l'enfance : j'ai déjà mon gardien, mes artisans, mes moniteurs et mes amis sur place, et je joue au Mont d'Arbois tout l'été. Payer 12 000 € par an pour qu'un tiers coordonne des gens que je connais mieux que lui, ça ne m'apporte pas grand-chose."
+   ],
+   [
+    "P005"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Que mon prestataire actuel me lâche ou rate une saison, ou qu'un ami de confiance à Megève me dise qu'il l'utilise depuis deux hivers sans un seul raté.",
+  "Une recommandation directe d'une amie de mon cercle à Genève qui leur confie son chalet depuis au moins une saison sans la moindre fuite, et le gestionnaire présenté par elle, sans passer par l'agence.",
+  "Une formule à la carte ou un devis détaillé poste par poste, comparé à ce que je paie aujourd'hui, qui montre que j'économise ou au moins que je ne paie pas plus pour un meilleur service.",
+  "Que le forfait soit déduit des revenus locatifs (ou la commission de location affichée et nettement plus basse que ce que je paie aujourd'hui), pour que le total me coûte moins cher que ma conciergerie actuelle.",
+  "Que la première année soit offerte avec l'achat du chalet par l'agence, et que le gestionnaire s'appuie sur mes propres artisans plutôt que de les remplacer.",
+  "Qu'une amie de mon cercle qui vit à Megève me dise qu'elle confie son chalet à ce gestionnaire depuis au moins une saison et qu'elle en est contente.",
+  "Que mon gardien actuel arrête ou me lâche en pleine saison ; là seulement je regarderais, surtout pour le gestionnaire nommé qui reprend mes artisans tels quels.",
+  "A friend whose chalet they already run in Megève telling me personally they handled his holidays well, ideally introducing me to the named manager himself.",
+  "Un devis détaillé poste par poste, ou une formule à la carte, qui montre que je paie moins ou pas plus que mon prestataire actuel pour un service équivalent.",
+  "Que mon gardien actuel parte ou me lâche en pleine saison ; là je regarderais, surtout si des familles que je connais à Megève l'utilisent déjà et en sont contentes.",
+  "Qu'un ami proche, qui leur confie déjà son chalet depuis au moins une saison, me dise qu'ils sont discrets et me présente lui-même le gestionnaire.",
+  "Que mon prestataire actuel me lâche ou rate une saison (enfants arrivés dans un chalet pas prêt, intervention trop lente), et que des familles que je connais à Megève me recommandent personnellement ce gestionnaire.",
+  "Un vrai raté de mon prestataire actuel pendant les fêtes, ou la recommandation d'un ami propriétaire à Megève qui l'utilise depuis une saison et en est content ; dans ce cas, je dirais à mon family office de les rencontrer au printemps.",
+  "Qu'un ami de mon cercle, propriétaire à Megève, me dise qu'il utilise ce gestionnaire depuis deux saisons et que les introductions dans les clubs ont été réelles.",
+  "Que ma conciergerie actuelle me lâche ou rate un séjour important, ou une formule à la prestation sans forfait annuel.",
+  "Que mon prestataire actuel me lâche ou commette une vraie faute pendant la saison, ou que l'agence me l'offre la première année avec l'achat d'un bien.",
+  "Que mon family office reçoive une proposition chiffrée avec le taux de commission de location et des références de propriétaires actuels, et juge que c'est mieux que notre prestataire actuel.",
+  "Que mon gestionnaire actuel me lâche ou rate un séjour à Noël ; à ce moment-là je regarderais, surtout si une amie de la station me le recommande.",
+  "Que mon prestataire actuel me lâche avant une saison, et qu'une amie de confiance de mon réseau me recommande personnellement ce gestionnaire après l'avoir eu deux hivers, avec une structure juridiquement distincte de l'agence.",
+  "My current caretaker letting me down this winter, or a neighbour I trust in Megève telling me they have used this manager for a full season and had nothing to worry about."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

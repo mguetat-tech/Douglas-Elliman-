@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mon family office a déjà une conciergerie à Megève qui fait le travail, et je ne change pas de prestataire en pleine saison sans raison. Le prix n'est pas le sujet ; changer, c'est du dérangement pour un gain que je ne vois pas.",
+  "objection": "Il y a déjà des dizaines de conciergeries à Megève, et c'est une agence immobilière : malgré les promesses écrites, je crains qu'elle soit surtout là pour suivre mon chalet le jour où je voudrai vendre.",
+  "would_change_my_mind": "Un vrai raté de mon prestataire actuel pendant les fêtes, ou la recommandation d'un ami propriétaire à Megève qui l'utilise depuis une saison et en est content ; dans ce cas, je dirais à mon family office de les rencontrer au printemps.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 25000,
+  "price_too_expensive": 45000
+}

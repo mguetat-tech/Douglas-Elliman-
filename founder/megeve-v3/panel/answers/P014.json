@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà un gardien et une conciergerie qui font le travail pour mes six semaines par an, et ce n'est pas une agence immobilière qui m'ouvrira les vrais cercles de Megève : ces portes-là s'ouvrent par les gens qu'on connaît, pas par un prestataire. Changer de prestataire pour 12 000 € par an ne m'apporte pas assez.",
+  "objection": "Une agence qui vend des chalets et qui gère le mien finira toujours par me parler de vendre ou par se servir de mon nom, quoi qu'en disent les engagements écrits. Et l'introduction dans les clubs par le fondateur me paraît un argument de vente, pas une vraie entrée.",
+  "would_change_my_mind": "Qu'un ami de mon cercle, propriétaire à Megève, me dise qu'il utilise ce gestionnaire depuis deux saisons et que les introductions dans les clubs ont été réelles.",
+  "price_too_cheap": 4000,
+  "price_cheap": 7000,
+  "price_expensive": 15000,
+  "price_too_expensive": 22000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je viens à Megève depuis l'enfance : j'ai déjà mon gardien, mes artisans, mes moniteurs et mes amis sur place, et je joue au Mont d'Arbois tout l'été. Payer 12 000 € par an pour qu'un tiers coordonne des gens que je connais mieux que lui, ça ne m'apporte pas grand-chose.",
+  "objection": "C'est une agence immobilière qui me vend ça : si j'achète mon chalet chez eux, ce service devrait être offert, pas facturé 12 000 € en plus des frais d'agence. Et les promesses écrites de ne jamais me solliciter pour un mandat, j'y crois à moitié.",
+  "would_change_my_mind": "Que la première année soit offerte avec l'achat du chalet par l'agence, et que le gestionnaire s'appuie sur mes propres artisans plutôt que de les remplacer.",
+  "price_too_cheap": 2500,
+  "price_cheap": 4000,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

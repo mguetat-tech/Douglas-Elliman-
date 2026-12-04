@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà ma conciergerie à Megève, elle connaît le chalet, mes artisans et mes habitudes, et décembre avec la maison pleine d'amis n'est pas le moment de changer. 12 000 € ne me font pas peur, mais je ne paie pas pour remplacer quelque chose qui marche.",
+  "objection": "C'est une agence immobilière : malgré les engagements écrits, je soupçonne que le service sert surtout à garder un pied chez moi pour le jour où je vendrai. Et si j'achète mon chalet chez eux, ce service devrait être offert, pas facturé.",
+  "would_change_my_mind": "Que mon prestataire actuel me lâche ou commette une vraie faute pendant la saison, ou que l'agence me l'offre la première année avec l'achat d'un bien.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 18000,
+  "price_too_expensive": 30000
+}

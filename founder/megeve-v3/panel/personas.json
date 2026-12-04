@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Zara",
+  "age": 46,
+  "segment": "Genevois ou résident suisse",
+  "income": 599000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "A un family office, une assistante ou un majordome et paie volontiers pour ne s'occuper de rien.",
+  "objection": "15 000 € par an pour un chalet que j'occupe six semaines par an",
+  "habit": "vous recevez beaucoup d'amis au chalet pendant les fêtes"
+ },
+ {
+  "id": "P002",
+  "name": "Lena",
+  "age": 63,
+  "segment": "Genevois ou résident suisse",
+  "income": 1261000,
+  "behaviour": "Statut et cercles fermés",
+  "behaviour_how": "Cherche les bonnes tables, les clubs, les soirées et les cercles fermés de la station.",
+  "objection": "Est-ce discret ? Je ne veux pas que tout Megève connaisse mes affaires",
+  "habit": "vous occupez le chalet à Noël, en février et en août"
+ },
+ {
+  "id": "P003",
+  "name": "Mateo",
+  "age": 45,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 837000,
+  "behaviour": "Négociateur",
+  "behaviour_how": "Fortuné mais regardant, compare les devis et préfère payer à la prestation.",
+  "objection": "Je préfère payer à la prestation qu'un forfait annuel",
+  "habit": "vous skiez au Mont d'Arbois avec vos enfants"
+ },
+ {
+  "id": "P004",
+  "name": "Nico",
+  "age": 44,
+  "segment": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+  "income": 1094000,
+  "behaviour": "Statut et cercles fermés",
+  "behaviour_how": "Cherche les bonnes tables, les clubs, les soirées et les cercles fermés de la station.",
+  "objection": "Je préfère payer à la prestation qu'un forfait annuel",
+  "habit": "vous louez le chalet quand vous n'y êtes pas"
+ },
+ {
+  "id": "P005",
+  "name": "June",
+  "age": 42,
+  "segment": "Entrepreneur ou retraité aisé qui s'installe à l'année",
+  "income": 855000,
+  "behaviour": "Connaît Megève depuis 20 ans",
+  "behaviour_how": "Vient en vacances à Megève depuis l'enfance et a son propre réseau d'artisans, de moniteurs et d'amis.",
+  "objection": "L'agence devrait l'offrir si j'achète mon chalet chez elle",
+  "habit": "vous jouez au golf du Mont d'Arbois l'été"
+ },
+ {
+  "id": "P006",
+  "name": "Olivia",
+  "age": 53,
+  "segment": "Entrepreneur ou retraité aisé qui s'installe à l'année",
+  "income": 901000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami de son cercle.",
+  "objection": "Je ne joue pas au golf",
+  "habit": "vous pensez y vivre à l'année à la retraite"
+ },
+ {
+  "id": "P007",
+  "name": "Yara",
+  "age": 40,
+  "segment": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+  "income": 747000,
+  "behaviour": "Connaît Megève depuis 20 ans",
+  "behaviour_how": "Vient en vacances à Megève depuis l'enfance et a son propre réseau d'artisans, de moniteurs et d'amis.",
+  "objection": "Je connais Megève depuis toujours, je n'ai pas besoin qu'on me présente qui que ce soit",
+  "habit": "vous recevez beaucoup d'amis au chalet pendant les fêtes"
+ },
+ {
+  "id": "P008",
+  "name": "Mason",
+  "age": 50,
+  "segment": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+  "income": 2270000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami de son cercle.",
+  "objection": "Il y a déjà des dizaines de conciergeries à Megève",
+  "habit": "vous recevez beaucoup d'amis au chalet pendant les fêtes"
+ },
+ {
+  "id": "P009",
+  "name": "Celine",
+  "age": 50,
+  "segment": "Entrepreneur ou retraité aisé qui s'installe à l'année",
+  "income": 991000,
+  "behaviour": "Négociateur",
+  "behaviour_how": "Fortuné mais regardant, compare les devis et préfère payer à la prestation.",
+  "objection": "Je préfère payer à la prestation qu'un forfait annuel",
+  "habit": "vous skiez au Mont d'Arbois avec vos enfants"
+ },
+ {
+  "id": "P010",
+  "name": "Marcus",
+  "age": 53,
+  "segment": "Genevois ou résident suisse",
+  "income": 447000,
+  "behaviour": "Famille et ski",
+  "behaviour_how": "La priorité est que la famille et les enfants profitent du ski et des vacances sans contraintes.",
+  "objection": "Je connais Megève depuis toujours, je n'ai pas besoin qu'on me présente qui que ce soit",
+  "habit": "vous jouez au golf du Mont d'Arbois l'été"
+ },
+ {
+  "id": "P011",
+  "name": "Luca",
+  "age": 65,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 1976000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami de son cercle.",
+  "objection": "Est-ce discret ? Je ne veux pas que tout Megève connaisse mes affaires",
+  "habit": "vous pensez y vivre à l'année à la retraite"
+ },
+ {
+  "id": "P012",
+  "name": "Quinn",
+  "age": 53,
+  "segment": "Genevois ou résident suisse",
+  "income": 806000,
+  "behaviour": "Famille et ski",
+  "behaviour_how": "La priorité est que la famille et les enfants profitent du ski et des vacances sans contraintes.",
+  "objection": "Mon family office ou mon assistante s'en occupe déjà",
+  "habit": "vous pensez y vivre à l'année à la retraite"
+ },
+ {
+  "id": "P013",
+  "name": "Noah",
+  "age": 56,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 1179000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "A un family office, une assistante ou un majordome et paie volontiers pour ne s'occuper de rien.",
+  "objection": "Il y a déjà des dizaines de conciergeries à Megève",
+  "habit": "vous recevez beaucoup d'amis au chalet pendant les fêtes"
+ },
+ {
+  "id": "P014",
+  "name": "Ethan",
+  "age": 65,
+  "segment": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+  "income": 2981000,
+  "behaviour": "Statut et cercles fermés",
+  "behaviour_how": "Cherche les bonnes tables, les clubs, les soirées et les cercles fermés de la station.",
+  "objection": "15 000 € par an pour un chalet que j'occupe six semaines par an",
+  "habit": "vous arrivez par l'aéroport de Genève"
+ },
+ {
+  "id": "P015",
+  "name": "Victor",
+  "age": 46,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 917000,
+  "behaviour": "A déjà sa conciergerie locale",
+  "behaviour_how": "Utilise déjà une conciergerie ou un gestionnaire de chalet à Megève.",
+  "objection": "Je préfère payer à la prestation qu'un forfait annuel",
+  "habit": "vous occupez le chalet à Noël, en février et en août"
+ },
+ {
+  "id": "P016",
+  "name": "Jonah",
+  "age": 55,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 1532000,
+  "behaviour": "A déjà sa conciergerie locale",
+  "behaviour_how": "Utilise déjà une conciergerie ou un gestionnaire de chalet à Megève.",
+  "objection": "L'agence devrait l'offrir si j'achète mon chalet chez elle",
+  "habit": "vous recevez beaucoup d'amis au chalet pendant les fêtes"
+ },
+ {
+  "id": "P017",
+  "name": "Lucia",
+  "age": 47,
+  "segment": "Genevois ou résident suisse",
+  "income": 1168000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "A un family office, une assistante ou un majordome et paie volontiers pour ne s'occuper de rien.",
+  "objection": "Je ne joue pas au golf",
+  "habit": "vous louez le chalet quand vous n'y êtes pas"
+ },
+ {
+  "id": "P018",
+  "name": "Mira",
+  "age": 64,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 1434000,
+  "behaviour": "A déjà sa conciergerie locale",
+  "behaviour_how": "Utilise déjà une conciergerie ou un gestionnaire de chalet à Megève.",
+  "objection": "Mon family office ou mon assistante s'en occupe déjà",
+  "habit": "vous occupez le chalet à Noël, en février et en août"
+ },
+ {
+  "id": "P019",
+  "name": "Clara",
+  "age": 52,
+  "segment": "Famille parisienne fortunée, résidence secondaire",
+  "income": 1697000,
+  "behaviour": "Connaît Megève depuis 20 ans",
+  "behaviour_how": "Vient en vacances à Megève depuis l'enfance et a son propre réseau d'artisans, de moniteurs et d'amis.",
+  "objection": "Est-ce discret ? Je ne veux pas que tout Megève connaisse mes affaires",
+  "habit": "vous louez le chalet quand vous n'y êtes pas"
+ },
+ {
+  "id": "P020",
+  "name": "Daniel",
+  "age": 69,
+  "segment": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+  "income": 759000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "A un family office, une assistante ou un majordome et paie volontiers pour ne s'occuper de rien.",
+  "objection": "15 000 € par an pour un chalet que j'occupe six semaines par an",
+  "habit": "vous occupez le chalet à Noël, en février et en août"
+ }
+]

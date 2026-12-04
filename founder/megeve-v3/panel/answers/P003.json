@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà un gardien et mes artisans, et je paie à la prestation : je sais exactement ce que me coûte chaque séjour. Un forfait de 12 000 € par an pour des services que je ne consomme que quelques semaines par saison, je ne vois pas pourquoi je changerais un système qui marche.",
+  "objection": "Je ne sais pas ce que couvrent réellement les 12 000 € : le chef, les moniteurs, le personnel, est-ce inclus ou refacturé en plus ? Si c'est refacturé, je paie un forfait juste pour qu'on passe des coups de fil à ma place. Et une agence de vente qui gère mon chalet, même avec un engagement écrit, je reste méfiant.",
+  "would_change_my_mind": "Une formule à la carte ou un devis détaillé poste par poste, comparé à ce que je paie aujourd'hui, qui montre que j'économise ou au moins que je ne paie pas plus pour un meilleur service.",
+  "price_too_cheap": 3000,
+  "price_cheap": 5000,
+  "price_expensive": 9000,
+  "price_too_expensive": 14000
+}

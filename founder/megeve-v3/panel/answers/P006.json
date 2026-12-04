@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne confie pas les clés de ma maison à quelqu'un que personne de mon entourage ne m'a recommandé, et l'argument d'entrée, c'est du golf, que je ne pratique pas. Je vais m'installer à l'année : je n'ai pas besoin qu'on prépare mes séjours, j'ai besoin de quelqu'un de fiable pour la maison, et ça, je le trouve par mes amis, pas par une agence qui vend des biens.",
+  "objection": "Une agence immobilière qui gère ma maison, même avec des engagements écrits, finira un jour par me parler de vendre. Et personne de mon cercle ne l'a utilisée, donc je n'ai aucun moyen de savoir si le gestionnaire est sérieux.",
+  "would_change_my_mind": "Qu'une amie de mon cercle qui vit à Megève me dise qu'elle confie son chalet à ce gestionnaire depuis au moins une saison et qu'elle en est contente.",
+  "price_too_cheap": 4000,
+  "price_cheap": 8000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

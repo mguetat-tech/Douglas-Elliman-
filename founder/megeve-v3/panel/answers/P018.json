@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà un gestionnaire à Megève qui connaît le chalet, mes clés et mes artisans, et mon assistante gère le reste ; le prix n'est pas le sujet, mais je ne change pas quelqu'un qui fonctionne pour trois séjours par an.",
+  "objection": "Une agence immobilière qui gère mon chalet finira toujours par savoir quand je veux vendre, quels que soient les engagements écrits ; et changer de prestataire, c'est du risque et des réglages pour un bénéfice que je ne vois pas.",
+  "would_change_my_mind": "Que mon gestionnaire actuel me lâche ou rate un séjour à Noël ; à ce moment-là je regarderais, surtout si une amie de la station me le recommande.",
+  "price_too_cheap": 3000,
+  "price_cheap": 6000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je viens à Megève depuis l'enfance : j'ai déjà mon gardien, mes artisans, mes moniteurs et mes amis au club. Payer 12 000 € par an pour qu'une agence immobilière m'organise ce que je gère déjà avec un coup de fil, et me présente à des gens que je connais, ça n'a pas de sens pour moi.",
+  "objection": "Le cœur de l'offre, c'est l'introduction et le carnet d'adresses, et c'est justement ce dont je n'ai pas besoin. Et je me méfie d'une agence immobilière qui gère mon chalet : j'ai peur que ce soit surtout un moyen de capter le mandat de location ou de vente plus tard.",
+  "would_change_my_mind": "Si mon gardien actuel arrêtait et que je n'avais personne de confiance sur place, je prendrais un service de gardiennage et d'entretien seul, sans le volet art de vivre, à prix réduit.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}

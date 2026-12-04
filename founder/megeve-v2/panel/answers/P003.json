@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Je paie déjà le gardiennage et le ménage à la prestation, et je réserve moi-même les moniteurs au Mont d'Arbois ; je ne vais pas m'engager sur 12 000 € par an pour des services dont je n'utilise qu'une partie quelques semaines par saison.",
+  "objection": "Un forfait annuel fixe, c'est payer aussi les mois où je ne suis pas là, sans savoir ce que je paie pour chaque intervention. Et pas de grille détaillée pour comparer avec mes prestataires actuels.",
+  "would_change_my_mind": "Une offre à la carte avec tarifs par prestation (préparation de séjour, visites de gardiennage), ou un forfait de base bien plus bas avec un essai sur une saison et la possibilité d'arrêter.",
+  "price_too_cheap": 2500,
+  "price_cheap": 5000,
+  "price_expensive": 8500,
+  "price_too_expensive": 14000
+}

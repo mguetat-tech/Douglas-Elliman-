@@ -1,0 +1,13 @@
+{
+  "id": "P020",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne signe pas 15 000 € avec une agence que personne de mon entourage ne m'a recommandée, surtout vu en passant. Et un forfait annuel pour des choses dont j'aurai besoin ponctuellement (école, médecin, club de golf), je préfère payer à la mission.",
+  "objection": "Aucun pair de confiance ne m'en a parlé, et je paie 12 mois d'un service dont l'essentiel servira les deux premiers mois ; une agence immobilière qui vend une conciergerie, je me demande aussi si c'est surtout un produit d'appel.",
+  "would_change_my_mind": "Qu'un collègue expatrié ou un partenaire de golf me dise qu'il l'a utilisé et que ça valait l'argent, avec une option à la mission plutôt qu'un forfait annuel.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 10000
+}

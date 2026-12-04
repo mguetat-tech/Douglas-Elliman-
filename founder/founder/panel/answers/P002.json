@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Ce n'est pas le montant qui me gêne, c'est de payer 15 000 € d'avance pour 12 mois alors que j'aurai besoin d'eux surtout les deux premiers mois. Je délègue volontiers, mais je paie à la mission, comme avec mes conciergeries précédentes.",
+  "objection": "Un forfait annuel, c'est payer pour un an de disponibilité dont je n'utiliserai qu'une petite partie. Et le vrai casse-tête chez nous, le travail de ma conjointe dans la région, n'apparaît même pas dans l'offre ; le golf, c'est sympa mais pas ce qui me fait signer.",
+  "would_change_my_mind": "Une formule à la mission ou un pack d'arrivée de 3 mois (écoles, médecins, démarches) facturé séparément, avec un vrai accompagnement pour le retour à l'emploi de ma conjointe via leur réseau local.",
+  "price_too_cheap": 2000,
+  "price_cheap": 5000,
+  "price_expensive": 10000,
+  "price_too_expensive": 18000
+}

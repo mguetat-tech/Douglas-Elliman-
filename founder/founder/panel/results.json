@@ -1,0 +1,161 @@
+{
+ "business": "Conciergerie d'installation de prestige, proposée par une agence immobilière haut de gamme de Meylan (Grenoble)",
+ "seed": 351849,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+   5,
+   0.0
+  ],
+  [
+   "Entrepreneur ou chef d'entreprise local",
+   5,
+   0.0
+  ],
+  [
+   "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+   7,
+   0.0
+  ],
+  [
+   "Acquéreur d'une résidence secondaire en station",
+   3,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Fonctionne au réseau personnel",
+   3,
+   0.0
+  ],
+  [
+   "Délègue tout",
+   4,
+   0.0
+  ],
+  [
+   "Relocation payée par l'employeur",
+   4,
+   0.0
+  ],
+  [
+   "Famille avant tout",
+   2,
+   0.0
+  ],
+  [
+   "Négociateur",
+   2,
+   0.0
+  ],
+  [
+   "N'achète que sur recommandation",
+   3,
+   0.0
+  ],
+  [
+   "Statut et art de vivre",
+   2,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$252,000 to $360,000",
+   7,
+   0.0
+  ],
+  [
+   "$360,000 and up",
+   7,
+   0.0
+  ],
+  [
+   "under $252,000",
+   6,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "need",
+   10,
+   [
+    "Grenoble n'est pas Monaco : mon employeur a déjà un package de relocation qui couvre l'école internationale et les démarches, et le reste je le trouve moi-même. Golf et clubs de ski, ce n'est pas ce qui m'empêche de dormir.",
+    "Grenoble n'est pas Monaco : pour l'école, le médecin ou le golf, je demande aux collègues de la boîte et aux gens du club, ça me coûte un dîner, pas 15 000 €. Et si l'entreprise me relocalise, c'est à elle de payer un relocation package, pas à moi."
+   ],
+   [
+    "P004",
+    "P006"
+   ]
+  ],
+  [
+   "price",
+   6,
+   [
+    "Ce n'est pas le montant qui me gêne, c'est de payer 15 000 € d'avance pour 12 mois alors que j'aurai besoin d'eux surtout les deux premiers mois. Je délègue volontiers, mais je paie à la mission, comme avec mes conciergeries précédentes.",
+    "Mon employeur me paie déjà une relocation standard qui couvre écoles et démarches ; je ne vais pas sortir 15 000 € de ma poche pour un forfait annuel dont j'utiliserai peut-être trois services. Les parties de golf, c'est sympathique, mais je trouverai un club tout seul."
+   ],
+   [
+    "P002",
+    "P003"
+   ]
+  ],
+  [
+   "habit",
+   2,
+   [
+    "J'ai déménagé dans quatre pays et je me suis toujours installée grâce à mon réseau : les collègues, le club, les autres familles expatriées me donnent l'école, le médecin et l'artisan pour rien. Payer 15 000 € pour un carnet d'adresses que je me constitue moi-même en quelques dîners, non.",
+    "Je trouve tout par mon réseau : les parents de la Cité scolaire, mes associés, le club. Payer 15 000 € pour un carnet d'adresses que je me constitue en trois mois de dîners et de parties de golf, ce n'est pas pour moi."
+   ],
+   [
+    "P001",
+    "P005"
+   ]
+  ],
+  [
+   "trust",
+   2,
+   [
+    "Je ne connais pas cette agence, et je ne vais pas confier l'admission de mes enfants à la Cité scolaire internationale et l'installation de mon mari à un agent immobilier dont l'argument phare est le golf. Le prix n'est pas le problème ; c'est que rien ici ne me prouve qu'ils ont déjà fait entrer une famille comme la nôtre à la CSI ou trouvé un travail ou un réseau pour un conjoint.",
+    "Je ne signe pas 15 000 € avec une agence que personne de mon entourage ne m'a recommandée, surtout vu en passant. Et un forfait annuel pour des choses dont j'aurai besoin ponctuellement (école, médecin, club de golf), je préfère payer à la mission."
+   ],
+   [
+    "P009",
+    "P020"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Une recommandation directe d'une famille de mon réseau qui l'a utilisé, avec une formule courte de trois mois nettement moins chère, ou prise en charge par l'entreprise dans le package de mutation.",
+  "Une formule à la mission ou un pack d'arrivée de 3 mois (écoles, médecins, démarches) facturé séparément, avec un vrai accompagnement pour le retour à l'emploi de ma conjointe via leur réseau local.",
+  "Une tarification à la mission (par exemple l'introduction au golf et aux clubs, ou la recherche de personnel de maison) que je pourrais payer à l'acte, ou une facturation que mon entreprise accepterait de prendre en charge en complément de la relocation.",
+  "Un accompagnement concret et garanti pour l'emploi du conjoint (réseau d'entreprises locales, mises en relation réelles), payé par mon employeur ou déduit des honoraires d'achat.",
+  "Une recommandation directe d'un dirigeant que je connais et respecte, qui me dise que l'admission à la Cité scolaire internationale et l'entrée dans un club fermé n'auraient pas été possibles sans eux.",
+  "Que mon employeur le prenne en charge dans le package de relocalisation, ou une recommandation directe d'un dirigeant que je connais qui l'a utilisé et qui me dit que ça lui a vraiment fait gagner du temps.",
+  "Une formule de 3 mois autour de 5 000 €, payée par étapes concrètes (école inscrite, médecin trouvé, personnel de maison en place), avec la suite à la demande.",
+  "Une offre à la carte payée à la prestation (par ex. la recherche d'école internationale ou l'introduction au golf seules), ou le service offert en cadeau si j'achète mon bien par l'agence.",
+  "Des références vérifiables d'autres familles expatriées, idéalement recommandées par l'entreprise de mon mari ou par d'autres parents de la CSI, avec des résultats concrets sur l'admission scolaire et l'intégration du conjoint.",
+  "Que mon entreprise accepte de le prendre en charge à la place ou en complément de son prestataire actuel, ou une version sans golf, à la carte, centrée sur le personnel de maison et les artisans, pour une fraction du prix.",
+  "Que mon entreprise accepte de le prendre en charge à la place de son prestataire standard, ou une offre à la carte centrée sur la résidence secondaire (artisans, gardiennage, entretien) à quelques milliers d'euros.",
+  "Une offre à la carte sans le golf, payée à la prestation (gardiennage, artisans, ménage, accès ski), autour de 2 000 à 3 000 € l'année, ou offerte avec l'achat du bien via l'agence.",
+  "If my company paid for it as part of the relocation package, or if there were a 3-month intensive version for around 5 000 € with named references from other relocated executives.",
+  "Un collègue ou un pair expatrié à Grenoble qui l'a utilisé et me dit que ça lui a vraiment ouvert des portes que la relocation de l'entreprise n'ouvrait pas, idéalement avec une prise en charge partielle par mon employeur.",
+  "Qu'un ami chef d'entreprise qui vient de s'installer avec sa famille me dise que ça lui a vraiment fait gagner des mois, notamment pour l'école internationale et le personnel de maison.",
+  "Que l'employeur le prenne en charge dans le package de relocation, ou une introduction prouvée dans des cercles fermés de dirigeants qui aide concrètement mon mari à trouver un poste.",
+  "Une formule à la carte pour propriétaires de résidence secondaire : introductions garanties dans des clubs et des tables précis, gestion du personnel et des artisans de la maison, facturée à la mission ou autour de 3 000 à 5 000 €.",
+  "Que mon employeur le prenne en charge en complément de la relocation, ou une formule courte sur 3 mois centrée sur ce que la relocation ne fait pas (artisans, personnel de maison, réseau local, golf) autour de 4 000 €.",
+  "Si je devais vraiment m'installer dans une région que je ne connais pas avec ma famille, avec une rentrée scolaire internationale à garantir en quelques semaines, et un prix au résultat plutôt qu'un forfait annuel.",
+  "Qu'un collègue expatrié ou un partenaire de golf me dise qu'il l'a utilisé et que ça valait l'argent, avec une option à la mission plutôt qu'un forfait annuel."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

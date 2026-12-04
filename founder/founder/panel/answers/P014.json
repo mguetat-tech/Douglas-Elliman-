@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mon employeur paie déjà un service de relocation qui gère les écoles, les démarches administratives et le logement. Je ne vais pas sortir 15 000 € de ma poche pour faire en double ce qui est déjà couvert, surtout que je passe la moitié de la semaine à Genève ou à Lyon.",
+  "objection": "Personne de confiance ne m'en a parlé. C'est une agence immobilière qui vend ça, donc je me demande si ce n'est pas surtout un moyen de me vendre un bien, et le golf ne justifie pas le prix à lui seul.",
+  "would_change_my_mind": "Un collègue ou un pair expatrié à Grenoble qui l'a utilisé et me dit que ça lui a vraiment ouvert des portes que la relocation de l'entreprise n'ouvrait pas, idéalement avec une prise en charge partielle par mon employeur.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 10000
+}

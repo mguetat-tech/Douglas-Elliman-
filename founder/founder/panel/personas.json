@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Chloe",
+  "age": 61,
+  "segment": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+  "income": 288000,
+  "behaviour": "Fonctionne au réseau personnel",
+  "behaviour_how": "Préfère demander à ses connaissances, collègues et au club plutôt que payer un intermédiaire.",
+  "objection": "15 000 € par an, c'est cher pour une installation qui ne dure que quelques mois",
+  "habit": "vous recevez souvent des clients et partenaires à dîner"
+ },
+ {
+  "id": "P002",
+  "name": "Daniel",
+  "age": 37,
+  "segment": "Entrepreneur ou chef d'entreprise local",
+  "income": 513000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "Paie volontiers pour qu'on lui retire les tâches de la vie quotidienne, a déjà eu des assistants ou conciergeries.",
+  "objection": "Je préférerais payer à la mission, pas un forfait annuel",
+  "habit": "votre conjoint cherche du travail dans la région"
+ },
+ {
+  "id": "P003",
+  "name": "Omar",
+  "age": 56,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 269000,
+  "behaviour": "Relocation payée par l'employeur",
+  "behaviour_how": "Son entreprise fournit déjà un service de relocation standard et ne paie pas en plus de sa poche facilement.",
+  "objection": "Je préférerais payer à la mission, pas un forfait annuel",
+  "habit": "vous jouez au golf le samedi matin"
+ },
+ {
+  "id": "P004",
+  "name": "Marco",
+  "age": 62,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 317000,
+  "behaviour": "Famille avant tout",
+  "behaviour_how": "La priorité absolue est l'école des enfants et l'intégration du conjoint.",
+  "objection": "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+  "habit": "votre conjoint cherche du travail dans la région"
+ },
+ {
+  "id": "P005",
+  "name": "Esme",
+  "age": 35,
+  "segment": "Entrepreneur ou chef d'entreprise local",
+  "income": 292000,
+  "behaviour": "Fonctionne au réseau personnel",
+  "behaviour_how": "Préfère demander à ses connaissances, collègues et au club plutôt que payer un intermédiaire.",
+  "objection": "Je peux trouver une école et un plombier moi-même",
+  "habit": "vos enfants visent la Cité scolaire internationale de Grenoble"
+ },
+ {
+  "id": "P006",
+  "name": "Noah",
+  "age": 45,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 157000,
+  "behaviour": "Fonctionne au réseau personnel",
+  "behaviour_how": "Préfère demander à ses connaissances, collègues et au club plutôt que payer un intermédiaire.",
+  "objection": "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+  "habit": "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail"
+ },
+ {
+  "id": "P007",
+  "name": "Nadia",
+  "age": 57,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 206000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "Paie volontiers pour qu'on lui retire les tâches de la vie quotidienne, a déjà eu des assistants ou conciergeries.",
+  "objection": "15 000 € par an, c'est cher pour une installation qui ne dure que quelques mois",
+  "habit": "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail"
+ },
+ {
+  "id": "P008",
+  "name": "Amara",
+  "age": 62,
+  "segment": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+  "income": 344000,
+  "behaviour": "Négociateur",
+  "behaviour_how": "Compare toujours, demande une remise ou un paiement à la prestation.",
+  "objection": "Je peux trouver une école et un plombier moi-même",
+  "habit": "vous recevez souvent des clients et partenaires à dîner"
+ },
+ {
+  "id": "P009",
+  "name": "Mira",
+  "age": 47,
+  "segment": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+  "income": 447000,
+  "behaviour": "Famille avant tout",
+  "behaviour_how": "La priorité absolue est l'école des enfants et l'intégration du conjoint.",
+  "objection": "Est-ce discret et fiable ? Je ne connais pas cette agence",
+  "habit": "vos enfants visent la Cité scolaire internationale de Grenoble"
+ },
+ {
+  "id": "P010",
+  "name": "Callum",
+  "age": 60,
+  "segment": "Entrepreneur ou chef d'entreprise local",
+  "income": 234000,
+  "behaviour": "Relocation payée par l'employeur",
+  "behaviour_how": "Son entreprise fournit déjà un service de relocation standard et ne paie pas en plus de sa poche facilement.",
+  "objection": "Je ne joue pas au golf, une partie de l'offre ne me sert à rien",
+  "habit": "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail"
+ },
+ {
+  "id": "P011",
+  "name": "Lina",
+  "age": 57,
+  "segment": "Acquéreur d'une résidence secondaire en station",
+  "income": 918000,
+  "behaviour": "Relocation payée par l'employeur",
+  "behaviour_how": "Son entreprise fournit déjà un service de relocation standard et ne paie pas en plus de sa poche facilement.",
+  "objection": "Mon employeur a déjà un service de relocation",
+  "habit": "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail"
+ },
+ {
+  "id": "P012",
+  "name": "Tariq",
+  "age": 37,
+  "segment": "Acquéreur d'une résidence secondaire en station",
+  "income": 896000,
+  "behaviour": "Négociateur",
+  "behaviour_how": "Compare toujours, demande une remise ou un paiement à la prestation.",
+  "objection": "Je ne joue pas au golf, une partie de l'offre ne me sert à rien",
+  "habit": "vous skiez à Chamrousse presque tous les week-ends d'hiver"
+ },
+ {
+  "id": "P013",
+  "name": "Quinn",
+  "age": 40,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 216000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "Paie volontiers pour qu'on lui retire les tâches de la vie quotidienne, a déjà eu des assistants ou conciergeries.",
+  "objection": "15 000 € par an, c'est cher pour une installation qui ne dure que quelques mois",
+  "habit": "vous recevez souvent des clients et partenaires à dîner"
+ },
+ {
+  "id": "P014",
+  "name": "Jonah",
+  "age": 58,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 252000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami ou d'un pair de confiance.",
+  "objection": "Mon employeur a déjà un service de relocation",
+  "habit": "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail"
+ },
+ {
+  "id": "P015",
+  "name": "Malik",
+  "age": 40,
+  "segment": "Entrepreneur ou chef d'entreprise local",
+  "income": 517000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami ou d'un pair de confiance.",
+  "objection": "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+  "habit": "vous skiez à Chamrousse presque tous les week-ends d'hiver"
+ },
+ {
+  "id": "P016",
+  "name": "Clara",
+  "age": 57,
+  "segment": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+  "income": 231000,
+  "behaviour": "Statut et art de vivre",
+  "behaviour_how": "Valorise l'accès aux bons clubs, aux bonnes tables et aux cercles fermés.",
+  "objection": "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+  "habit": "votre conjoint cherche du travail dans la région"
+ },
+ {
+  "id": "P017",
+  "name": "Gabriel",
+  "age": 47,
+  "segment": "Acquéreur d'une résidence secondaire en station",
+  "income": 360000,
+  "behaviour": "Statut et art de vivre",
+  "behaviour_how": "Valorise l'accès aux bons clubs, aux bonnes tables et aux cercles fermés.",
+  "objection": "Je préférerais payer à la mission, pas un forfait annuel",
+  "habit": "vous recevez souvent des clients et partenaires à dîner"
+ },
+ {
+  "id": "P018",
+  "name": "Emma",
+  "age": 37,
+  "segment": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)",
+  "income": 341000,
+  "behaviour": "Relocation payée par l'employeur",
+  "behaviour_how": "Son entreprise fournit déjà un service de relocation standard et ne paie pas en plus de sa poche facilement.",
+  "objection": "15 000 € par an, c'est cher pour une installation qui ne dure que quelques mois",
+  "habit": "vous jouez au golf le samedi matin"
+ },
+ {
+  "id": "P019",
+  "name": "Hugo",
+  "age": 52,
+  "segment": "Entrepreneur ou chef d'entreprise local",
+  "income": 514000,
+  "behaviour": "Délègue tout",
+  "behaviour_how": "Paie volontiers pour qu'on lui retire les tâches de la vie quotidienne, a déjà eu des assistants ou conciergeries.",
+  "objection": "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+  "habit": "vous skiez à Chamrousse presque tous les week-ends d'hiver"
+ },
+ {
+  "id": "P020",
+  "name": "Yusuf",
+  "age": 38,
+  "segment": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)",
+  "income": 163000,
+  "behaviour": "N'achète que sur recommandation",
+  "behaviour_how": "Ne s'engage qu'après le conseil d'un ami ou d'un pair de confiance.",
+  "objection": "Je préférerais payer à la mission, pas un forfait annuel",
+  "habit": "vous jouez au golf le samedi matin"
+ }
+]

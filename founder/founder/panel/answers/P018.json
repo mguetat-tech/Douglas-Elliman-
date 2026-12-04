@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Mon employeur paie déjà une relocation standard qui couvre les écoles et l'administratif, et je ne vais pas sortir 15 000 € de ma poche pour un service qui fait doublon pendant les quelques mois où j'en ai vraiment besoin. Le golf, je trouve un club toute seule le samedi matin.",
+  "objection": "15 000 € pour 12 mois alors que l'essentiel se joue sur les trois premiers mois, et la moitié du contenu est déjà couvert par la relocation de l'entreprise.",
+  "would_change_my_mind": "Que mon employeur le prenne en charge en complément de la relocation, ou une formule courte sur 3 mois centrée sur ce que la relocation ne fait pas (artisans, personnel de maison, réseau local, golf) autour de 4 000 €.",
+  "price_too_cheap": 800,
+  "price_cheap": 2500,
+  "price_expensive": 5000,
+  "price_too_expensive": 8000
+}

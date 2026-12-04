@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je n'emménage pas à Grenoble, j'achète une résidence secondaire en station : les écoles, les médecins et les démarches administratives ne me concernent pas. Ce qui m'intéresse vraiment, ce sont les introductions dans les clubs et le carnet d'adresses, et je ne vais pas payer 15 000 € pour une année entière de services dont je n'utiliserai qu'un quart.",
+  "objection": "Un forfait annuel pour un pack pensé pour une famille qui s'installe à plein temps. Je préfère payer à la mission, et je ne sais pas ce que vaut réellement ce carnet d'adresses ni quels clubs fermés il ouvre vraiment.",
+  "would_change_my_mind": "Une formule à la carte pour propriétaires de résidence secondaire : introductions garanties dans des clubs et des tables précis, gestion du personnel et des artisans de la maison, facturée à la mission ou autour de 3 000 à 5 000 €.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3500,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}

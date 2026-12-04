@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déménagé dans quatre pays et je me suis toujours installée grâce à mon réseau : les collègues, le club, les autres familles expatriées me donnent l'école, le médecin et l'artisan pour rien. Payer 15 000 € pour un carnet d'adresses que je me constitue moi-même en quelques dîners, non.",
+  "objection": "15 000 € par an, c'est cher pour une installation qui ne dure vraiment que quelques mois. Après le premier trimestre, je ne vois pas ce que le conseiller ferait encore pour moi, et je ne connais personne qui ait utilisé ce service.",
+  "would_change_my_mind": "Une recommandation directe d'une famille de mon réseau qui l'a utilisé, avec une formule courte de trois mois nettement moins chère, ou prise en charge par l'entreprise dans le package de mutation.",
+  "price_too_cheap": 800,
+  "price_cheap": 2500,
+  "price_expensive": 5000,
+  "price_too_expensive": 8000
+}

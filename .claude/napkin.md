@@ -68,6 +68,28 @@
 8. **[2026-12-04] Signaler les points fragiles à Mathias, à part**
    Do instead: lister séparément du document vendeur les hypothèses fragiles et les `[à compléter]`.
 
+## Prospection vendeurs particuliers Meylan
+1. **[2026-12-04] Données personnelles : seulement ce qui est publié dans l'annonce (RGPD)**
+   Do instead: relever prénom/téléphone uniquement s'ils figurent dans l'annonce, pour ce bien ; ne jamais chercher le vendeur ailleurs (annuaires, réseaux sociaux, enrichissement) ; supprimer les coordonnées des lignes Refus/Vendu après 3 mois.
+2. **[2026-12-04] Ne jamais agir à la place de Mathias ni contourner un site**
+   Do instead: ne jamais appeler, écrire, se connecter à un compte ou envoyer de message depuis une plateforme ; si une page bloque, passer par le navigateur en lecture seule, jamais curl/miroir/cache.
+3. **[2026-12-04] Démarchage téléphonique : cadre durci en 2026**
+   Do instead: rappeler le respect de Bloctel et des règles de consentement, à faire valider par le juriste ou la fédération.
+4. **[2026-12-04] Paramètres par défaut (marque Excellia)**
+   Do instead: Meylan 38240, appartements uniquement, 150–350 k€, particuliers uniquement, 10 contacts/semaine + 3 réserves ; modifiables si Mathias le précise.
+5. **[2026-12-04] Écarter les faux particuliers et dédoublonner**
+   Do instead: exclure SIREN/RSAC/carte T, honoraires/mandat, logos et mandataires (IAD, Safti, Capifrance, Optimhome, BSK, Megagence…), même numéro sur plusieurs biens, neuf, viager, parkings/caves seuls, hors 38240 ; un bien sur plusieurs sites = une ligne avec toutes les URLs.
+6. **[2026-12-04] Tracker : ne pas rappeler les mêmes**
+   Do instead: lire le tracker « Prospection Meylan » avant de sélectionner ; exclure appelés < 90 jours et statuts Refus, Vendu, Mandat signé ; exception « relance – baisse de prix » si le prix a baissé depuis.
+7. **[2026-12-04] Score de priorité sur 100**
+   Do instead: ancienneté (25/18/10/4), baisse de prix (20, ou 10 si une seule < 3 %), prix/m² vs DVF Meylan (15/8/5), téléphone publié 15 (messagerie 5), DPE F/G 10, annonce faible 10, « agences s'abstenir » −15 (garder et signaler) ; à égalité, prix le plus élevé d'abord.
+8. **[2026-12-04] Sources dans l'ordre**
+   Do instead: PAP, Leboncoin (filtre Particulier), SeLoger / Logic-Immo / Bien'ici (filtre particulier), Figaro Immobilier particuliers, ParuVendu.
+9. **[2026-12-04] Livrable hebdomadaire**
+   Do instead: section « Semaine du JJ/MM » dans le tracker (10 lignes triées + 3 réserves, colonnes définies dans le skill `prospection-particuliers-meylan`) ; dans le chat, 2–3 lignes seulement (annonces trouvées, faux particuliers écartés, top 3).
+10. **[2026-12-04] Angle d'appel factuel, objectif RDV d'estimation**
+   Do instead: une phrase par bien (ex. « en ligne depuis 75 j, prix ~12 % au-dessus du marché → avis de valeur gratuit ») ; un refus = statut Refus, pas de rappel ; après un appel positif, enchaîner avec `avis-de-valeur` (Excellia) et `emails-clients-immo`.
+
 ## User Directives
 1. **[2026-12-04] User is a luxury real-estate agency president & lifestyle consultant; communicates in French**
    Do instead: reply in French, with a professional, premium tone.

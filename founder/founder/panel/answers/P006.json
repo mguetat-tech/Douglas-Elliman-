@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Grenoble n'est pas Monaco : pour l'école, le médecin ou le golf, je demande aux collègues de la boîte et aux gens du club, ça me coûte un dîner, pas 15 000 €. Et si l'entreprise me relocalise, c'est à elle de payer un relocation package, pas à moi.",
+  "objection": "15 000 € pour un carnet d'adresses que mon réseau me donne gratuitement en quelques semaines, sur 12 mois alors que l'essentiel se règle dans les deux premiers mois.",
+  "would_change_my_mind": "Que mon employeur le prenne en charge dans le package de relocalisation, ou une recommandation directe d'un dirigeant que je connais qui l'a utilisé et qui me dit que ça lui a vraiment fait gagner du temps.",
+  "price_too_cheap": 800,
+  "price_cheap": 2000,
+  "price_expensive": 4500,
+  "price_too_expensive": 7000
+}

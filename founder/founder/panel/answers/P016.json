@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Nous avons déjà déménagé quatre fois entre la Suisse, Londres et Boston : je sais inscrire les enfants à l'école internationale et trouver un médecin, et le package de relocation de l'employeur couvre l'essentiel. 15 000 € pour Grenoble, c'est payer très cher ce que le réseau d'expatriés et un bon relocateur font pour bien moins.",
+  "objection": "Ce qui compte vraiment pour nous, ce sont les bons cercles et un réseau pour que mon mari retrouve un poste ; une agence immobilière avec un carnet d'adresses golf ne me garantit ni l'un ni l'autre, et je ne vois pas ce qui justifie 15 000 € sur douze mois.",
+  "would_change_my_mind": "Que l'employeur le prenne en charge dans le package de relocation, ou une introduction prouvée dans des cercles fermés de dirigeants qui aide concrètement mon mari à trouver un poste.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 9000
+}

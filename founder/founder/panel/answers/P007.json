@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "J'aime déléguer et j'ai déjà payé des conciergeries, mais l'essentiel d'une installation se fait dans les deux ou trois premiers mois : écoles, médecins, papiers. Payer 15 000 € pour douze mois dont neuf où je n'aurai presque plus besoin de personne, c'est trop.",
+  "objection": "Le prix est calé sur une année alors que le vrai travail tient en un trimestre, et le golf ne m'intéresse pas assez pour justifier le surcoût. Je ne sais pas non plus ce que ce carnet d'adresses apporte de plus qu'une bonne relocation déjà proposée par mon employeur.",
+  "would_change_my_mind": "Une formule de 3 mois autour de 5 000 €, payée par étapes concrètes (école inscrite, médecin trouvé, personnel de maison en place), avec la suite à la demande.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3500,
+  "price_expensive": 6500,
+  "price_too_expensive": 10000
+}

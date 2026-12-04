@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette agence, et je ne vais pas confier l'admission de mes enfants à la Cité scolaire internationale et l'installation de mon mari à un agent immobilier dont l'argument phare est le golf. Le prix n'est pas le problème ; c'est que rien ici ne me prouve qu'ils ont déjà fait entrer une famille comme la nôtre à la CSI ou trouvé un travail ou un réseau pour un conjoint.",
+  "objection": "Une agence immobilière qui vend une conciergerie, ça ressemble à un produit d'appel pour me vendre une maison. Je n'ai aucune preuve de leur discrétion ni de leurs résultats sur l'école, ce qui compte vraiment pour moi, et le golf ne me sert à rien.",
+  "would_change_my_mind": "Des références vérifiables d'autres familles expatriées, idéalement recommandées par l'entreprise de mon mari ou par d'autres parents de la CSI, avec des résultats concrets sur l'admission scolaire et l'intégration du conjoint.",
+  "price_too_cheap": 2000,
+  "price_cheap": 5000,
+  "price_expensive": 12000,
+  "price_too_expensive": 25000
+}

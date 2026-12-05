@@ -10,6 +10,12 @@
 1. **[2026-12-04] Cloud sessions are ephemeral: `~/.claude` is wiped**
    Do instead: install skills inside the repo (`.agents/skills/<name>` + symlink in `.claude/skills/`) and commit them.
 
+## Studio Instagram (studio.html)
+1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**
+   Do instead: garder le rendu en canvas local (export PNG 1080 px, partage iOS) ; seule la légende passe par `/.netlify/functions/claude`.
+2. **[2026-12-05] Prix sur un visuel = publicité immobilière**
+   Do instead: la légende doit porter prix honoraires inclus, DPE/GES et Géorisques (repères `[à compléter]`) ; off-market = ni adresse ni prix.
+
 ## Shell & Command Reliability
 
 ## Domain Behavior Guardrails

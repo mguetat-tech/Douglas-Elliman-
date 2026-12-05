@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<!-- Studio Instagram – Douglas Elliman Megève · Usage interne -->
+<!-- Compose un visuel 1080 px (feed, carré, story) à partir d'une photo, puis rédige la légende FR + EN via /.netlify/functions/claude -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Douglas Elliman · Studio Instagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1A1D2E;--royal:#0D2472;--teal:#1A8FAF;--bg:#FFFFFF;--bg2:#F8F6F2;--bg3:#F2EFEA;--text:#1E1E1E;--text-mid:#3C3C3C;--text-dim:#888880;--border:#E5E2DC;--green:#2e7d4f;--red:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300;min-height:100vh;letter-spacing:.01em}
+header{background:linear-gradient(160deg,var(--royal) 0%,#0A1B57 100%)}
+.header-bar{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,.15)}
+.header-nav-link{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.9);text-decoration:none}
+.header-nav-link:hover{color:#fff}
+.header-logo{text-align:center}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;color:#fff;letter-spacing:4px;text-transform:uppercase}
+.logo-sub{font-size:8px;letter-spacing:5px;color:rgba(255,255,255,.85);text-transform:uppercase;margin-top:2px}
+.header-content{padding:30px 24px 26px;text-align:center}
+.eyebrow{font-size:9px;letter-spacing:6px;color:rgba(255,255,255,.85);text-transform:uppercase;margin-bottom:12px;font-weight:400}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,5vw,40px);color:#fff;line-height:1.15}
+h1 em{font-style:italic;font-weight:300}
+.studio{max-width:1120px;margin:0 auto;padding:24px 16px 80px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.preview-col{order:-1;position:static!important}}
+.section-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--navy);font-weight:500;margin:22px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.section-title:first-child{margin-top:0}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-bottom:7px;font-weight:500}
+.field input[type=text],.field select,.field textarea{width:100%;padding:11px 15px;background:var(--bg3);border:1px solid var(--border);color:var(--text);font-family:'Montserrat',sans-serif;font-size:13px;font-weight:300;-webkit-appearance:none;border-radius:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy)}
+.field textarea{resize:vertical;min-height:80px;line-height:1.7}
+.field input[type=range]{width:100%;accent-color:var(--royal)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chips.four{grid-template-columns:repeat(4,1fr)}
+@media(max-width:480px){.chips.four{grid-template-columns:repeat(2,1fr)}}
+.chip{padding:10px 6px;border:1px solid var(--border);text-align:center;cursor:pointer;background:var(--bg3);font-size:11px;color:var(--text-dim);user-select:none;line-height:1.4}
+.chip small{display:block;font-size:9px;letter-spacing:1px;opacity:.8}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:500}
+.upload{display:block;border:1px dashed #b0ada7;background:var(--bg2);padding:18px;text-align:center;cursor:pointer;font-size:11px;color:var(--text-dim);letter-spacing:1px}
+.upload:hover{border-color:var(--navy);color:var(--navy)}
+.upload input{display:none}
+.btn{width:100%;padding:14px;background:var(--navy);color:#fff;border:none;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;font-weight:500;transition:background .2s}
+.btn:hover{background:#2a2f4a}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-outline{width:100%;margin-top:8px;padding:12px;background:transparent;border:1px solid var(--navy);color:var(--navy);font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.btn-outline:hover{background:var(--navy);color:#fff}
+.btn-outline.done{background:#f0f7f2;border-color:var(--green);color:var(--green)}
+.preview-col{position:sticky;top:16px}
+.canvas-wrap{background:var(--bg3);border:1px solid var(--border);padding:16px;display:flex;justify-content:center}
+#cv{max-width:100%;max-height:72vh;height:auto;box-shadow:0 8px 28px rgba(13,36,114,.14);background:#fff}
+.hint{font-size:10px;color:var(--text-dim);line-height:1.7;margin-top:10px}
+.caption-out{width:100%;min-height:300px;padding:16px;background:var(--bg2);border:1px solid var(--border);font-family:'Montserrat',sans-serif;font-size:13px;line-height:1.85;color:var(--text-mid);font-weight:300;resize:vertical}
+.notice{background:#fdf8ec;border:1px solid #ead9a8;color:#7a5d12;padding:10px 14px;font-size:11px;line-height:1.7;margin-top:10px;display:none}
+.error-bar{background:#fdf2f2;border:1px solid #e8b4b4;color:var(--red);padding:12px 16px;font-size:11px;margin-bottom:14px;display:none;line-height:1.6}
+footer{text-align:center;padding:24px 16px;border-top:1px solid var(--border);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-bar">
+    <a href="index.html" class="header-nav-link">← Posts</a>
+    <div class="header-logo">
+      <div class="logo-name">Douglas Elliman</div>
+      <div class="logo-sub">Megève · Alpes Françaises</div>
+    </div>
+    <a href="assistant.html" class="header-nav-link">Assistant IA</a>
+  </div>
+  <div class="header-content">
+    <div class="eyebrow">@douglaselliman.megeve · Usage interne</div>
+    <h1>Studio <em>Instagram</em></h1>
+  </div>
+</header>
+
+<div class="studio">
+  <!-- ───────── COLONNE RÉGLAGES ───────── -->
+  <div class="controls-col">
+    <div class="error-bar" id="error-bar"></div>
+
+    <div class="section-title">1 · Format &amp; gabarit</div>
+    <div class="field">
+      <label>Format</label>
+      <div class="chips" id="fmt-chips">
+        <div class="chip on" data-v="portrait">Feed 4:5<small>1080 × 1350</small></div>
+        <div class="chip" data-v="square">Carré<small>1080 × 1080</small></div>
+        <div class="chip" data-v="story">Story / Reel<small>1080 × 1920</small></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Gabarit</label>
+      <div class="chips four" id="tpl-chips">
+        <div class="chip on" data-v="editorial">Éditorial</div>
+        <div class="chip" data-v="frame">Passe-partout</div>
+        <div class="chip" data-v="offmarket">Off-market</div>
+        <div class="chip" data-v="sold">Vendu</div>
+      </div>
+    </div>
+
+    <div class="section-title">2 · Photo</div>
+    <div class="field">
+      <label class="upload" id="upload-label">📷 Choisir une photo du bien (pellicule ou fichier)
+        <input type="file" id="photo" accept="image/*"/>
+      </label>
+    </div>
+    <div class="two">
+      <div class="field"><label>Zoom</label><input type="range" id="zoom" min="100" max="250" value="100"/></div>
+      <div class="field"><label>Voile sombre</label><input type="range" id="shade" min="0" max="90" value="45"/></div>
+    </div>
+    <div class="two">
+      <div class="field"><label>Cadrage horizontal</label><input type="range" id="posx" min="0" max="100" value="50"/></div>
+      <div class="field"><label>Cadrage vertical</label><input type="range" id="posy" min="0" max="100" value="50"/></div>
+    </div>
+
+    <div class="section-title">3 · Textes du visuel</div>
+    <div class="field"><label>Surtitre</label><input type="text" id="t-eyebrow" value="Megève · Mont d'Arbois"/></div>
+    <div class="field"><label>Titre</label><input type="text" id="t-title" value="Chalet de montagne"/></div>
+    <div class="field"><label>Sous-titre</label><input type="text" id="t-sub" value="420 m² · Vue Mont-Blanc · Ski-in / ski-out"/></div>
+    <div class="two">
+      <div class="field"><label>Ligne prix (optionnel)</label><input type="text" id="t-price" placeholder="ex : 8 900 000 € HAI"/></div>
+      <div class="field"><label>Signature</label><input type="text" id="t-sign" value="Megève"/></div>
+    </div>
+    <div class="notice" id="price-notice">Prix affiché = publicité immobilière : la légende doit indiquer le prix honoraires inclus (et le % à charge acquéreur le cas échéant), le DPE / GES et la mention Géorisques. La légende générée laisse des repères <b>[à compléter]</b> pour ces mentions.</div>
+
+    <div class="section-title">4 · Légende IA (FR + EN)</div>
+    <div class="field"><label>Objectif</label>
+      <select id="c-goal">
+        <option>Mettre en valeur un bien à vendre</option>
+        <option>Trouver des vendeurs (mandat)</option>
+        <option>Annoncer une vente réalisée</option>
+        <option>Signal off-market (sans adresse ni prix)</option>
+        <option>Partager une expertise marché</option>
+      </select>
+    </div>
+    <div class="field"><label>Faits sur le bien (dictée iPhone acceptée)</label>
+      <textarea id="c-facts" placeholder="Ex : chalet 420 m², 6 chambres, vieux bois de 1850, plein sud, piscine intérieure, à 300 m des pistes du Mont d'Arbois…"></textarea>
+    </div>
+    <button class="btn" id="btn-caption">✨ Rédiger la légende</button>
+  </div>
+
+  <!-- ───────── COLONNE APERÇU ───────── -->
+  <div class="preview-col">
+    <div class="canvas-wrap"><canvas id="cv" width="1080" height="1350"></canvas></div>
+    <button class="btn" id="btn-export" style="margin-top:12px">⬇ Exporter le visuel (PNG 1080 px)</button>
+    <p class="hint">Sur iPhone, « Exporter » ouvre le menu de partage : choisissez « Enregistrer l'image » pour l'ajouter à Photos, puis publiez depuis Instagram. Les réglages de texte sont mémorisés sur cet appareil ; la photo ne quitte jamais votre téléphone.</p>
+    <div class="section-title" style="margin-top:22px">Légende</div>
+    <textarea class="caption-out" id="caption" placeholder="La légende FR + EN apparaîtra ici. Vous pouvez la modifier avant de la copier."></textarea>
+    <button class="btn-outline" id="btn-copy">Copier la légende</button>
+  </div>
+</div>
+
+<footer>Mathias Guetat</footer>
+
+<script>
+/* ============ ÉTAT ============ */
+var SIZES = { portrait:[1080,1350], square:[1080,1080], story:[1080,1920] };
+var S = { fmt:'portrait', tpl:'editorial', img:null };
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var C = { navy:'#1A1D2E', royal:'#0D2472', royalDeep:'#0A1B57', teal:'#1A8FAF', cream:'#F8F6F2' };
+var SERIF = '"Cormorant Garamond", Georgia, serif';
+var SANS = 'Montserrat, Helvetica, Arial, sans-serif';
+var TEXT_IDS = ['t-eyebrow','t-title','t-sub','t-price','t-sign','c-goal','c-facts'];
+
+function $(id){ return document.getElementById(id); }
+function val(id){ return $(id).value.trim(); }
+
+/* ============ CHIPS ============ */
+function bindChips(groupId, key){
+  var chips = $(groupId).querySelectorAll('.chip');
+  for (var i=0;i<chips.length;i++){
+    chips[i].addEventListener('click', function(){
+      for (var j=0;j<chips.length;j++) chips[j].classList.remove('on');
+      this.classList.add('on');
+      S[key] = this.getAttribute('data-v');
+      save(); draw();
+    });
+  }
+}
+function setChip(groupId, v){
+  var chips = $(groupId).querySelectorAll('.chip');
+  for (var i=0;i<chips.length;i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-v')===v);
+}
+
+/* ============ DESSIN ============ */
+function spaced(text, px){ /* lettrage espacé : fallback universel au letterSpacing canvas */
+  return text.split('').join(px > 0 ? ' '.repeat(px) : '');
+}
+function setFont(weight, size, family, style){
+  ctx.font = (style||'normal') + ' ' + weight + ' ' + size + 'px ' + family;
+}
+function wrap(text, maxW){
+  var words = text.split(/\s+/), lines = [], line = '';
+  for (var i=0;i<words.length;i++){
+    var test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line){ lines.push(line); line = words[i]; }
+    else line = test;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+function drawPhoto(x, y, w, h){
+  if (!S.img){
+    var g = ctx.createLinearGradient(x, y, x+w, y+h);
+    g.addColorStop(0, C.royal); g.addColorStop(1, C.royalDeep);
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+    setFont(400, 26, SANS); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.textAlign = 'center';
+    ctx.fillText('AJOUTEZ UNE PHOTO', x+w/2, y+h/2);
+    return;
+  }
+  var img = S.img, zoom = $('zoom').value/100;
+  var scale = Math.max(w/img.width, h/img.height) * zoom;
+  var dw = img.width*scale, dh = img.height*scale;
+  var dx = x - (dw-w)*($('posx').value/100);
+  var dy = y - (dh-h)*($('posy').value/100);
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.drawImage(img, dx, dy, dw, dh);
+  ctx.restore();
+}
+function shadeBottom(x, y, w, h, strength){
+  var g = ctx.createLinearGradient(0, y, 0, y+h);
+  var a = Math.min(0.95, strength + 0.25);
+  g.addColorStop(0, 'rgba(10,27,87,0)');
+  g.addColorStop(0.35, 'rgba(10,27,87,' + (a*0.35).toFixed(3) + ')');
+  g.addColorStop(0.7, 'rgba(10,20,60,' + (a*0.8).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(10,20,60,' + a.toFixed(3) + ')');
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+}
+function signature(cx, y, color, small){
+  ctx.textAlign = 'center'; ctx.fillStyle = color;
+  setFont(300, small ? 30 : 36, SERIF);
+  ctx.fillText(spaced('DOUGLAS ELLIMAN', 3), cx, y);
+  var s = val('t-sign');
+  if (s){ setFont(400, small ? 14 : 16, SANS); ctx.fillText(spaced(s.toUpperCase(), 4), cx, y + (small?30:36)); }
+}
+function textBlock(cx, bottomY, maxW, color, align){
+  /* Empile de bas en haut : prix, sous-titre, titre, surtitre. Renvoie le haut du bloc. */
+  ctx.textAlign = align || 'center'; ctx.fillStyle = color;
+  var y = bottomY;
+  var price = val('t-price'), sub = val('t-sub'), title = val('t-title'), eb = val('t-eyebrow');
+  if (price){ setFont(500, 26, SANS); ctx.fillText(spaced(price.toUpperCase(), 2), cx, y); y -= 54; }
+  if (sub){
+    setFont(300, 28, SANS);
+    var sl = wrap(sub, maxW);
+    for (var i=sl.length-1;i>=0;i--){ ctx.fillText(sl[i], cx, y); y -= 42; }
+    y -= 14;
+  }
+  if (title){
+    setFont(400, 84, SERIF, 'italic');
+    var tl = wrap(title, maxW);
+    for (var k=tl.length-1;k>=0;k--){ ctx.fillText(tl[k], cx, y); y -= 88; }
+    y -= 4;
+  }
+  if (eb){
+    setFont(500, 20, SANS);
+    ctx.fillText(spaced(eb.toUpperCase(), 5), cx, y);
+    y -= 40;
+  }
+  return y;
+}
+function rule(cx, y, w, color){ ctx.fillStyle = color; ctx.fillRect(cx - w/2, y, w, 2); }
+
+function draw(){
+  var W = SIZES[S.fmt][0], H = SIZES[S.fmt][1];
+  if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+  ctx.clearRect(0,0,W,H);
+  ctx.textBaseline = 'alphabetic';
+  var shade = $('shade').value/100;
+  var story = S.fmt === 'story';
+  var safeBottom = story ? 330 : 0; /* zone masquée par l'interface des stories */
+
+  if (S.tpl === 'editorial'){
+    drawPhoto(0,0,W,H);
+    shadeBottom(0, H*0.35, W, H*0.65, Math.max(shade, 0.15));
+    var tg = ctx.createLinearGradient(0, 0, 0, 260);
+    tg.addColorStop(0, 'rgba(10,20,60,' + (0.25 + shade*0.4).toFixed(3) + ')'); tg.addColorStop(1, 'rgba(10,20,60,0)');
+    ctx.fillStyle = tg; ctx.fillRect(0,0,W,260);
+    signature(W/2, 92, '#fff', true);
+    var top = textBlock(W/2, H - 90 - safeBottom, W - 160, '#fff');
+    rule(W/2, top + 4, 60, 'rgba(255,255,255,.8)');
+  }
+  else if (S.tpl === 'frame'){
+    ctx.fillStyle = C.cream; ctx.fillRect(0,0,W,H);
+    var m = 54, band = story ? 640 : (S.fmt==='square' ? 360 : 420);
+    var ph = H - m - band;
+    drawPhoto(m, m, W - 2*m, ph);
+    if (shade > 0){ ctx.fillStyle = 'rgba(10,20,60,' + (shade*0.25) + ')'; ctx.fillRect(m, m, W-2*m, ph); }
+    var bottom = H - (story ? safeBottom + 40 : 70);
+    signature(W/2, bottom - 30, C.royal, true);
+    textBlock(W/2, bottom - 110, W - 200, C.navy);
+  }
+  else if (S.tpl === 'offmarket'){
+    drawPhoto(0,0,W,H);
+    ctx.fillStyle = 'rgba(10,27,87,' + Math.max(0.55, shade) + ')'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2;
+    ctx.strokeRect(48, 48, W-96, H-96 - safeBottom*0.6);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+    setFont(500, 22, SANS); ctx.fillText(spaced('OFF-MARKET · CONFIDENTIEL', 6), W/2, H*0.36);
+    rule(W/2, H*0.36 + 34, 60, 'rgba(255,255,255,.8)');
+    setFont(400, 80, SERIF, 'italic');
+    var t = val('t-title') || 'Présentation privée';
+    var ls = wrap(t, W - 220), y0 = H*0.36 + 140;
+    for (var i=0;i<ls.length;i++) ctx.fillText(ls[i], W/2, y0 + i*88);
+    var sub = val('t-sub');
+    if (sub){ setFont(300, 28, SANS); var sl = wrap(sub, W-240); for (var j=0;j<sl.length;j++) ctx.fillText(sl[j], W/2, y0 + ls.length*88 + 20 + j*42); }
+    signature(W/2, H - 150 - safeBottom*0.6, '#fff');
+  }
+  else if (S.tpl === 'sold'){
+    drawPhoto(0,0,W,H);
+    shadeBottom(0, H*0.4, W, H*0.6, Math.max(shade, 0.15));
+    /* bandeau VENDU */
+    setFont(500, 30, SANS);
+    var label = spaced('VENDU · SOLD', 5);
+    var bw = ctx.measureText(label).width + 120, bh = 96, bx = W/2 - bw/2, by = story ? 240 : 140;
+    ctx.fillStyle = C.royal; ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(bx+10, by+10, bw-20, bh-20);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.fillText(label, W/2, by + 60);
+    var top2 = textBlock(W/2, H - 200 - safeBottom, W - 160, '#fff');
+    rule(W/2, top2 + 4, 60, 'rgba(255,255,255,.8)');
+    signature(W/2, H - 110 - safeBottom, '#fff', true);
+  }
+  $('price-notice').style.display = val('t-price') ? 'block' : 'none';
+}
+
+/* ============ PHOTO ============ */
+$('photo').addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  if (!f) return;
+  var url = URL.createObjectURL(f);
+  var img = new Image();
+  img.onload = function(){ S.img = img; $('upload-label').firstChild.nodeValue = '📷 ' + f.name + ' — changer '; draw(); };
+  img.onerror = function(){ showError('Image illisible. Sur iPhone, réglez Appareil photo › Formats sur « Le plus compatible » ou exportez la photo en JPEG.'); };
+  img.src = url;
+});
+['zoom','shade','posx','posy'].forEach(function(id){ $(id).addEventListener('input', draw); });
+['t-eyebrow','t-title','t-sub','t-price','t-sign'].forEach(function(id){ $(id).addEventListener('input', function(){ save(); draw(); }); });
+['c-goal','c-facts'].forEach(function(id){ $(id).addEventListener('input', save); });
+
+/* ============ EXPORT ============ */
+$('btn-export').addEventListener('click', function(){
+  var name = 'douglas-elliman-' + S.tpl + '-' + S.fmt + '.png';
+  cv.toBlob(function(blob){
+    if (!blob){ showError('Export impossible sur ce navigateur.'); return; }
+    var file = (typeof File === 'function') ? new File([blob], name, {type:'image/png'}) : null;
+    if (file && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(function(){});
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  }, 'image/png');
+});
+
+/* ============ LÉGENDE IA ============ */
+function getApiUrl(){ return window.location.protocol + '//' + window.location.host + '/.netlify/functions/claude'; }
+function showError(msg){ var b = $('error-bar'); b.textContent = msg; b.style.display = 'block'; window.scrollTo({top:0, behavior:'smooth'}); }
+function clearError(){ $('error-bar').style.display = 'none'; }
+
+var SYSTEM = [
+  'Tu rédiges des légendes Instagram pour Douglas Elliman Megève (immobilier de prestige, Alpes françaises : Megève, Combloux, Courchevel, Chamonix).',
+  'Clientèle : environ 80 % genevoise / suisse, le reste Golfe et international.',
+  'Règles impératives :',
+  '- Ton sobre, éditorial, discret. Bannis « exceptionnel », « rare », « unique », « coup de cœur », « magnifique » sauf fait justificatif juste après. Préfère le concret (orientation, vue, distance aux pistes, matériaux, surface).',
+  '- N\'invente JAMAIS une prestation, une vue, une distance, un chiffre ou un prix. Si une information utile manque, écris un repère visible [à compléter : …].',
+  '- Si un prix est communiqué, ajoute en fin de version FR une ligne de mentions : « Prix honoraires inclus : … — DPE : [à compléter] — GES : [à compléter] — Informations sur les risques : georisques.gouv.fr ».',
+  '- Off-market : ni adresse précise, ni prix ; invite à un échange privé.',
+  '- Livre exactement ce format, sans autre commentaire :',
+  'FR',
+  '<accroche d\'une ligne>',
+  '<corps 3 à 6 lignes courtes>',
+  '<appel à l\'action discret : message privé ou lien en bio>',
+  '',
+  'EN',
+  '<une vraie version anglaise, pas une traduction mot à mot, même structure>',
+  '',
+  '<12 à 18 hashtags pertinents FR/EN, mélange local (#megeve #montdarbois #hautesavoie) et luxe (#alpineliving #luxurychalet), sur une seule ligne>',
+  '',
+  'Limite : 2 200 caractères au total. Pas de markdown, pas d\'astérisques. Emojis : 0 à 2, sobres.'
+].join('\n');
+
+$('btn-caption').addEventListener('click', function(){
+  clearError();
+  var facts = val('c-facts');
+  var visual = [
+    'Surtitre du visuel : ' + (val('t-eyebrow') || '—'),
+    'Titre du visuel : ' + (val('t-title') || '—'),
+    'Sous-titre du visuel : ' + (val('t-sub') || '—'),
+    'Prix affiché : ' + (val('t-price') || 'aucun'),
+    'Gabarit : ' + {editorial:'éditorial (bien à vendre)', frame:'passe-partout', offmarket:'off-market confidentiel', sold:'bien vendu'}[S.tpl]
+  ].join('\n');
+  var user = 'Objectif : ' + val('c-goal') + '\n\n' + visual + '\n\nFaits fournis par Mathias (dictée possible, corrige la reconnaissance vocale sans rien ajouter) :\n' + (facts || '(aucun — reste général et laisse des repères [à compléter])');
+
+  var btn = this; btn.disabled = true; btn.textContent = 'Rédaction en cours…';
+  var done = function(){ btn.disabled = false; btn.textContent = '✨ Rédiger la légende'; };
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', getApiUrl(), true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.timeout = 45000;
+  xhr.onload = function(){
+    done();
+    try {
+      var data = JSON.parse(xhr.responseText);
+      if (xhr.status === 200 && data.content && data.content[0] && data.content[0].text){
+        $('caption').value = data.content[0].text.trim(); save();
+      } else {
+        showError('Erreur : ' + ((data.error && (data.error.message || data.error)) || ('HTTP ' + xhr.status)));
+      }
+    } catch(e){ showError('Réponse illisible du serveur (HTTP ' + xhr.status + ').'); }
+  };
+  xhr.onerror = function(){ done(); showError('Erreur réseau — la légende IA fonctionne sur le site Netlify, pas en ouvrant le fichier en local.'); };
+  xhr.ontimeout = function(){ done(); showError('Délai dépassé — réessayez.'); };
+  xhr.send(JSON.stringify({ max_tokens: 1200, system: SYSTEM, messages: [{ role:'user', content: user }] }));
+});
+
+$('btn-copy').addEventListener('click', function(){
+  var t = $('caption'), btn = this;
+  var ok = function(){ btn.textContent = '✓ Copiée'; btn.classList.add('done'); setTimeout(function(){ btn.textContent = 'Copier la légende'; btn.classList.remove('done'); }, 1800); };
+  if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t.value).then(ok, function(){ t.select(); document.execCommand('copy'); ok(); }); }
+  else { t.select(); document.execCommand('copy'); ok(); }
+});
+
+/* ============ MÉMOIRE LOCALE ============ */
+function save(){
+  try {
+    var d = { fmt:S.fmt, tpl:S.tpl, caption:$('caption').value };
+    TEXT_IDS.forEach(function(id){ d[id] = $(id).value; });
+    localStorage.setItem('de-studio', JSON.stringify(d));
+  } catch(e){}
+}
+function load(){
+  try {
+    var d = JSON.parse(localStorage.getItem('de-studio') || 'null');
+    if (!d) return;
+    TEXT_IDS.forEach(function(id){ if (typeof d[id] === 'string') $(id).value = d[id]; });
+    if (d.caption) $('caption').value = d.caption;
+    if (SIZES[d.fmt]) S.fmt = d.fmt;
+    if (d.tpl) S.tpl = d.tpl;
+    setChip('fmt-chips', S.fmt); setChip('tpl-chips', S.tpl);
+  } catch(e){}
+}
+$('caption').addEventListener('input', save);
+
+/* ============ INIT ============ */
+bindChips('fmt-chips','fmt');
+bindChips('tpl-chips','tpl');
+load();
+draw();
+/* Le canvas n'utilise les polices web qu'une fois chargées */
+if (document.fonts && document.fonts.load){
+  Promise.all([
+    document.fonts.load('italic 400 84px "Cormorant Garamond"'),
+    document.fonts.load('300 36px "Cormorant Garamond"'),
+    document.fonts.load('300 28px Montserrat'),
+    document.fonts.load('500 20px Montserrat')
+  ]).then(draw, draw);
+}
+</script>
+</body>
+</html>

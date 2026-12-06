@@ -9,6 +9,8 @@
 ## Execution & Validation (Highest Priority)
 1. **[2026-12-04] Cloud sessions are ephemeral: `~/.claude` is wiped**
    Do instead: install skills inside the repo (`.agents/skills/<name>` + symlink in `.claude/skills/`) and commit them.
+2. **[2026-12-06] `uv tool install reverse-api-engineer` picks Python 3.10 by default and crashes**
+   Do instead: `uv tool install --python 3.12 reverse-api-engineer` (re-run each session, the container is wiped), then `reverse-api-engineer agent ... --headless --dry-run` to check.
 
 ## Studio Instagram (studio.html)
 1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**

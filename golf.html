@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<!-- Page « Golf & Alpes » – Douglas Elliman Megève -->
+<!-- Charte : .claude/design/ysl/DESIGN.md (noir sur blanc, 12px majuscules, angles droits, aucune ombre) -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Douglas Elliman · Golf &amp; Alpes</title>
+  <style>
+    :root{
+      --ink:#000;--canvas:#fff;--packshot:#f8f7f5;--muted:#999;
+      --xs:8px;--sm:12px;--md:16px;--lg:24px;--xl:32px;--xxl:40px;--gutter:68px;
+      --block-top:120px;--block-bottom:160px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--canvas);color:var(--ink);font:400 12px/16px "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .up{text-transform:uppercase}
+    .b{font-weight:700}
+    [data-lang="en"] [lang="fr"],[data-lang="fr"] [lang="en"]{display:none!important}
+
+    /* ── NAV ── */
+    .nav{position:absolute;inset:0 0 auto 0;height:80px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--xl);color:var(--canvas);text-transform:uppercase;z-index:2}
+    .nav-links{display:flex}
+    .nav-links a,.nav-utils a,.nav-utils button{padding:0 12px;font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:uppercase}
+    .nav-links a:first-child{padding-left:0}
+    .wordmark{font-size:15px;letter-spacing:6px;font-weight:400;text-align:center}
+    .nav-utils{display:flex;justify-content:flex-end}
+    .nav-utils button[aria-pressed="true"]{font-weight:700}
+
+    /* ── HERO ── */
+    .hero{position:relative;height:min(92vh,860px);min-height:560px;background:#0b0b0b;overflow:hidden;color:var(--canvas)}
+    .hero svg{position:absolute;inset:0;width:100%;height:100%}
+    .hero-text{position:absolute;left:0;right:0;bottom:var(--block-top);text-align:center;text-transform:uppercase}
+    .hero-text p+p{margin-top:var(--md)}
+    .hero-text .btn-ghost{margin-top:var(--lg)}
+
+    /* ── BUTTONS ── */
+    .btn{display:inline-block;background:var(--ink);color:var(--canvas);padding:10px 20px;line-height:12px;text-transform:uppercase;border:0;font:inherit;cursor:pointer}
+    .btn-ghost{display:inline-block;padding:10px 20px;line-height:12px;text-transform:uppercase;color:inherit;border-bottom:1px solid currentColor;padding:4px 0}
+
+    /* ── SECTIONS ── */
+    section{padding:var(--block-top) var(--xl) 0}
+    section:last-of-type{padding-bottom:var(--block-bottom)}
+    .section-title{text-align:center;text-transform:uppercase;font-weight:700;margin-bottom:var(--xl)}
+    .col{max-width:653px;margin:0 auto}
+    .lede{text-align:center;max-width:520px;margin:0 auto var(--xl);line-height:18px}
+
+    /* editorial feature */
+    .feature figure{aspect-ratio:4/5;background:var(--packshot);overflow:hidden}
+    .feature figure svg{width:100%;height:100%;display:block}
+    .caption{text-align:center;padding:var(--md) 0;text-transform:uppercase}
+    .caption .b{display:block}
+    .caption a{display:inline-block;margin-top:var(--xs);border-bottom:1px solid var(--ink)}
+
+    /* three-up grid */
+    .grid{max-width:892px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);column-gap:var(--gutter);row-gap:var(--md)}
+    .tile figure{aspect-ratio:4/5;background:var(--packshot);display:flex;align-items:center;justify-content:center}
+    .tile figure svg{width:62%;height:auto}
+    .tile .caption span{display:block}
+
+    /* scorecard */
+    .score{width:100%;border-collapse:collapse;text-transform:uppercase}
+    .score th,.score td{padding:var(--sm) var(--md);text-align:left;vertical-align:top;border-bottom:1px solid var(--ink)}
+    .score th{font-weight:700}
+    .score td:first-child,.score th:first-child{width:56px;padding-left:0}
+    .score td:last-child,.score th:last-child{text-align:right;padding-right:0;width:64px}
+    .score tfoot td{font-weight:700;border-bottom:0}
+    .score td .note{display:block;text-transform:none;color:#555;margin-top:4px;line-height:16px}
+
+    /* advisor */
+    .advisor{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);max-width:892px;margin:0 auto;align-items:center}
+    .advisor figure{aspect-ratio:4/5;background:#0b0b0b}
+    .advisor figure svg{width:100%;height:100%;display:block}
+    .advisor h3{font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:var(--md)}
+    .advisor p{line-height:18px}
+    .advisor p+p{margin-top:var(--md)}
+    .advisor .btn{margin-top:var(--lg)}
+
+    /* form */
+    form{max-width:653px;margin:0 auto}
+    .req{text-align:right;margin-bottom:var(--xl);text-transform:uppercase}
+    .field{margin-bottom:var(--xxl)}
+    .field label{display:block;font-weight:700;text-transform:uppercase;padding-bottom:4px}
+    .field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid var(--ink);background:var(--canvas);padding:12px 32px 12px 0;font:inherit;color:var(--ink);text-transform:uppercase;outline:none;appearance:none;-webkit-appearance:none}
+    .field textarea{text-transform:none;resize:vertical;min-height:80px}
+    .field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000'/%3E%3C/svg%3E") right 4px center/10px no-repeat}
+    .field input::placeholder,.field textarea::placeholder{color:var(--muted)}
+    .field input:focus,.field select:focus,.field textarea:focus{border-bottom-width:2px;padding-bottom:11px}
+    .row2{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--xl)}
+    .consent{display:flex;gap:var(--sm);align-items:flex-start;margin-bottom:var(--xl);line-height:16px}
+    .consent input{margin-top:2px;accent-color:#000;flex:none}
+    form .btn{width:100%;padding:16px 20px}
+    .sent{display:none;text-align:center;text-transform:uppercase;margin-top:var(--lg)}
+
+    /* footer */
+    footer{padding:var(--xxl) var(--xl) var(--xl);text-transform:uppercase}
+    .foot{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--xl);max-width:1376px;margin:0 auto}
+    .foot h4{font-size:12px;font-weight:700;margin-bottom:var(--md)}
+    .foot a,.foot span{display:block;line-height:20px}
+    .legal{text-align:center;margin-top:var(--block-top);color:var(--muted);text-transform:none;line-height:16px}
+
+    @media (max-width:1023px){
+      .nav-links{display:none}
+      .nav{grid-template-columns:1fr auto 1fr}
+      .grid{grid-template-columns:repeat(2,1fr);column-gap:var(--lg)}
+      .advisor{grid-template-columns:1fr;gap:var(--xl)}
+      .foot{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      section{padding:80px var(--md) 0}
+      .nav{padding:0 var(--md)}
+      .wordmark{font-size:12px;letter-spacing:4px}
+      .grid{grid-template-columns:1fr}
+      .row2{grid-template-columns:1fr}
+      .foot{grid-template-columns:1fr}
+      .hero-text{bottom:80px;padding:0 var(--md)}
+    }
+  </style>
+</head>
+<body data-lang="fr">
+
+<header class="nav">
+  <nav class="nav-links" aria-label="Navigation">
+    <a href="index.html"><span lang="fr">Publications</span><span lang="en">Posts</span></a>
+    <a href="#parcours"><span lang="fr">Golf</span><span lang="en">Golf</span></a>
+    <a href="estimation.html"><span lang="fr">Estimation</span><span lang="en">Valuation</span></a>
+  </nav>
+  <div class="wordmark">Douglas Elliman</div>
+  <div class="nav-utils">
+    <button type="button" data-set="fr" aria-pressed="true">FR</button>
+    <button type="button" data-set="en" aria-pressed="false">EN</button>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<!-- ── HERO : green, drapeau, courbes de niveau, Mont-Blanc ── -->
+<div class="hero" role="img" aria-label="Green de golf et silhouette des Alpes">
+  <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1440" height="860" fill="#0b0b0b"/>
+    <!-- montagnes -->
+    <path d="M0 420 L180 300 L260 340 L420 190 L520 260 L640 150 L760 250 L860 210 L1000 300 L1120 230 L1260 320 L1440 260 L1440 860 L0 860Z" fill="#161616"/>
+    <path d="M420 190 L470 225 L445 222 L430 240 L405 212Z M640 150 L700 200 L668 194 L650 214 L622 175Z M1120 230 L1160 258 L1136 255 L1112 248Z" fill="#3a3a3a"/>
+    <!-- fairway en courbes de niveau -->
+    <g fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="1">
+      <ellipse cx="720" cy="720" rx="720" ry="190"/>
+      <ellipse cx="720" cy="730" rx="600" ry="150"/>
+      <ellipse cx="720" cy="740" rx="480" ry="115"/>
+      <ellipse cx="720" cy="748" rx="360" ry="84"/>
+      <ellipse cx="720" cy="754" rx="250" ry="56"/>
+      <ellipse cx="720" cy="758" rx="150" ry="33"/>
+    </g>
+    <ellipse cx="1060" cy="762" rx="70" ry="15" fill="#fff" fill-opacity=".08"/>
+    <!-- drapeau -->
+    <line x1="1062" y1="760" x2="1062" y2="524" stroke="#fff" stroke-width="2"/>
+    <path d="M1062 526 L1128 546 L1062 566Z" fill="#fff"/>
+    <ellipse cx="1062" cy="762" rx="7" ry="2" fill="#000"/>
+  </svg>
+  <div class="hero-text">
+    <p class="b">Megève — <span lang="fr">Golf &amp; Alpes</span><span lang="en">Golf &amp; Alps</span></p>
+    <p lang="fr">Chalets et propriétés au bord des parcours</p>
+    <p lang="en">Chalets and estates on the fairway</p>
+    <a class="btn-ghost" href="#contact"><span lang="fr">Confier un bien</span><span lang="en">List a property</span></a>
+  </div>
+</div>
+
+<main>
+
+<!-- ── ÉDITORIAL ── -->
+<section id="parcours" class="feature">
+  <h2 class="section-title"><span lang="fr">Vivre au bord du parcours</span><span lang="en">Living on the course</span></h2>
+  <p class="lede" lang="fr">Une partie de notre clientèle choisit Megève autant pour l'été que pour l'hiver. Elle cherche un chalet ou un appartement proche d'un golf, avec la vue sur le massif du Mont-Blanc.</p>
+  <p class="lede" lang="en">Part of our clientele chooses Megève as much for summer as for winter. They are looking for a chalet or an apartment close to a golf course, with a view of the Mont-Blanc range.</p>
+  <div class="col">
+    <figure role="img" aria-label="Chalet en bordure de fairway">
+      <svg viewBox="0 0 653 817" aria-hidden="true">
+        <rect width="653" height="817" fill="#f8f7f5"/>
+        <path d="M0 330 L120 230 L210 280 L330 150 L450 260 L540 200 L653 280 L653 817 L0 817Z" fill="#ecebe8"/>
+        <g fill="none" stroke="#000" stroke-opacity=".18">
+          <path d="M-40 640 C 160 560, 480 560, 700 640"/>
+          <path d="M-40 680 C 160 600, 480 600, 700 680"/>
+          <path d="M-40 720 C 160 640, 480 640, 700 720"/>
+          <path d="M-40 760 C 160 680, 480 680, 700 760"/>
+        </g>
+        <!-- chalet -->
+        <g fill="none" stroke="#000" stroke-width="1.5">
+          <path d="M210 520 L326 420 L442 520"/>
+          <rect x="236" y="500" width="180" height="110"/>
+          <rect x="300" y="545" width="52" height="65"/>
+          <path d="M250 520 H402 M250 530 H402"/>
+          <rect x="252" y="545" width="34" height="30"/><rect x="366" y="545" width="34" height="30"/>
+        </g>
+        <!-- drapeau -->
+        <line x1="530" y1="690" x2="530" y2="600" stroke="#000" stroke-width="1.5"/>
+        <path d="M530 601 L560 610 L530 619Z" fill="#000"/>
+      </svg>
+    </figure>
+    <div class="caption">
+      <span class="b"><span lang="fr">Chalets · Mont d'Arbois</span><span lang="en">Chalets · Mont d'Arbois</span></span>
+      <a href="#recherche"><span lang="fr">Découvrir</span><span lang="en">Discover</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CE QUE NOUS RECHERCHONS : 3 tuiles ── -->
+<section id="recherche">
+  <h2 class="section-title"><span lang="fr">Biens recherchés</span><span lang="en">Properties wanted</span></h2>
+  <div class="grid">
+    <article class="tile">
+      <figure aria-hidden="true">
+        <svg viewBox="0 0 160 160"><g fill="none" stroke="#000" stroke-width="1.5"><path d="M20 90 L80 40 L140 90"/><rect x="34" y="80" width="92" height="56"/><rect x="70" y="104" width="20" height="32"/><path d="M8 146 H152"/></g></svg>
+      </figure>
+      <div class="caption">
+        <span class="b"><span lang="fr">Chalet en bord de parcours</span><span lang="en">Chalet on the course</span></span>
+        <span lang="fr">Accès direct au golf</span><span lang="en">Direct course access</span>
+      </div>
+    </article>
+    <article class="tile">
+      <figure aria-hidden="true">
+        <svg viewBox="0 0 160 160"><g fill="none" stroke="#000" stroke-width="1.5"><rect x="40" y="30" width="80" height="106"/><path d="M40 62 H120 M40 94 H120"/><rect x="54" y="40" width="22" height="14"/><rect x="84" y="40" width="22" height="14"/><rect x="54" y="72" width="22" height="14"/><rect x="84" y="72" width="22" height="14"/><path d="M8 146 H152"/></g></svg>
+      </figure>
+      <div class="caption">
+        <span class="b"><span lang="fr">Appartement vue green</span><span lang="en">Apartment, green view</span></span>
+        <span lang="fr">Dernier étage, terrasse</span><span lang="en">Top floor, terrace</span>
+      </div>
+    </article>
+    <article class="tile">
+      <figure aria-hidden="true">
+        <svg viewBox="0 0 160 160"><g fill="none" stroke="#000" stroke-width="1.5"><ellipse cx="80" cy="118" rx="64" ry="18"/><ellipse cx="80" cy="120" rx="40" ry="10"/><path d="M80 120 V36"/></g><path d="M80 37 L112 47 L80 57Z" fill="#000"/><circle cx="80" cy="120" r="2.5" fill="#000"/></svg>
+      </figure>
+      <div class="caption">
+        <span class="b"><span lang="fr">Propriété avec green privé</span><span lang="en">Estate with private green</span></span>
+        <span lang="fr">Calme et intimité</span><span lang="en">Privacy and calm</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ── CARTE DE SCORE : critères de recherche ── -->
+<section>
+  <h2 class="section-title"><span lang="fr">Carte de score</span><span lang="en">Scorecard</span></h2>
+  <p class="lede" lang="fr">Les critères de nos acquéreurs, trou par trou.</p>
+  <p class="lede" lang="en">Our buyers' criteria, hole by hole.</p>
+  <div class="col">
+    <table class="score">
+      <thead>
+        <tr><th><span lang="fr">Trou</span><span lang="en">Hole</span></th><th><span lang="fr">Critère</span><span lang="en">Criterion</span></th><th>Par</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td><span lang="fr">Emplacement</span><span lang="en">Location</span><span class="note" lang="fr">Megève, Demi-Quartier, Combloux, Praz-sur-Arly, Saint-Gervais</span><span class="note" lang="en">Megève, Demi-Quartier, Combloux, Praz-sur-Arly, Saint-Gervais</span></td><td>4</td></tr>
+        <tr><td>02</td><td><span lang="fr">Proximité du golf</span><span lang="en">Distance to the course</span><span class="note" lang="fr">En bordure, ou quelques minutes à pied</span><span class="note" lang="en">On the course, or a short walk away</span></td><td>5</td></tr>
+        <tr><td>03</td><td><span lang="fr">Vue</span><span lang="en">View</span><span class="note" lang="fr">Massif du Mont-Blanc, fairway, vallée</span><span class="note" lang="en">Mont-Blanc range, fairway, valley</span></td><td>4</td></tr>
+        <tr><td>04</td><td><span lang="fr">Exposition</span><span lang="en">Aspect</span><span class="note" lang="fr">Sud, sud-ouest</span><span class="note" lang="en">South, south-west</span></td><td>3</td></tr>
+        <tr><td>05</td><td><span lang="fr">Usage quatre saisons</span><span lang="en">Four-season use</span><span class="note" lang="fr">Ski l'hiver, golf l'été</span><span class="note" lang="en">Ski in winter, golf in summer</span></td><td>4</td></tr>
+        <tr><td>06</td><td><span lang="fr">Prestations</span><span lang="en">Amenities</span><span class="note" lang="fr">Local à clubs et à skis, garage, spa</span><span class="note" lang="en">Club and ski room, garage, spa</span></td><td>3</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td></td><td><span lang="fr">Total</span><span lang="en">Total</span></td><td>23</td></tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<!-- ── LE CONSEILLER ── -->
+<section>
+  <div class="advisor">
+    <figure role="img" aria-label="Silhouette d'un golfeur en fin de swing">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <rect width="400" height="500" fill="#0b0b0b"/>
+        <path d="M0 400 L90 330 L150 360 L240 280 L320 340 L400 300 L400 500 L0 500Z" fill="#161616"/>
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="200" cy="170" r="14"/>
+          <path d="M200 184 L196 270"/>
+          <path d="M196 270 L176 340 L170 410"/>
+          <path d="M196 270 L222 334 L238 404 L250 404"/>
+          <path d="M199 205 L232 190 L248 162"/>
+          <path d="M199 205 L228 196 L248 162"/>
+          <path d="M248 162 L150 110"/>
+        </g>
+        <path d="M0 410 H400" stroke="#fff" stroke-opacity=".25"/>
+      </svg>
+    </figure>
+    <div>
+      <h3><span lang="fr">Le regard du golfeur</span><span lang="en">A golfer's eye</span></h3>
+      <p lang="fr">Votre conseiller est aussi joueur de golf professionnel : les attentes de ceux qui partagent leur année entre les pistes et les parcours lui sont familières.</p>
+      <p lang="fr">Chaque bien est présenté avec discrétion à une clientèle qualifiée, en France, en Suisse et au-delà.</p>
+      <p lang="en">Your advisor is also a professional golfer, with first-hand knowledge of what matters to buyers who divide their year between the slopes and the fairways.</p>
+      <p lang="en">Every property is presented discreetly to a qualified clientele, in France, Switzerland and beyond.</p>
+      <a class="btn" href="#contact"><span lang="fr">Prendre rendez-vous</span><span lang="en">Book a meeting</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <h2 class="section-title"><span lang="fr">Confier un bien</span><span lang="en">List a property</span></h2>
+  <form name="golf-vendeur" method="POST" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value="golf-vendeur"/>
+    <p hidden><label>Ne pas remplir <input name="website"/></label></p>
+    <p class="req"><span lang="fr">* Champs obligatoires</span><span lang="en">* Required fields</span></p>
+
+    <div class="row2">
+      <div class="field">
+        <label for="type"><span lang="fr">Type de bien *</span><span lang="en">Property type *</span></label>
+        <select id="type" name="type" required>
+          <option value="">—</option>
+          <option>Chalet</option>
+          <option value="Appartement">Appartement / Apartment</option>
+          <option value="Propriete">Propriété / Estate</option>
+          <option value="Terrain">Terrain / Land</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="commune"><span lang="fr">Commune *</span><span lang="en">Town *</span></label>
+        <select id="commune" name="commune" required>
+          <option value="">—</option>
+          <option>Megève</option><option>Demi-Quartier</option><option>Combloux</option>
+          <option>Praz-sur-Arly</option><option>Saint-Gervais-les-Bains</option>
+          <option value="Autre">Autre / Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="golf"><span lang="fr">Distance au golf</span><span lang="en">Distance to the course</span></label>
+      <select id="golf" name="distance-golf">
+        <option value="">—</option>
+        <option value="Bordure">En bordure / On the course</option>
+        <option value="A pied">À pied / Walking distance</option>
+        <option value="Voiture">En voiture / By car</option>
+      </select>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="nom"><span lang="fr">Nom *</span><span lang="en">Name *</span></label>
+        <input id="nom" name="nom" autocomplete="name" required/>
+      </div>
+      <div class="field">
+        <label for="tel"><span lang="fr">Téléphone</span><span lang="en">Phone</span></label>
+        <input id="tel" name="telephone" type="tel" autocomplete="tel"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">E-mail *</label>
+      <input id="email" name="email" type="email" autocomplete="email" required/>
+    </div>
+
+    <div class="field">
+      <label for="msg">Message</label>
+      <textarea id="msg" name="message" rows="3"></textarea>
+    </div>
+
+    <label class="consent">
+      <input type="checkbox" name="consentement" required/>
+      <span lang="fr">J'accepte que mes données soient utilisées uniquement pour traiter ma demande. *</span>
+      <span lang="en">I agree that my data will be used only to handle my request. *</span>
+    </label>
+
+    <button class="btn" type="submit"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
+  </form>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>Megève</h4>
+      <span>[à compléter : adresse de l'agence]</span>
+      <span>[à compléter : téléphone]</span>
+    </div>
+    <div>
+      <h4><span lang="fr">Services</span><span lang="en">Services</span></h4>
+      <a href="estimation.html"><span lang="fr">Estimation</span><span lang="en">Valuation</span></a>
+      <a href="#contact"><span lang="fr">Confier un bien</span><span lang="en">List a property</span></a>
+      <a href="#recherche"><span lang="fr">Biens recherchés</span><span lang="en">Properties wanted</span></a>
+    </div>
+    <div>
+      <h4><span lang="fr">Mentions légales</span><span lang="en">Legal</span></h4>
+      <span>[à compléter : carte T, RCP, médiateur]</span>
+      <span><span lang="fr">Données personnelles</span><span lang="en">Privacy</span></span>
+    </div>
+    <div>
+      <h4><span lang="fr">Suivez-nous</span><span lang="en">Follow us</span></h4>
+      <span>Instagram</span>
+      <span>LinkedIn</span>
+    </div>
+  </div>
+  <p class="legal">© Douglas Elliman · Megève</p>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
+    const l = b.dataset.set;
+    document.body.dataset.lang = l;
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-set]').forEach(x => x.setAttribute('aria-pressed', x.dataset.set === l));
+  }));
+</script>
+</body>
+</html>

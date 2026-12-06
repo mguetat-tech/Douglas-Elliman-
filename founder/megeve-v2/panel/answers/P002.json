@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix ne me gêne pas, mais j'ai déjà mon gardien et mes habitudes depuis des années, et je ne vais pas confier les clés de mon chalet et mon agenda à une agence immobilière que je découvre dans une publicité. Une agence, à Megève, ça parle, ça vend, ça a intérêt à savoir qui possède quoi.",
+  "objection": "Un accord de confidentialité ne suffit pas : c'est une agence immobilière, elle connaît tout le monde et vit de l'information. Qui verra mon chalet, mes invités, mes allées et venues ? Et je n'ai aucune envie de louer ma maison, ni qu'on me présente au Mont d'Arbois où j'ai déjà mes entrées.",
+  "would_change_my_mind": "Qu'une amie de mon cercle, à Genève, l'utilise depuis une ou deux saisons et me le recommande personnellement, avec un gestionnaire que je rencontre seule et qui ne travaille pas côté transactions de l'agence.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 25000,
+  "price_too_expensive": 40000
+}

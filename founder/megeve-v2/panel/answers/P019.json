@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Je viens à Megève depuis l'enfance : j'ai déjà mes artisans, mes moniteurs, mes amis, et quelqu'un qui s'occupe du chalet et de la location quand je n'y suis pas. Je n'ai pas besoin qu'on m'introduise au Mont d'Arbois, et payer une agence pour remplacer un réseau qui marche ne m'apporte rien.",
+  "objection": "C'est une agence immobilière : elle verrait mes séjours, mes locataires, mes travaux, et vivrait de ce que se dit dans la station. Un accord de confidentialité ne change rien au fait que Megève est un village où tout se sait.",
+  "would_change_my_mind": "Que mon gardien actuel arrête ou que ma gestion locative se passe mal, et qu'un ami de confiance à Megève me recommande personnellement ce gestionnaire après l'avoir utilisé plusieurs saisons.",
+  "price_too_cheap": 3000,
+  "price_cheap": 6000,
+  "price_expensive": 15000,
+  "price_too_expensive": 25000
+}

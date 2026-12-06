@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne confie pas les clés de ma maison à quelqu'un que je découvre dans une annonce. Si aucun ami de mon cercle ne me le recommande, je ne m'engage pas, et 12 000 € n'y change rien.",
+  "objection": "Une agence immobilière qui gère mon chalet, le loue et m'introduit dans les clubs : c'est tout le contraire de la discrétion. Un accord de confidentialité ne m'empêche pas de craindre que tout Megève sache qui vient, quand, et ce que je possède.",
+  "would_change_my_mind": "Qu'un ami proche, client depuis plusieurs saisons, me dise qu'il en est très satisfait et que personne n'a jamais rien su de ses affaires.",
+  "price_too_cheap": 4000,
+  "price_cheap": 8000,
+  "price_expensive": 25000,
+  "price_too_expensive": 45000
+}

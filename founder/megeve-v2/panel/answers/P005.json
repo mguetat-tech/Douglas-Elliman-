@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je viens à Megève depuis l'enfance : j'ai déjà mon gardien, mes artisans, mes moniteurs et je joue au Mont d'Arbois depuis des années. Je n'ai pas besoin qu'on m'introduise où que ce soit, et payer 12 000 € par an pour ce que mon réseau fait déjà, non.",
+  "objection": "C'est une agence qui veut garder la main sur mon chalet et sur la location ; si j'achète chez eux, ce service devrait être offert, pas facturé 12 000 € par an.",
+  "would_change_my_mind": "L'avoir offert la première année avec l'achat du chalet, et un gestionnaire qui me fasse gagner plus en location qu'il ne coûte.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}

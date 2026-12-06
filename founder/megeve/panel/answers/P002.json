@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mon chalet est déjà installé, j'ai mon personnel, mes artisans et ma table au Mont d'Arbois depuis des années. Les cercles qui comptent ici ne s'ouvrent pas grâce à une agence immobilière qui vend un forfait, on y entre par des gens qu'on connaît.",
+  "objection": "Une agence immobilière au milieu de mes affaires, avec mon personnel, mes travaux et mes clubs : tout Megève saurait ce que je fais et ce que je dépense. Et un carnet d'adresses vendu 15 000 € à n'importe quel acheteur, ce n'est plus un cercle fermé.",
+  "would_change_my_mind": "Une recommandation personnelle d'une amie de mon cercle à Genève qui l'a utilisé, avec un engagement de confidentialité écrit et un conseiller qui ne travaille pas pour la partie transaction de l'agence.",
+  "price_too_cheap": 3000,
+  "price_cheap": 8000,
+  "price_expensive": 25000,
+  "price_too_expensive": 45000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je suis déjà installé ici, j'ai mon carnet d'adresses, mon club et je suis à Chamrousse tous les week-ends : je n'ai rien à découvrir. Et Grenoble n'est pas Monaco, une assistante et deux coups de fil règlent l'école et le médecin.",
+  "objection": "15 000 € pour des introductions que je peux obtenir moi-même en quelques semaines, et je ne vois pas ce qu'un conseiller d'agence immobilière fait de plus qu'une bonne conciergerie classique ou mon assistante.",
+  "would_change_my_mind": "Si je devais vraiment m'installer dans une région que je ne connais pas avec ma famille, avec une rentrée scolaire internationale à garantir en quelques semaines, et un prix au résultat plutôt qu'un forfait annuel.",
+  "price_too_cheap": 1000,
+  "price_cheap": 2500,
+  "price_expensive": 5000,
+  "price_too_expensive": 8000
+}

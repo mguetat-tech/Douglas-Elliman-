@@ -1,0 +1,40 @@
+{
+  "business": "Conciergerie d'installation de prestige à Megève, proposée par une agence immobilière haut de gamme",
+  "target": "Acquéreurs fortunés (revenus en euros) d'un chalet ou d'un appartement de prestige à Megève, en résidence secondaire ou principale",
+  "where": "Megève, Mont d'Arbois, Rochebrune, Demi-Quartier, Praz-sur-Arly",
+  "age": [40, 70],
+  "segments": [
+    {"name": "Famille parisienne fortunée, résidence secondaire", "share": 0.35, "income": [400000, 2000000]},
+    {"name": "Genevois ou résident suisse", "share": 0.25, "income": [300000, 1500000]},
+    {"name": "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)", "share": 0.25, "income": [500000, 3000000]},
+    {"name": "Entrepreneur ou retraité aisé qui s'installe à l'année", "share": 0.15, "income": [250000, 1000000]}
+  ],
+  "behaviours": [
+    {"name": "Délègue tout", "share": 0.20, "how": "A un family office, une assistante ou un majordome et paie volontiers pour ne s'occuper de rien."},
+    {"name": "A déjà sa conciergerie locale", "share": 0.15, "how": "Utilise déjà une conciergerie ou un gestionnaire de chalet à Megève."},
+    {"name": "Connaît Megève depuis 20 ans", "share": 0.15, "how": "Vient en vacances à Megève depuis l'enfance et a son propre réseau d'artisans, de moniteurs et d'amis."},
+    {"name": "N'achète que sur recommandation", "share": 0.15, "how": "Ne s'engage qu'après le conseil d'un ami de son cercle."},
+    {"name": "Négociateur", "share": 0.10, "how": "Fortuné mais regardant, compare les devis et préfère payer à la prestation."},
+    {"name": "Statut et cercles fermés", "share": 0.15, "how": "Cherche les bonnes tables, les clubs, les soirées et les cercles fermés de la station."},
+    {"name": "Famille et ski", "share": 0.10, "how": "La priorité est que la famille et les enfants profitent du ski et des vacances sans contraintes."}
+  ],
+  "objections": [
+    "15 000 € par an pour un chalet que j'occupe six semaines par an",
+    "Il y a déjà des dizaines de conciergeries à Megève",
+    "Mon family office ou mon assistante s'en occupe déjà",
+    "Je connais Megève depuis toujours, je n'ai pas besoin qu'on me présente qui que ce soit",
+    "Je préfère payer à la prestation qu'un forfait annuel",
+    "Est-ce discret ? Je ne veux pas que tout Megève connaisse mes affaires",
+    "L'agence devrait l'offrir si j'achète mon chalet chez elle",
+    "Je ne joue pas au golf"
+  ],
+  "habits": [
+    "vous occupez le chalet à Noël, en février et en août",
+    "vous skiez au Mont d'Arbois avec vos enfants",
+    "vous jouez au golf du Mont d'Arbois l'été",
+    "vous arrivez par l'aéroport de Genève",
+    "vous recevez beaucoup d'amis au chalet pendant les fêtes",
+    "vous louez le chalet quand vous n'y êtes pas",
+    "vous pensez y vivre à l'année à la retraite"
+  ]
+}

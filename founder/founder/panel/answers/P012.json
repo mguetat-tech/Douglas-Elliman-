@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "C'est une résidence secondaire pour skier à Chamrousse, je ne m'installe pas : pas d'écoles, pas de médecins, pas de démarches à faire. Et je ne joue pas au golf, donc l'argument phare du fondateur ne me sert à rien.",
+  "objection": "Je paierais 15 000 € pour un forfait d'expatrié complet alors qu'il me faudrait juste un artisan fiable et quelqu'un pour garder un oeil sur le chalet. Je ne paie pas pour le golf que je n'utiliserai jamais.",
+  "would_change_my_mind": "Une offre à la carte sans le golf, payée à la prestation (gardiennage, artisans, ménage, accès ski), autour de 2 000 à 3 000 € l'année, ou offerte avec l'achat du bien via l'agence.",
+  "price_too_cheap": 500,
+  "price_cheap": 1500,
+  "price_expensive": 3500,
+  "price_too_expensive": 6000
+}

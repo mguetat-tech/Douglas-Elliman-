@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mon family office gère déjà le chalet avec un gardien local et une conciergerie que nous connaissons depuis des années ; les enfants skient sans souci. Ajouter un intermédiaire de plus, c'est surtout ajouter un interlocuteur.",
+  "objection": "Une agence immobilière qui gère mon chalet et me propose de le louer : je crains qu'à terme l'intérêt soit de capter le mandat de vente ou les locations, pas de servir ma famille. Et je ne connais pas la personne qui aura les clés.",
+  "would_change_my_mind": "Que mon gardien actuel parte ou me déçoive en pleine saison, et qu'une famille genevoise de mon entourage me recommande personnellement ce gestionnaire après deux hivers sans incident.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

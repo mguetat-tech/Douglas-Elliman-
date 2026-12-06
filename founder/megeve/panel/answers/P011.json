@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne confie pas les clés de ma maison, mon personnel et mes affaires à quelqu'un que personne de mon cercle ne m'a recommandé. Le prix n'est pas le sujet ; une offre vue en passant, venue d'une agence qui veut aussi me vendre des biens, ne me suffit pas.",
+  "objection": "La discrétion : un conseiller qui m'introduit partout au golf et dans les clubs, c'est aussi quelqu'un qui raconte à tout Megève qui je suis, ce que j'ai acheté et ce que je dépense. Et je me méfie d'une agence qui place ses propres artisans et prend sans doute sa commission au passage.",
+  "would_change_my_mind": "Qu'un ami proche déjà installé à Megève me dise qu'il l'a utilisé, que tout est resté confidentiel et que les artisans recommandés étaient indépendants de l'agence.",
+  "price_too_cheap": 3000,
+  "price_cheap": 8000,
+  "price_expensive": 25000,
+  "price_too_expensive": 50000
+}

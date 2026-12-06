@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mon chalet est déjà géré et loué par un prestataire que mon family office connaît ; 12 000 € ne me fait pas peur, mais changer d'interlocuteur pour une agence immobilière sur une simple offre, non. Et le golf avec le fondateur ne me parle pas du tout, je ne joue pas au golf.",
+  "objection": "Ce qui compte pour moi, c'est la location, et la commission n'est pas chiffrée : 'fixée au contrat' ne me dit rien. Et une agence de vente qui gère mon chalet, même avec des engagements écrits, je reste méfiante.",
+  "would_change_my_mind": "Que mon family office reçoive une proposition chiffrée avec le taux de commission de location et des références de propriétaires actuels, et juge que c'est mieux que notre prestataire actuel.",
+  "price_too_cheap": 4000,
+  "price_cheap": 7000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà mon gestionnaire de chalet à Megève qui connaît la maison, les artisans et mon personnel ; je ne vais pas payer 15 000 € pour qu'un nouveau venu refasse ce qui tourne déjà, surtout en pleine période des fêtes.",
+  "objection": "Pour ce prix-là, quand on vient d'acheter un chalet chez une agence, c'est à l'agence de l'offrir comme geste commercial, pas de me le facturer en plus de ses honoraires.",
+  "would_change_my_mind": "Que ce soit inclus gratuitement dans les honoraires de l'agence lors de l'achat de mon prochain bien.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 10000
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Ce n'est pas mon premier déménagement : Zurich, Londres, Boston… je sais trouver une école et un plombier moi-même, et mon entreprise ou mon relocation agent couvre déjà l'essentiel. Payer 15 000 € d'avance pour un forfait d'un an, c'est payer pour beaucoup de choses dont je n'aurai pas besoin.",
+  "objection": "Un forfait annuel tout compris, sans détail de ce qui est réellement fait, c'est un prix que je ne peux pas comparer. Et une agence immobilière qui vend une conciergerie, je me demande si ce n'est pas surtout un moyen de me garder comme cliente pour la prochaine transaction.",
+  "would_change_my_mind": "Une offre à la carte payée à la prestation (par ex. la recherche d'école internationale ou l'introduction au golf seules), ou le service offert en cadeau si j'achète mon bien par l'agence.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 9000
+}

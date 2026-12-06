@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Mon chalet est loué quand je n'y suis pas et ma conciergerie actuelle se paie sur les locations et à la prestation ; je ne vois pas pourquoi j'ajouterais 12 000 € fixes par an par-dessus une commission de location dont on ne me donne même pas le taux. Le golf et l'entrée dans les clubs me tentent, mais je n'achète pas un forfait annuel pour un déjeuner.",
+  "objection": "Un forfait annuel plus une commission de location non chiffrée : je paierais deux fois, alors que je préfère payer chaque prestation quand je l'utilise. Et une agence de vente qui gère mon chalet finira bien par me parler de mandat, engagement écrit ou pas.",
+  "would_change_my_mind": "Que le forfait soit déduit des revenus locatifs (ou la commission de location affichée et nettement plus basse que ce que je paie aujourd'hui), pour que le total me coûte moins cher que ma conciergerie actuelle.",
+  "price_too_cheap": 3000,
+  "price_cheap": 6000,
+  "price_expensive": 12000,
+  "price_too_expensive": 20000
+}

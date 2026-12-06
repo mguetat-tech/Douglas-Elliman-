@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Le chalet tourne déjà : mon family office et mon majordome ont réglé les artisans, le personnel et le chef depuis longtemps. Un service d'installation sur 12 mois arrive trop tard pour moi, et ce n'est pas une question d'argent.",
+  "objection": "Il y a déjà des dizaines de conciergeries à Megève, et j'ai déjà mes gens. Je ne vois pas ce qu'un conseiller d'agence immobilière ferait de mieux, à part me revendre son carnet d'adresses.",
+  "would_change_my_mind": "Si j'achetais un deuxième bien à Megève, ou si le golf du Mont d'Arbois avait une vraie liste d'attente que seul ce fondateur pouvait me faire contourner.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 25000,
+  "price_too_expensive": 40000
+}

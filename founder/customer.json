@@ -1,0 +1,40 @@
+{
+  "business": "Conciergerie d'installation de prestige, proposée par une agence immobilière haut de gamme de Meylan (Grenoble)",
+  "target": "Dirigeants, entrepreneurs et familles expatriées aisées (revenus en euros) qui s'installent dans la région grenobloise ou achètent un bien de prestige dans les Alpes",
+  "where": "Grenoble, Meylan, Corenc, La Tronche, et stations alpines (Chamrousse, Alpe d'Huez, Les 2 Alpes)",
+  "age": [35, 62],
+  "segments": [
+    {"name": "Cadre dirigeant relocalisé (industrie tech, semi-conducteurs, énergie)", "share": 0.35, "income": [150000, 320000]},
+    {"name": "Entrepreneur ou chef d'entreprise local", "share": 0.25, "income": [200000, 600000]},
+    {"name": "Famille expatriée internationale (Suisse, UK, US, Europe du Nord)", "share": 0.25, "income": [180000, 450000]},
+    {"name": "Acquéreur d'une résidence secondaire en station", "share": 0.15, "income": [300000, 1000000]}
+  ],
+  "behaviours": [
+    {"name": "Délègue tout", "share": 0.20, "how": "Paie volontiers pour qu'on lui retire les tâches de la vie quotidienne, a déjà eu des assistants ou conciergeries."},
+    {"name": "Relocation payée par l'employeur", "share": 0.18, "how": "Son entreprise fournit déjà un service de relocation standard et ne paie pas en plus de sa poche facilement."},
+    {"name": "Fonctionne au réseau personnel", "share": 0.16, "how": "Préfère demander à ses connaissances, collègues et au club plutôt que payer un intermédiaire."},
+    {"name": "N'achète que sur recommandation", "share": 0.14, "how": "Ne s'engage qu'après le conseil d'un ami ou d'un pair de confiance."},
+    {"name": "Négociateur", "share": 0.12, "how": "Compare toujours, demande une remise ou un paiement à la prestation."},
+    {"name": "Famille avant tout", "share": 0.10, "how": "La priorité absolue est l'école des enfants et l'intégration du conjoint."},
+    {"name": "Statut et art de vivre", "share": 0.10, "how": "Valorise l'accès aux bons clubs, aux bonnes tables et aux cercles fermés."}
+  ],
+  "objections": [
+    "15 000 € par an, c'est cher pour une installation qui ne dure que quelques mois",
+    "Mon employeur a déjà un service de relocation",
+    "L'agence immobilière devrait faire ça gratuitement si j'achète chez elle",
+    "Je peux trouver une école et un plombier moi-même",
+    "Grenoble n'est pas Monaco, je n'ai pas besoin d'une conciergerie",
+    "Je préférerais payer à la mission, pas un forfait annuel",
+    "Est-ce discret et fiable ? Je ne connais pas cette agence",
+    "Je ne joue pas au golf, une partie de l'offre ne me sert à rien"
+  ],
+  "habits": [
+    "vous travaillez sur la zone Inovallée à Meylan",
+    "vous skiez à Chamrousse presque tous les week-ends d'hiver",
+    "vos enfants visent la Cité scolaire internationale de Grenoble",
+    "vous jouez au golf le samedi matin",
+    "vous faites l'aller-retour Genève ou Lyon chaque semaine pour le travail",
+    "votre conjoint cherche du travail dans la région",
+    "vous recevez souvent des clients et partenaires à dîner"
+  ]
+}

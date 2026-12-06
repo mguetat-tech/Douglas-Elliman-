@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Le prix n'est pas le sujet, mais je ne confie pas les clés de ma maison à quelqu'un dont personne de mon cercle ne m'a parlé. Une agence de vente qui propose de garder mon chalet, sans qu'un ami l'ait recommandée, je ne signe pas.",
+  "objection": "Qu'une agence immobilière connaisse mes allées et venues, ma famille, l'état de ma maison, et que ça finisse par circuler à Megève. Un engagement écrit de confidentialité, tout le monde en signe.",
+  "would_change_my_mind": "Qu'un ami proche, qui leur confie déjà son chalet depuis au moins une saison, me dise qu'ils sont discrets et me présente lui-même le gestionnaire.",
+  "price_too_cheap": 4000,
+  "price_cheap": 8000,
+  "price_expensive": 25000,
+  "price_too_expensive": 45000
+}

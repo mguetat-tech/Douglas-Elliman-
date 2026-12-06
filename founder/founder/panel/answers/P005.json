@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Je trouve tout par mon réseau : les parents de la Cité scolaire, mes associés, le club. Payer 15 000 € pour un carnet d'adresses que je me constitue en trois mois de dîners et de parties de golf, ce n'est pas pour moi.",
+  "objection": "C'est une agence immobilière qui vend ça : j'ai l'impression que la conciergerie sert surtout à m'attacher à elle pour l'achat, et rien ne me prouve que son carnet vaut mieux que le mien.",
+  "would_change_my_mind": "Une recommandation directe d'un dirigeant que je connais et respecte, qui me dise que l'admission à la Cité scolaire internationale et l'entrée dans un club fermé n'auraient pas été possibles sans eux.",
+  "price_too_cheap": 1000,
+  "price_cheap": 2500,
+  "price_expensive": 5000,
+  "price_too_expensive": 8000
+}

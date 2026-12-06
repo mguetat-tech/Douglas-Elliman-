@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Je préfère payer à la prestation : un artisan, un chef, un moniteur, je les choisis et je compare les devis moi-même. Un forfait de 15 000 € où je paie d'avance pour des choses que je n'utiliserai peut-être pas, ce n'est pas ma façon de faire.",
+  "objection": "Je ne sais pas ce que couvrent vraiment ces 15 000 € : est-ce que le conseiller touche des commissions sur les artisans qu'il me recommande ? Et le golf, les clubs, les moniteurs, j'y ai déjà accès ou je peux m'en charger avec un coup de fil.",
+  "would_change_my_mind": "Une offre à la carte avec des prix par prestation affichés, ou l'abonnement offert par l'agence à l'achat du chalet plutôt que facturé en plus.",
+  "price_too_cheap": 1500,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}

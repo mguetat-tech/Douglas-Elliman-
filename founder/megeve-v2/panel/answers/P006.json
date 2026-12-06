@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne confie pas les clés de ma maison à quelqu'un que je découvre dans une publicité : personne de mon cercle ne m'en a parlé. Et je ne joue pas au golf, donc l'argument du fondateur golfeur ne me parle pas du tout.",
+  "objection": "Je ne sais pas qui est ce gestionnaire ni s'il est sérieux, et comme je compte vivre à Megève à l'année, je n'aurai pas vraiment besoin de gardiennage en mon absence ni de louer le chalet.",
+  "would_change_my_mind": "Qu'une amie proche qui a un chalet à Megève me dise qu'elle l'utilise depuis plusieurs saisons et qu'elle en est ravie.",
+  "price_too_cheap": 3000,
+  "price_cheap": 7000,
+  "price_expensive": 15000,
+  "price_too_expensive": 25000
+}

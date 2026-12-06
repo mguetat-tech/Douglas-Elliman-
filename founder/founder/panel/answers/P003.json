@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Mon employeur me paie déjà une relocation standard qui couvre écoles et démarches ; je ne vais pas sortir 15 000 € de ma poche pour un forfait annuel dont j'utiliserai peut-être trois services. Les parties de golf, c'est sympathique, mais je trouverai un club tout seul.",
+  "objection": "Un forfait de 12 mois payé d'avance, alors que le gros du besoin se concentre sur les deux premiers mois et que la moitié est déjà couverte par la relocation de mon entreprise.",
+  "would_change_my_mind": "Une tarification à la mission (par exemple l'introduction au golf et aux clubs, ou la recherche de personnel de maison) que je pourrais payer à l'acte, ou une facturation que mon entreprise accepterait de prendre en charge en complément de la relocation.",
+  "price_too_cheap": 1500,
+  "price_cheap": 3000,
+  "price_expensive": 6000,
+  "price_too_expensive": 9000
+}

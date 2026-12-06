@@ -1,0 +1,149 @@
+{
+ "business": "Conciergerie d'installation de prestige à Megève, proposée par une agence immobilière haut de gamme",
+ "seed": 361948,
+ "dealt": 20,
+ "answered": 20,
+ "skipped": [],
+ "buys": 0,
+ "passes": 20,
+ "buy_rate": 0.0,
+ "by_segment": [
+  [
+   "Genevois ou résident suisse",
+   5,
+   0.0
+  ],
+  [
+   "Famille parisienne fortunée, résidence secondaire",
+   7,
+   0.0
+  ],
+  [
+   "Acquéreur international (UK, Belgique, Scandinavie, Moyen-Orient)",
+   5,
+   0.0
+  ],
+  [
+   "Entrepreneur ou retraité aisé qui s'installe à l'année",
+   3,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Délègue tout",
+   4,
+   0.0
+  ],
+  [
+   "Statut et cercles fermés",
+   3,
+   0.0
+  ],
+  [
+   "Négociateur",
+   2,
+   0.0
+  ],
+  [
+   "Connaît Megève depuis 20 ans",
+   3,
+   0.0
+  ],
+  [
+   "N'achète que sur recommandation",
+   3,
+   0.0
+  ],
+  [
+   "Famille et ski",
+   2,
+   0.0
+  ],
+  [
+   "A déjà sa conciergerie locale",
+   3,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "under $855,000",
+   6,
+   0.0
+  ],
+  [
+   "$1,261,000 and up",
+   7,
+   0.0
+  ],
+  [
+   "$855,000 to $1,261,000",
+   7,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "need",
+   9,
+   [
+    "Mon family office et mon majordome gèrent déjà les artisans, le personnel et le chef ; je paierais 15 000 € pour un deuxième intermédiaire sur un chalet que j'occupe six semaines par an. Le golf ne m'intéresse pas particulièrement, et c'est justement l'argument mis en avant.",
+    "Mon chalet est déjà installé, j'ai mon personnel, mes artisans et ma table au Mont d'Arbois depuis des années. Les cercles qui comptent ici ne s'ouvrent pas grâce à une agence immobilière qui vend un forfait, on y entre par des gens qu'on connaît."
+   ],
+   [
+    "P001",
+    "P002"
+   ]
+  ],
+  [
+   "habit",
+   7,
+   [
+    "Je connais déjà Megève et j'ai mes artisans et mes moniteurs ; je préfère appeler quelqu'un quand j'en ai besoin et payer la prestation, pas avancer 15 000 € pour un an dont je n'utiliserai qu'une partie. Le golf, c'est sympa, mais je n'ai pas besoin d'un forfait pour être introduit au Mont d'Arbois.",
+    "Je paie à la prestation, jamais au forfait annuel : le chalet est loué quand je n'y suis pas, je n'ai pas besoin d'un conseiller pendant 12 mois, juste de deux ou trois bons contacts au bon moment. 15 000 € ne me font pas peur, mais payer d'avance pour des services que j'utiliserai à moitié, non."
+   ],
+   [
+    "P003",
+    "P004"
+   ]
+  ],
+  [
+   "trust",
+   4,
+   [
+    "Je ne confie pas mon installation à quelqu'un que personne de mon cercle ne m'a recommandé, et l'argument phare, le golf, ne me concerne pas : je ne joue pas au golf. Le prix n'est pas le sujet.",
+    "15 000 € is nothing to me, but I don't sign up with someone I've never heard of from an ad. There are already dozens of conciergeries in Megève, and I only use the one a friend from my circle has tried and swears by."
+   ],
+   [
+    "P006",
+    "P008"
+   ]
+  ]
+ ],
+ "why_yes": [],
+ "flip": [
+  "Qu'il travaille sous les ordres de mon family office et lui ouvre des portes qu'il n'arrive pas à ouvrir seul : un chef et du personnel fiables dispos pour Noël et le Nouvel An, et des places réservées pour mes invités, le tout facturé à la carte plutôt qu'en forfait annuel.",
+  "Une recommandation personnelle d'une amie de mon cercle à Genève qui l'a utilisé, avec un engagement de confidentialité écrit et un conseiller qui ne travaille pas pour la partie transaction de l'agence.",
+  "Une offre à la carte ou au résultat, avec un détail chiffré des prestations et aucune commission cachée sur les fournisseurs recommandés.",
+  "Une formule à la carte où je paie uniquement l'introduction au Mont d'Arbois et aux clubs, avec la preuve que des propriétaires de mon niveau y ont réellement été admis grâce à eux.",
+  "Que ce soit inclus gratuitement dans les honoraires d'agence à l'achat du chalet, ou réduit à un forfait à la carte pour la seule gestion de chantier et du personnel quand je ne suis pas sur place.",
+  "Qu'une amie proche déjà installée à Megève me dise qu'elle l'a utilisé et que les artisans et le personnel trouvés étaient vraiment fiables.",
+  "Une prestation à la carte et ponctuelle, par exemple une gestion de chantier ou de personnel pendant que je suis à l'étranger, sans le forfait d'intégration dont je n'ai pas besoin.",
+  "A friend who owns a chalet in Megève telling me they used it, that the adviser actually opened doors for them at Mont d'Arbois and that it was worth it.",
+  "Une offre à la carte avec des prix par prestation affichés, ou l'abonnement offert par l'agence à l'achat du chalet plutôt que facturé en plus.",
+  "Une offre à la carte sans le volet introductions : quelqu'un de fiable sur place qui gère le chalet, le personnel et la logistique des vacances des enfants à l'année, payé au service rendu.",
+  "Qu'un ami proche déjà installé à Megève me dise qu'il l'a utilisé, que tout est resté confidentiel et que les artisans recommandés étaient indépendants de l'agence.",
+  "Que ce soit offert ou déduit des honoraires à l'achat du chalet, avec un vrai accès garanti à des moniteurs de qualité pour les enfants pendant les vacances scolaires et une adhésion au golf du Mont d'Arbois sans file d'attente.",
+  "Si j'achetais un deuxième bien à Megève, ou si le golf du Mont d'Arbois avait une vraie liste d'attente que seul ce fondateur pouvait me faire contourner.",
+  "A personal introduction from a member I respect at Mont d'Arbois or a Megève club, telling me this adviser really did get two or three people like me into the right circles.",
+  "Une formule à la carte, ou un forfait par séjour, qui m'ouvre vraiment des portes que je n'ai pas : un accès garanti au club du Mont d'Arbois ou à une liste d'attente qu'on ne passe pas seul.",
+  "Que ce soit inclus gratuitement dans les honoraires de l'agence lors de l'achat de mon prochain bien.",
+  "Une offre sans golf qui prenne aussi en charge la gestion locative haut de gamme du chalet (clients, ménage, check-in, entretien) et qui rende compte directement à mon family office.",
+  "Que ma conciergerie actuelle me lâche ou que j'achète un second bien à rénover entièrement, et alors seulement sur recommandation d'amis qui l'ont testé.",
+  "Une prestation ponctuelle et confidentielle, contractuellement discrète, centrée sur la gestion locative et l'entretien du chalet quand je n'y suis pas, plutôt qu'un forfait d'installation d'un an.",
+  "Si j'achetais un second bien à Megève (pour un de mes enfants par exemple) et que l'agence prenait tout en charge jusqu'aux clés, en coordination directe avec mon family office, avec des références d'autres propriétaires étrangers."
+ ],
+ "purchases_first_month_per_buyer": null,
+ "price_answers": 20
+}

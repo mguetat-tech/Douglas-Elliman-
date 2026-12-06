@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je connais Megève depuis toujours, je joue déjà au Mont d'Arbois l'été et j'ai mes artisans, mes moniteurs et mes contacts. Payer 15 000 € pour qu'on me présente des gens que je connais déjà, ça n'a pas de sens pour moi.",
+  "objection": "C'est pensé pour un nouvel arrivant qui ne connaît personne, pas pour quelqu'un comme moi. Et une agence immobilière qui vend de la conciergerie, je me demande surtout si le carnet d'adresses sert à placer ses propres partenaires.",
+  "would_change_my_mind": "Une offre à la carte sans le volet introductions : quelqu'un de fiable sur place qui gère le chalet, le personnel et la logistique des vacances des enfants à l'année, payé au service rendu.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 8000,
+  "price_too_expensive": 12000
+}

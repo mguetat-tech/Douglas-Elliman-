@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Je connais déjà Megève et j'ai mes artisans et mes moniteurs ; je préfère appeler quelqu'un quand j'en ai besoin et payer la prestation, pas avancer 15 000 € pour un an dont je n'utiliserai qu'une partie. Le golf, c'est sympa, mais je n'ai pas besoin d'un forfait pour être introduit au Mont d'Arbois.",
+  "objection": "Un forfait annuel payé d'avance sans savoir combien d'heures ou d'interventions réelles je vais obtenir, et vendu par l'agence qui m'a vendu le bien : je soupçonne des commissions sur les artisans du carnet d'adresses.",
+  "would_change_my_mind": "Une offre à la carte ou au résultat, avec un détail chiffré des prestations et aucune commission cachée sur les fournisseurs recommandés.",
+  "price_too_cheap": 2000,
+  "price_cheap": 4000,
+  "price_expensive": 7000,
+  "price_too_expensive": 10000
+}

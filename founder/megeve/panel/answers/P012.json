@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mon family office et mon assistante gèrent déjà les artisans, le personnel et les inscriptions, et depuis Genève je connais déjà la station. Payer 15 000 € pour un deuxième intermédiaire qui ferait doublon avec les miens, très peu pour moi.",
+  "objection": "Un conseiller qui est payé par l'agence qui me vend le chalet va me pousser vers ses propres artisans et partenaires. Je ne sais pas à qui va sa loyauté, et je n'ai aucune envie de mettre ma famille entre les mains d'un réseau que je n'ai pas choisi.",
+  "would_change_my_mind": "Que ce soit offert ou déduit des honoraires à l'achat du chalet, avec un vrai accès garanti à des moniteurs de qualité pour les enfants pendant les vacances scolaires et une adhésion au golf du Mont d'Arbois sans file d'attente.",
+  "price_too_cheap": 2000,
+  "price_cheap": 5000,
+  "price_expensive": 10000,
+  "price_too_expensive": 15000
+}

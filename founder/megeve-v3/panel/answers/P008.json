@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "I don't sign anything for the chalet off a brochure, I sign because someone in my circle says 'use them, they're good'. Nobody has said that to me about Saison Sereine, and right before the holidays with a house full of friends is not when I switch who holds my keys.",
+  "objection": "There are already dozens of conciergeries in Megève, and this one is run by an estate agency. Written promises about no sales pitch are nice, but I have no friend who has lived through a season with them to tell me whether the manager actually turns up in two hours on the 28th of December.",
+  "would_change_my_mind": "A friend whose chalet they already run in Megève telling me personally they handled his holidays well, ideally introducing me to the named manager himself.",
+  "price_too_cheap": 4000,
+  "price_cheap": 8000,
+  "price_expensive": 25000,
+  "price_too_expensive": 45000
+}

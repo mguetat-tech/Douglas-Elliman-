@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà une conciergerie à Megève qui gère le chalet et mon assistante s'occupe du reste ; 12 000 € ne me gênent pas, mais changer de prestataire juste avant les fêtes, quand le chalet est plein d'amis, c'est un risque que je ne prends pas pour une offre qui ressemble aux dizaines d'autres.",
+  "objection": "Rien ici ne me dit en quoi c'est mieux que ce que j'ai déjà : une agence immobilière qui fait de la conciergerie, je me demande si le vrai objectif n'est pas de récupérer le mandat de location ou de vente du chalet.",
+  "would_change_my_mind": "Que mon family office ou un ami de confiance à Megève me la recommande après une vraie saison sans accroc, avec un nom de gestionnaire précis et ses références.",
+  "price_too_cheap": 4000,
+  "price_cheap": 8000,
+  "price_expensive": 20000,
+  "price_too_expensive": 35000
+}

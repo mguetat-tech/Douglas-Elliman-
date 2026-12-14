@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ma compta</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">
+      <span class="logo" aria-hidden="true">€</span>
+      <div>
+        <h1>Ma compta</h1>
+        <p id="nom-entreprise" class="sous-titre"></p>
+      </div>
+    </div>
+    <nav aria-label="Onglets" class="onglets" id="onglets">
+      <button type="button" data-onglet="tresorerie">Trésorerie</button>
+      <button type="button" data-onglet="pointer">À pointer <span class="pastille" id="nb-a-pointer"></span></button>
+      <button type="button" data-onglet="banque">Banque</button>
+      <button type="button" data-onglet="factures">Factures</button>
+      <button type="button" data-onglet="reglages">Sauvegarde et réglages</button>
+    </nav>
+  </header>
+
+  <div id="bandeau-exemple" class="bandeau" hidden>
+    Vous voyez des <strong>données d'exemple</strong> (Client A, Client B…) pour tester.
+    <button type="button" data-action="effacer-exemples" class="lien">Effacer les données d'exemple</button>
+  </div>
+
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+  <main id="contenu" tabindex="-1"></main>
+
+  <footer class="pied">Vos données restent sur cet ordinateur. Aucune connexion extérieure.</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

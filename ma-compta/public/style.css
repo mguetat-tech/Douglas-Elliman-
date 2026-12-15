@@ -148,3 +148,7 @@ input[type="text"], input[type="date"], select {
 code { background: #f0eee8; padding: 1px 6px; border-radius: 4px; font-size: 13px; word-break: break-all; }
 .discret { color: var(--doux); font-size: 13px; }
 .filtres button[aria-pressed="true"] { background: var(--marine); color: #fff; border-color: var(--marine); }
+.form-note { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--trait); }
+.form-note input { flex: 1; min-width: 220px; }
+td.note { max-width: 320px; }
+td.note .form-note { margin: 0; padding: 0; border: 0; }

@@ -214,9 +214,9 @@ function exportBanque() {
   const lignes = [...donnees.banque].sort((a, b) => (a.date < b.date ? -1 : 1)).map((l) => {
     const f = parId.get(l.factureId);
     return [O.dateFr(l.date), l.libelle, O.centimesFr(l.montant), statuts[l.statut] || l.statut,
-      f ? (f.type === 'client' ? 'Client' : 'Fournisseur') : '', f ? f.numero : '', f ? f.nom : ''];
+      f ? (f.type === 'client' ? 'Client' : 'Fournisseur') : '', f ? f.numero : '', f ? f.nom : '', l.note || ''];
   });
-  return O.versCSV(['Date', 'Libellé', 'Montant', 'État', 'Type facture', 'N° facture', 'Tiers'], lignes);
+  return O.versCSV(['Date', 'Libellé', 'Montant', 'État', 'Type facture', 'N° facture', 'Tiers', 'Note'], lignes);
 }
 
 function exportFactures() {
@@ -296,6 +296,13 @@ async function api(req, res, url) {
       if (!['a_pointer', 'a_verifier', 'sans_facture'].includes(c.statut)) throw new Error('État inconnu.');
       if (l.statut === 'pointee') delier(l);
       l.statut = c.statut;
+      break;
+    }
+    case '/api/banque/note': {
+      const l = trouver(donnees.banque, c.ligneId, 'Ligne de banque');
+      const note = String(c.note == null ? '' : c.note).replace(/\s+/g, ' ').trim();
+      if (note.length > 500) throw new Error('Note trop longue (500 caractères maximum).');
+      if (note) l.note = note; else delete l.note;
       break;
     }
     case '/api/pointer': {

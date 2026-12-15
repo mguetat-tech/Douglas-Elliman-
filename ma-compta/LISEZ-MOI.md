@@ -60,6 +60,9 @@ avec une indication : *Très probable*, *Probable* ou *Possible*.
 - **Pointer** : relie la ligne à la facture, et la facture passe en « payée ».
 - **À vérifier** : met la ligne de côté quand vous avez un doute.
 - **Sans facture (frais, chèque…)** : pour les frais bancaires, etc.
+- **Note** : sous chaque ligne, écrivez une précision (ex. « remboursement compte courant ») puis **Enregistrer la note**.
+  Dans l'onglet **Banque**, bouton **Ajouter une note** / **Modifier la note**. La recherche trouve aussi les notes,
+  et l'export de la banque pour l'expert-comptable contient une colonne « Note ». Vider le champ efface la note.
 - Une erreur ? Onglet **Banque** → bouton **Dépointer**.
 
 ### Importer des factures (CSV)

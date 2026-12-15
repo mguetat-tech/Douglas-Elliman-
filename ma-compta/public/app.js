@@ -7,6 +7,7 @@ const etat = {
   filtreFactures: 'non_payees',
   filtreBanque: 'toutes',
   recherche: '',
+  noteEnCours: null, // ligne de banque dont on modifie la note dans l'onglet Banque
   confirmer: null, // bouton en attente de confirmation (2 clics pour les actions risquées)
 };
 
@@ -225,6 +226,15 @@ function classeConfiance(c) {
   return c === 'Très probable' ? 'confiance-tres' : c === 'Probable' ? 'confiance-prob' : 'confiance-poss';
 }
 
+function formNote(l) {
+  return `<form class="form-note" data-ligne="${l.id}">
+    <label for="note-${l.id}" class="discret">Note :</label>
+    <input type="text" id="note-${l.id}" name="note" maxlength="500" value="${esc(l.note || '')}"
+      placeholder="ex. remboursement compte courant" aria-label="Note pour la ligne « ${esc(l.libelle)} »">
+    <button type="submit" class="petit" aria-label="Enregistrer la note de la ligne « ${esc(l.libelle)} »">Enregistrer la note</button>
+  </form>`;
+}
+
 function carteLigne(l) {
   const sugg = etat.d.suggestions[l.id] || [];
   const type = l.montant > 0 ? 'client' : 'fournisseur';
@@ -267,6 +277,7 @@ function carteLigne(l) {
         <button type="button" data-action="statut" data-statut="sans_facture" data-ligne="${l.id}"
           aria-label="Marquer sans facture la ligne « ${esc(l.libelle)} »">Sans facture (frais, chèque…)</button>
       </div>
+      ${formNote(l)}
     </div>
   </article>`;
 }
@@ -291,7 +302,7 @@ function vueBanque() {
   const q = etat.recherche.toLowerCase();
   let lignes = [...d.banque].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   if (etat.filtreBanque !== 'toutes') lignes = lignes.filter((l) => l.statut === etat.filtreBanque);
-  if (q) lignes = lignes.filter((l) => l.libelle.toLowerCase().includes(q));
+  if (q) lignes = lignes.filter((l) => (l.libelle + ' ' + (l.note || '')).toLowerCase().includes(q));
   const dernier = d.imports[0];
   const filtre = (v, t) => `<button type="button" class="petit" data-action="filtre-banque" data-valeur="${v}" aria-pressed="${etat.filtreBanque === v}">${t}</button>`;
   return `
@@ -310,11 +321,11 @@ function vueBanque() {
       <div class="barre filtres">
         ${filtre('toutes', 'Toutes')}${filtre('a_pointer', 'À pointer')}${filtre('a_verifier', 'À vérifier')}${filtre('pointee', 'Pointées')}${filtre('sans_facture', 'Sans facture')}
         <span class="espace"></span>
-        <input type="text" id="recherche-banque" placeholder="Rechercher un libellé" value="${esc(etat.recherche)}" aria-label="Rechercher un libellé">
+        <input type="text" id="recherche-banque" placeholder="Rechercher un libellé ou une note" value="${esc(etat.recherche)}" aria-label="Rechercher un libellé ou une note">
         <a class="bouton" href="/api/export/banque.csv" download>Exporter (CSV)</a>
       </div>
       ${lignes.length ? `<table>
-        <thead><tr><th>Date</th><th>Libellé</th><th class="montant">Montant</th><th>État</th><th>Facture liée</th><th></th></tr></thead>
+        <thead><tr><th>Date</th><th>Libellé</th><th class="montant">Montant</th><th>État</th><th>Facture liée</th><th>Note</th><th></th></tr></thead>
         <tbody>${lignes.map((l) => {
           const f = facture(l.factureId);
           return `<tr>
@@ -322,6 +333,9 @@ function vueBanque() {
             <td class="montant ${signe(l.montant)}">${euros(l.montant)}</td>
             <td><span class="etat etat-${l.statut}">${LIBELLES_ETAT[l.statut]}</span></td>
             <td>${f ? esc(descFacture(f)) : ''}</td>
+            <td class="note">${etat.noteEnCours === l.id ? formNote(l)
+              : `${esc(l.note || '')} <button type="button" class="petit" data-action="modifier-note" data-ligne="${l.id}"
+                aria-label="${l.note ? 'Modifier' : 'Ajouter'} la note de la ligne « ${esc(l.libelle)} »">${l.note ? 'Modifier la note' : 'Ajouter une note'}</button>`}</td>
             <td class="actions">${l.statut === 'pointee'
               ? `<button type="button" class="petit" data-action="depointer" data-ligne="${l.id}" aria-label="Dépointer la ligne « ${esc(l.libelle)} »">Dépointer</button>`
               : l.statut !== 'a_pointer' ? `<button type="button" class="petit" data-action="statut" data-statut="a_pointer" data-ligne="${l.id}" aria-label="Remettre à pointer la ligne « ${esc(l.libelle)} »">Remettre à pointer</button>` : ''}</td>
@@ -506,6 +520,10 @@ document.addEventListener('click', async (e) => {
     if (ancienneConfirmation === 'tout-effacer') {
       await agir('/api/tout-effacer', {}, 'Tout a été effacé (une copie de sauvegarde a été faite juste avant).');
     } else { etat.confirmer = 'tout-effacer'; rendre(); }
+  } else if (a === 'modifier-note') {
+    etat.noteEnCours = b.dataset.ligne; rendre();
+    const champ = document.getElementById('note-' + b.dataset.ligne);
+    if (champ) champ.focus();
   } else if (a === 'annuler') {
     rendre();
   }
@@ -546,6 +564,9 @@ document.addEventListener('submit', async (e) => {
     if (r) { etat.filtreFactures = 'toutes'; rendre(); }
   } else if (f.id === 'form-nom') {
     await agir('/api/reglages', { nomEntreprise: v.nomEntreprise }, 'Nom enregistré.');
+  } else if (f.classList.contains('form-note')) {
+    const r = await agir('/api/banque/note', { ligneId: f.dataset.ligne, note: v.note }, v.note.trim() ? 'Note enregistrée.' : 'Note effacée.');
+    if (r) { etat.noteEnCours = null; rendre(); }
   } else if (f.id === 'form-solde') {
     await agir('/api/reglages', { soldeActuel: v.soldeActuel }, 'Solde recalé.');
   }

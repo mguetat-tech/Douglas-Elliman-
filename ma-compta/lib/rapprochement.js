@@ -67,7 +67,7 @@ function suggestions(donnees, max = 3) {
     res[l.id] = libres
       .filter((f) => f.type === type)
       .map((f) => ({ factureId: f.id, ...evaluer(l, f) }))
-      .filter((s) => s.score >= 30)
+      .filter((s) => s.score >= 50) // un nom seul ne suffit pas : il faut aussi le montant ou le numéro
       .sort((a, b) => b.score - a.score)
       .slice(0, max)
       .map((s) => ({ ...s, confiance: confiance(s.score) }));

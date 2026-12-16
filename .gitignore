@@ -1,7 +1,3 @@
 __pycache__/
 *.pyc
 
-# Ma compta : vos données personnelles ne doivent jamais partir sur GitHub
-ma-compta/donnees/
-ma-compta/sauvegardes/
-ma-compta/exemples/

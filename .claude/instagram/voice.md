@@ -142,13 +142,15 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
   ski-in/ski-out, vieux bois, pierre, volumes, lumière, savoir-faire, art de
   vivre, discrétion, off-market, présentation confidentielle, Rochebrune,
   Mont d'Arbois, le village.
-- **Words I would never say out loud:** exceptionnel, rare, unique, coup de
-  cœur, pépite, à saisir, affaire, incroyable, de rêve. (Un de ces mots n'est
-  admis que si un fait le justifie juste après.) Pas de superlatifs creux, pas
-  de jargon commercial, pas de tutoiement du public.
-  Constat : dans mes propres textes, j'emploie en fait « exceptional /
-  d'exception », « rare », « privilège », « quiétude absolue ».
-  `[à trancher : garder l'interdiction ou l'assouplir]`
+- **Mots de valeur que j'emploie :** exceptional / d'exception, rare,
+  privilège, quiétude absolue, raffiné, élégance, matériaux nobles. Je les
+  utilise, mais toujours accrochés à un fait concret du bien : « une vue
+  exceptionnelle sur le Mont d'Arbois et Rochebrune », « un privilège rare à
+  cette adresse », « un espace bien-être avec piscine intérieure complète cette
+  propriété d'exception ». Un ou deux par texte, pas davantage.
+- **Words I would never say out loud:** coup de cœur, pépite, à saisir,
+  affaire, incroyable, de rêve, « ne passez pas à côté ». Pas de jargon
+  commercial, pas d'urgence artificielle, pas de tutoiement du public.
 - **Do I swear:** no
 - **Emoji in captions:** un seul, rarement : 💫 à la fin de chaque bloc de
   langue, 📍 devant le lieu.

@@ -19,14 +19,14 @@ const html = `<html><head><meta charset="utf-8">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#000;font-variant-numeric:lining-nums}
-.s{width:1080px;height:1350px;position:relative;overflow:hidden;background-size:cover;color:#fff;font-family:Inter,sans-serif}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background-size:cover;background-repeat:no-repeat;color:#fff;font-family:Inter,sans-serif}
 .band{position:absolute;left:0;right:0;background:rgba(60,60,60,.55);text-align:center;padding:46px 70px 54px}
 .lb{font-size:28px;letter-spacing:.32em;text-transform:uppercase;font-weight:300;margin-bottom:20px}
 .h{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.12}
 .sub{margin-top:22px;font-size:30px;font-weight:300;opacity:.95}
-.wm{position:absolute;left:0;right:0;bottom:70px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:50px;opacity:.85;line-height:1}
+.wm{position:absolute;left:0;right:0;bottom:70px;text-shadow:0 1px 14px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35);text-align:center;font-family:'Cormorant Garamond',serif;font-size:50px;opacity:.85;line-height:1}
 .wm span{display:block;font-family:Inter;font-size:16px;letter-spacing:.3em;margin-top:6px;padding-left:220px}
-.pg{position:absolute;right:50px;top:44px;font-size:24px;opacity:.8}
+.pg{position:absolute;right:50px;top:44px;text-shadow:0 1px 8px rgba(0,0,0,.6);font-size:24px;opacity:.8}
 </style></head><body>${slides.map((s, i) => {
   const bg = (s.dark ? 'linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),' : '') + `url(${url(s.img)})`;
   return `<div class="s" style="background-image:${bg};background-position:${s.pos || 'center'}">

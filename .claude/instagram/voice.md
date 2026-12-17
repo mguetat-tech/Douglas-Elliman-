@@ -84,7 +84,49 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
 
      Plans de coupe : le village (pont, rivière, fleurs), des intérieurs de
      chalet, la piscine, le golf (putting, bunkers), la marche vers le chalet.
-  3. `[à compléter]`
+  3. Reel « demi-chalet » + texte de publication (format LinkedIn : français
+     d'abord, liens lnkd.in, sans prix ni emoji). Texte nettoyé (m² rétablis,
+     liens remplacés par un repère) :
+
+     ```
+     Au cœur du village de Megève, face aux sommets.
+     À quelques pas du Palais des Sports et des boutiques, l'Appartement
+     Ancolie offre 110 m² entièrement rénovés, un jardin privatif de 115 m² et
+     une vue exceptionnelle sur le Mont d'Arbois et Rochebrune, un privilège
+     rare à cette adresse où l'animation du village côtoie une quiétude
+     absolue.
+     Plus d'informations {{lien}}
+     Contact : Mathias Guetat
+
+     Just steps from the Palais des Sports and the village boutiques,
+     Apartment Ancolie offers 110 sqm of fully renovated living space, a
+     private 115 sqm garden and exceptional views over Mont d'Arbois and
+     Rochebrune, a rare privilege in a location where the energy of the
+     village meets absolute tranquillity.
+     More information {{lien}}
+     ```
+
+     Script du reel (face caméra, anglais, sous-titré, ~50 s) :
+
+     ```
+     Today I'm taking you on a tour of an exceptional property. We're going to
+     explore a 110-square-meter family home in the heart of Megève. This
+     single-story chalet, featuring a beautiful living area, will delight
+     young and old alike. Recently renovated, every space has been carefully
+     designed for optimal comfort. It features 4 beautiful bedrooms and a
+     private outdoor area overlooking the Jaillet ski lifts. As you can see,
+     this property is ideal as a second home or for rental. If you'd like more
+     information, please contact me.
+     ```
+
+     Mise en scène : arrivée au volant d'une voiture ancienne (accroche),
+     calèche dans le village, plans famille dans le séjour, chaque chambre,
+     fin face caméra dans le jardin, bouledogue en dernier plan, carton
+     « Douglas Elliman France ».
+- **Reel structure that works for me:** accroche « Today I'm taking you on a
+  tour of… » + plan d'arrivée fort ; situation ; surface et type ; pièces une à
+  une ; extérieur et vue ; usage (résidence secondaire, location) ; « If you'd
+  like more information, please contact me. » ; carton Douglas Elliman France.
 - **Langue:** anglais d'abord, puis le français après une ligne `----------`.
   La version anglaise est réécrite, pas traduite mot à mot.
 - **Tone:** élégant, sobre, précis, évocateur. On vend un art de vivre par le
@@ -104,6 +146,9 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
   cœur, pépite, à saisir, affaire, incroyable, de rêve. (Un de ces mots n'est
   admis que si un fait le justifie juste après.) Pas de superlatifs creux, pas
   de jargon commercial, pas de tutoiement du public.
+  Constat : dans mes propres textes, j'emploie en fait « exceptional /
+  d'exception », « rare », « privilège », « quiétude absolue ».
+  `[à trancher : garder l'interdiction ou l'assouplir]`
 - **Do I swear:** no
 - **Emoji in captions:** un seul, rarement : 💫 à la fin de chaque bloc de
   langue, 📍 devant le lieu.

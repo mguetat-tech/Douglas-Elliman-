@@ -123,6 +123,13 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
      calèche dans le village, plans famille dans le séjour, chaque chambre,
      fin face caméra dans le jardin, bouledogue en dernier plan, carton
      « Douglas Elliman France ».
+- **Format de légende des posts Instagram (référence : appartement Ref.
+  87180443, publié en collab avec @douglasellimanfrance, 3,9 K vues, 23
+  partages) :** 1 à 2 phrases en anglais ; `📍 Megève - Ref. {réf}` ;
+  `{N} bedrooms | {m²} m² | €{prix}` ; `Contact @mathias.guetat` ; `-------` ;
+  la même chose en français ; 3 à 5 hashtags. Un post Instagram n'est pas une
+  annonce : pas de bloc de mentions légales (DPE, honoraires, Géorisques) dans
+  la légende, décision de Mathias du 17 déc. 2026.
 - **Reel structure that works for me:** accroche « Today I'm taking you on a
   tour of… » + plan d'arrivée fort ; situation ; surface et type ; pièces une à
   une ; extérieur et vue ; usage (résidence secondaire, location) ; « If you'd

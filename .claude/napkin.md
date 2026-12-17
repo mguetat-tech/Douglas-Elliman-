@@ -10,6 +10,10 @@
 1. **[2026-12-04] Cloud sessions are ephemeral: `~/.claude` is wiped**
    Do instead: install skills inside the repo (`.agents/skills/<name>` + symlink in `.claude/skills/`) and commit them.
 
+## Skills Instagram (ig-*)
+1. **[2026-12-17] Le profil de voix est dans le dépôt, pas dans ~/.claude**
+   Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/voice.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
+
 ## Studio Instagram (studio.html)
 1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**
    Do instead: garder le rendu en canvas local (export PNG 1080 px, partage iOS) ; seule la légende passe par `/.netlify/functions/claude`.
@@ -29,8 +33,8 @@
    Do instead: laisser un repère visible `[à compléter : …]` et lister les manques en fin d'annonce ; demander les infos manquantes en une seule question groupée.
 4. **[2026-12-04] Douglas Elliman : toujours livrer FR + EN**
    Do instead: rédiger une vraie version anglaise (pas mot à mot) ; clientèle ~80 % genevoise/suisse, reste Golfe.
-5. **[2026-12-04] Douglas Elliman : ton sobre, pas de superlatifs creux**
-   Do instead: bannir « exceptionnel », « rare », « unique », « coup de cœur » sauf fait justificatif juste après ; préférer le concret (vue plein sud Mont-Blanc, ski-in/ski-out, vieux bois de 1850).
+5. **[2026-12-17] Douglas Elliman : mots de valeur permis, accrochés à un fait (remplace la règle « superlatifs bannis » du skill `annonce-immobiliere`)**
+   Do instead: « exceptionnel / d'exception », « rare », « privilège », « quiétude absolue », « raffiné » sont permis, 1 ou 2 par texte, chacun lié à un fait concret (« vue exceptionnelle sur le Mont d'Arbois », « propriété d'exception » après la piscine intérieure) ; toujours bannis : coup de cœur, pépite, à saisir, affaire, incroyable, de rêve, urgence artificielle. Même règle que `.claude/instagram/voice.md`.
 6. **[2026-12-04] Excellia : ton chaleureux, clair, factuel, français uniquement**
    Do instead: répondre aux questions pratiques (tram, écoles, commerces, état, cave/parking) ; titre = type + pièces + surface + quartier + atout.
 7. **[2026-12-04] Notes dictées iPhone en vrac**

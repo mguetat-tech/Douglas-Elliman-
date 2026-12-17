@@ -13,6 +13,8 @@
 ## Skills Instagram (ig-*)
 1. **[2026-12-17] Le profil de voix est dans le dépôt, pas dans ~/.claude**
    Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/*.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
+2. **[2026-12-17] Carrousels : même style que les reels (choix de Mathias)**
+   Do instead: générer avec `node .claude/instagram/carousel/build.js slides.json <photos> <sortie>` : photo plein cadre, bandeau gris transparent centré, capitales espacées, titre serif blanc centré, signature Douglas Elliman en bas. Plus de panneau noir ni d'accent doré. Textes courts (titre ≤ 2 lignes, sous-titre ≤ 1 ligne). Police exacte des reels et logo officiel à confirmer par Mathias.
 
 ## Publication Swiply
 1. **[2026-12-17] `publish_now` avec `ig_user_id` a aussi publié sur LinkedIn (miroir du compte LinkedIn), sans demande**

@@ -6,6 +6,20 @@
       "source": "alirezarezvani/claude-skills",
       "sourceType": "github"
     },
+    "grill-me": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "grilling": {
+      "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "commit": "871e649ad233d10c741e9304d989eda0f47601b4",
       "computedHash": "2358304d7592998c98c87e3d38bd6c0eeb95acfc0b26f69b31bd72b90ca0890f",

@@ -1,23 +1,30 @@
 {
-  "version": 2,
   "skills": {
     "chief-of-staff": {
-      "source": "alirezarezvani/claude-skills",
-      "sourceType": "github",
+      "computedHash": "3427bc3d856809b9bd790b9f81ca4caf0fac74d0767057077a7231cbe9deea4e",
       "skillPath": "c-level-advisor/skills/chief-of-staff/SKILL.md",
-      "computedHash": "3427bc3d856809b9bd790b9f81ca4caf0fac74d0767057077a7231cbe9deea4e"
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "871e649ad233d10c741e9304d989eda0f47601b4",
+      "computedHash": "2358304d7592998c98c87e3d38bd6c0eeb95acfc0b26f69b31bd72b90ca0890f",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
     },
     "last30days": {
-      "source": "mvanhorn/last30days-skill",
-      "sourceType": "github",
+      "computedHash": "a57ccb6ae0f852f6a8d46df95212fad0b7eddf7b2a15cd6ef3d79670001c37d7",
       "skillPath": "skills/last30days/SKILL.md",
-      "computedHash": "a57ccb6ae0f852f6a8d46df95212fad0b7eddf7b2a15cd6ef3d79670001c37d7"
+      "source": "mvanhorn/last30days-skill",
+      "sourceType": "github"
     },
     "teach": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
+      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228",
       "skillPath": "skills/productivity/teach/SKILL.md",
-      "computedHash": "31bb3eed09dd2787e290e933def99fbf7d65044a29119c224af47c01404ab228"
+      "source": "mattpocock/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

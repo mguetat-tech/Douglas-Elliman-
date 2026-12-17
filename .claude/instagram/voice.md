@@ -67,7 +67,23 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
      Elliman France » ; e-mail ✉️ et téléphone 📞 ; CTA mot-clé ; `----------` ;
      version française ; ~15 hashtags en fin de légende, marque + lieu + luxe +
      atout du bien, anglais et français mêlés.
-  2. `[à compléter]`
+  2. Vidéo de présentation (anglais, face caméra, ~36 s, sous-titrée),
+     script relevé sur les sous-titres :
+
+     ```
+     Hello, and welcome to Megève. I'm delighted to announce that Douglas
+     Elliman is coming to the Alps. With 25 years of experience, I'm proud to
+     be leading Douglas Elliman's presence in Megève. My goal is to bring you
+     my expertise, along with my in-depth knowledge of the local market. With
+     Douglas Elliman, you will benefit from international exposure and access
+     to a global network of experts. My commitment to my clients is to guide
+     you throughout your entire real estate journey. The luxury market
+     requires discretion, attentive listening and genuine care. I am Mathias
+     Guetat, your Douglas Elliman real estate partner in the Alps.
+     ```
+
+     Plans de coupe : le village (pont, rivière, fleurs), des intérieurs de
+     chalet, la piscine, le golf (putting, bunkers), la marche vers le chalet.
   3. `[à compléter]`
 - **Langue:** anglais d'abord, puis le français après une ligne `----------`.
   La version anglaise est réécrite, pas traduite mot à mot.
@@ -75,7 +91,12 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
   concret : les matériaux, les volumes, la lumière, la vue, l'accès aux pistes.
 - **On camera I am:** souriant, détendu, naturel ; visite guidée en marchant
   dans le bien, veste et chemise ouverte, baskets blanches.
-- **Words I actually use:** vue dégagée plein sud sur le Mont-Blanc,
+- **Signature line (to camera):** « I am Mathias Guetat, your Douglas Elliman
+  real estate partner in the Alps. »
+- **Words I actually use:** discretion, attentive listening, genuine care,
+  in-depth knowledge of the local market, international exposure, global
+  network of experts, guide you throughout your entire real estate journey,
+  vue dégagée plein sud sur le Mont-Blanc,
   ski-in/ski-out, vieux bois, pierre, volumes, lumière, savoir-faire, art de
   vivre, discrétion, off-market, présentation confidentielle, Rochebrune,
   Mont d'Arbois, le village.
@@ -90,20 +111,24 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
   des plans du bien seul.
 - **Voiceover or to-camera:** face caméra, en anglais, sous-titré à l'écran
   (« So today, … »). Reel vertical d'environ 50 s.
-- **Pace:** `[à compléter : mots par minute]`
+- **Pace:** ~175 mots/minute (estimé : ~105 mots en ~36 s dans la vidéo de
+  présentation). Phrases courtes, posées, une idée par phrase.
 
 ## My positions
 
-Proposées à partir de ce que je sais de ton métier. À valider, corriger ou
-remplacer : c'est d'ici que viennent les meilleures accroches.
+Les deux premières viennent de tes propres mots ; les suivantes sont des
+propositions à valider, corriger ou remplacer : c'est d'ici que viennent les meilleures accroches.
 
-1. Dans le luxe, la discrétion vend mieux que la visibilité : les plus beaux
-   biens de Megève ne sont jamais en vitrine. `[à valider]`
-2. Un prix juste dès le premier jour vaut mieux qu'un prix « pour voir » qu'on
+1. « The luxury market requires discretion, attentive listening and genuine
+   care. » (dit face caméra dans la vidéo de présentation)
+2. Un interlocuteur local qui connaît le marché en profondeur, adossé à un
+   réseau international : les deux ensemble, pas l'un sans l'autre. (idée de
+   la vidéo de présentation)
+3. Un prix juste dès le premier jour vaut mieux qu'un prix « pour voir » qu'on
    baisse trois fois. `[à valider]`
-3. On n'achète pas des mètres carrés à Megève, on achète une vue, une
+4. On n'achète pas des mètres carrés à Megève, on achète une vue, une
    exposition et un accès aux pistes. `[à valider]`
-4. `[à compléter : une conviction liée au golf ou au lifestyle]`
+5. `[à compléter : une conviction liée au golf ou au lifestyle]`
 
 ## Off limits
 
@@ -122,7 +147,10 @@ remplacer : c'est d'ici que viennent les meilleures accroches.
 
 - Publication de référence : chalet 5 chambres, 470 m², 8 950 000 €, 4,8 K
   vues, 100 j'aime, 31 partages.
-- `[à compléter : années d'expérience, nombre de ventes, volume vendu]`
+- 25 ans d'expérience dans l'immobilier.
+- Dirige l'implantation de Douglas Elliman à Megève (arrivée de la marque dans
+  les Alpes).
+- `[à compléter : nombre de ventes, volume vendu]`
 - `[à compléter : une histoire client que je peux raconter sans nom]`
 
 ## The ask

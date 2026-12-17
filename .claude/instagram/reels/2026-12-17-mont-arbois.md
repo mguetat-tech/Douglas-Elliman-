@@ -1,6 +1,6 @@
 # Légende Instagram : mont-arbois (2026-12-17)
 
-Statut : prête (Ref. 87034493, 176 m², 6 chambres, 3 950 000 €). Vidéo à publier : version avec le titre « Ce que 3,95 M€ achètent à Megève ». Pas publiée.
+Statut : publiée sur Instagram le 2026-12-17 (https://www.instagram.com/reel/DhDKHnCovqZ/). Ref. 87034493, 176 m², 6 chambres, 3 950 000 €). Vidéo à publier : version avec le titre « Ce que 3,95 M€ achètent à Megève ». 
 
 ```
 What €3.95M buys in Megève: 6 suites on the slopes of Mont d'Arbois.

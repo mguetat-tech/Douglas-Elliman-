@@ -10,6 +10,10 @@
 1. **[2026-12-04] Cloud sessions are ephemeral: `~/.claude` is wiped**
    Do instead: install skills inside the repo (`.agents/skills/<name>` + symlink in `.claude/skills/`) and commit them.
 
+## Skills Instagram (ig-*)
+1. **[2026-12-17] Le profil de voix est dans le dépôt, pas dans ~/.claude**
+   Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/voice.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
+
 ## Studio Instagram (studio.html)
 1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**
    Do instead: garder le rendu en canvas local (export PNG 1080 px, partage iOS) ; seule la légende passe par `/.netlify/functions/claude`.

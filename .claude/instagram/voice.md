@@ -27,16 +27,54 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
 ## What I sound like
 
 - **Three of my own captions that sound most like me:**
-  1. La publication de référence : chalet 5 chambres, 470 m², 8 950 000 €,
-     Ref 86514335 (4,8 K vues, 100 j'aime, 31 partages).
-     `[à compléter : coller le texte exact de la légende]`
+  1. La publication de référence (chalet 5 chambres, 470 m², 8 950 000 €,
+     Ref 86514335 : 4,8 K vues, 100 j'aime, 31 partages). Légende exacte,
+     coordonnées remplacées par des repères :
+
+     ```
+     Just 300 m from the heart of Megève village, this chalet reinterprets
+     Alpine architecture with elegance. Noble materials, contemporary lines and
+     generous volumes create a setting both refined and warm. A private
+     wellness area with indoor pool completes this exceptional property 💫
+
+     📍 Megève – Ref. 86514335
+     5 bedrooms | 470 m² | €8,950,000
+
+     Douglas Elliman France
+     ✉️ {{email}} | 📞 {{téléphone international}}
+     Send "MEGÈVE" by DM to receive the confidential presentation.
+
+     ----------
+
+     À 300 m du cœur du village de Megève, ce chalet revisite l'architecture
+     alpine avec élégance. Matériaux nobles, lignes contemporaines et volumes
+     généreux offrent un cadre à la fois raffiné et chaleureux. Un espace
+     bien-être avec piscine intérieure complète cette propriété d'exception 💫
+
+     📍 Megève – Réf. 86514335 | 5 chambres | 470 m² | 8 950 000 €
+     Écrivez « MEGÈVE » en message privé pour recevoir la présentation
+     confidentielle, ou appelez le {{portable}}.
+
+     #DouglasElliman #DouglasEllimanFrance #Megeve #ChaletMegeve
+     #MegeveVillage #LuxuryRealEstate #LuxuryChalet #SkiChalet #FrenchAlps
+     #AlpineLiving #ImmobilierDeLuxe #ImmobilierDePrestige #ChaletDeLuxe
+     #HauteSavoie #IndoorPool
+     ```
+
+     Structure à reproduire : 3 à 4 phrases (situation chiffrée → architecture
+     → matériaux et volumes → l'atout qui conclut) terminées par 💫 ; bloc 📍
+     réf. ; ligne chiffres « bedrooms | m² | prix » ; signature « Douglas
+     Elliman France » ; e-mail ✉️ et téléphone 📞 ; CTA mot-clé ; `----------` ;
+     version française ; ~15 hashtags en fin de légende, marque + lieu + luxe +
+     atout du bien, anglais et français mêlés.
   2. `[à compléter]`
   3. `[à compléter]`
 - **Langue:** anglais d'abord, puis le français après une ligne `----------`.
   La version anglaise est réécrite, pas traduite mot à mot.
 - **Tone:** élégant, sobre, précis, évocateur. On vend un art de vivre par le
   concret : les matériaux, les volumes, la lumière, la vue, l'accès aux pistes.
-- **On camera I am:** calme et posé `[à confirmer]`
+- **On camera I am:** souriant, détendu, naturel ; visite guidée en marchant
+  dans le bien, veste et chemise ouverte, baskets blanches.
 - **Words I actually use:** vue dégagée plein sud sur le Mont-Blanc,
   ski-in/ski-out, vieux bois, pierre, volumes, lumière, savoir-faire, art de
   vivre, discrétion, off-market, présentation confidentielle, Rochebrune,
@@ -48,8 +86,10 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
 - **Do I swear:** no
 - **Emoji in captions:** un seul, rarement : 💫 à la fin de chaque bloc de
   langue, 📍 devant le lieu.
-- **Face on camera:** `[à compléter : toujours / parfois / jamais]`
-- **Voiceover or to-camera:** `[à compléter]`
+- **Face on camera:** oui, en présentateur de la visite, en alternance avec
+  des plans du bien seul.
+- **Voiceover or to-camera:** face caméra, en anglais, sous-titré à l'écran
+  (« So today, … »). Reel vertical d'environ 50 s.
 - **Pace:** `[à compléter : mots par minute]`
 
 ## My positions

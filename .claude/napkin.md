@@ -14,6 +14,10 @@
 1. **[2026-12-17] Le profil de voix est dans le dépôt, pas dans ~/.claude**
    Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/*.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
 
+## Publication Swiply
+1. **[2026-12-17] `publish_now` avec `ig_user_id` a aussi publié sur LinkedIn (miroir du compte LinkedIn), sans demande**
+   Do instead: pour Instagram seul, passer `project_id` + `networks: ["instagram"]` ; annoncer chaque réseau visé avant de publier et vérifier `list_publications` juste après.
+
 ## Studio Instagram (studio.html)
 1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**
    Do instead: garder le rendu en canvas local (export PNG 1080 px, partage iOS) ; seule la légende passe par `/.netlify/functions/claude`.

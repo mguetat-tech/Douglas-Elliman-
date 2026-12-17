@@ -1,20 +1,20 @@
 # Légende Instagram : mont-arbois (2026-12-17)
 
-Statut : brouillon, repères {{…}} à compléter par Mathias. Pas publié.
+Statut : prête (Ref. 87034493, 176 m², 6 chambres, 3 950 000 €). Pas publiée.
 
 ```
-What €3.95M buys in Megève: 6 suites on the slopes of Mont d'Arbois.
-A fully renovated chalet with a wide wooden terrace and hot tub, a stone fireplace in the living room and marble bathrooms, looking out over the mountains 💫
+What €3.95M buys in Megève: 6 bedrooms on Mont d'Arbois.
+A fully renovated chalet of 176 m², with a wide wooden terrace and hot tub, a stone fireplace, marble bathrooms and a panoramic view over the peaks 💫
 
-📍 Megève, Mont d'Arbois - Ref. {{réf}}
-6 bedrooms | {{m²}} m² | €3 950 000
+📍 Megève, Mont d'Arbois - Ref. 87034493
+6 bedrooms | 176 m² | €3 950 000
 Contact @mathias.guetat
 Send "MEGÈVE" by DM to receive the full presentation.
 
 -------
 
-Ce que 3,95 M€ achètent à Megève : 6 suites sur les pentes du Mont d'Arbois.
-Un chalet entièrement rénové, avec une large terrasse en bois et son spa, une cheminée en pierre dans le séjour et des salles de bains en marbre, face aux montagnes 💫
+Ce que 3,95 M€ achètent à Megève : 6 chambres au Mont d'Arbois.
+Un chalet de charme entièrement rénové de 176 m², avec une grande terrasse en bois et son jacuzzi, une cheminée en pierre, des salles de bains en marbre et une vue panoramique sur les sommets 💫
 
 Écrivez « MEGÈVE » en message privé pour recevoir la présentation complète.
 

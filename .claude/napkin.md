@@ -12,7 +12,7 @@
 
 ## Skills Instagram (ig-*)
 1. **[2026-12-17] Le profil de voix est dans le dépôt, pas dans ~/.claude**
-   Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/voice.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
+   Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/*.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
 
 ## Studio Instagram (studio.html)
 1. **[2026-12-05] Visuels : composés dans le navigateur, photo jamais envoyée au serveur**

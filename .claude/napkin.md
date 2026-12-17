@@ -15,6 +15,8 @@
    Do instead: en début de session, `mkdir -p ~/.claude/instagram && cp .claude/instagram/*.md ~/.claude/instagram/` avant d'utiliser un skill `ig-*` ; ne jamais y mettre téléphone, noms de clients ou adresses (dépôt public).
 2. **[2026-12-17] Carrousels : même style que les reels (choix de Mathias)**
    Do instead: générer avec `node .claude/instagram/carousel/build.js slides.json <photos> <sortie>` : photo plein cadre, bandeau gris transparent centré, capitales espacées, titre serif blanc centré, signature Douglas Elliman en bas. Plus de panneau noir ni d'accent doré. Textes courts (titre ≤ 2 lignes, sous-titre ≤ 1 ligne). Police exacte des reels et logo officiel à confirmer par Mathias.
+3. **[2026-12-17] Reels uniquement : pas de logo ajouté, seulement la phrase d'accroche (choix de Mathias)**
+   Do instead: ses vidéos sont déjà montées ; n'y ajouter que le titre d'accroche (bandeau gris, capitales espacées + serif blanc). Jamais de logo ou de signature Douglas Elliman en bas : « trop chargé ». Le logo déjà incrusté par son monteur ne peut pas être retiré d'ici. Les carrousels, eux, gardent la signature Douglas Elliman en bas (confirmé par Mathias).
 
 ## Publication Swiply
 1. **[2026-12-17] `publish_now` avec `ig_user_id` a aussi publié sur LinkedIn (miroir du compte LinkedIn), sans demande**

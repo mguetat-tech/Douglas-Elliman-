@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="referrer" content="no-referrer"/>
-<title>Off-market · Administration</title>
+<title>Off-market Megève · Mathias Guetat · Administration</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--navy:#1A1D2E;--royal:#0D2472;--bg3:#F2EFEA;--text:#1E1E1E;--dim:#6E6E67;--border:#E5E2DC;--red:#c0392b;--green:#2e7d4f}
@@ -42,7 +42,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<header><h1>Off-market · Administration</h1></header>
+<header><h1>Off-market Megève</h1><p>Mathias Guetat · Administration</p></header>
 <main>
   <div id="msg" role="status" hidden></div>
   <form id="login"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required/><div class="row"><button class="main">Entrer</button></div></form>
@@ -80,8 +80,8 @@ function btn(txt,fn,cls){const b=el('button',cls,txt);b.type='button';b.onclick=
 async function load(){db=await(await api('admin-data')).json();draw()}
 const link=m=>location.origin+'/off-market.html#t='+m.token;
 const message=m=>m.lang==='en'
- ?`Hello ${m.name},\n\nHere is your personal access to our off-market selection in Megève:\n${link(m)}\n\nThis link is confidential, please do not share it.\n\nDouglas Elliman Megève`
- :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nCe lien est confidentiel, merci de ne pas le partager.\n\nDouglas Elliman Megève`;
+ ?`Hello ${m.name},\n\nHere is your personal access to our off-market selection in Megève:\n${link(m)}\n\nThis link is confidential, please do not share it.\n\nMathias Guetat\nDouglas Elliman Megève`
+ :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nCe lien est confidentiel, merci de ne pas le partager.\n\nMathias Guetat\nDouglas Elliman Megève`;
 const STATUS={pending:'À valider',approved:'Accès ouvert',refused:'Refusé'};
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'jamais';
 const member=(m,op)=>async()=>{await api('admin-member',{body:{id:m.id,op}});await load();say(op==='approve'?'Accès ouvert. Copiez le message et envoyez-le au client.':'C’est fait.')};

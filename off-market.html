@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="referrer" content="no-referrer"/>
-<title>Douglas Elliman · Off-market Megève</title>
+<title>Off-market Megève · Mathias Guetat</title>
+<meta name="apple-mobile-web-app-title" content="Off-market Megève"/>
+<meta property="og:title" content="Off-market Megève · Mathias Guetat"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--navy:#1A1D2E;--royal:#0D2472;--bg:#fff;--bg2:#F8F6F2;--bg3:#F2EFEA;--text:#1E1E1E;--mid:#3C3C3C;--dim:#6E6E67;--border:#E5E2DC;--red:#c0392b;--green:#2e7d4f}
@@ -21,6 +23,7 @@ header{background:linear-gradient(160deg,var(--royal),#0A1B57);color:#fff;text-a
 .hero{padding:44px 24px 40px}
 h1{font:400 clamp(30px,6vw,46px)/1.15 'Cormorant Garamond',serif}
 .hero p{max-width:520px;margin:14px auto 0}
+.hero .by{font:italic 300 24px/1.3 'Cormorant Garamond',serif;margin-top:6px}
 main{max-width:640px;margin:0 auto;padding:36px 20px 70px}
 main.wide{max-width:1080px}
 label{display:block;font-size:12px;font-weight:500;color:var(--mid);margin:18px 0 6px}
@@ -53,7 +56,7 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 <body>
 <header>
   <div class="bar"><div class="logo">Douglas Elliman<small>Megève</small></div><button id="lang" type="button"></button></div>
-  <div class="hero"><h1 id="title"></h1><p id="intro"></p></div>
+  <div class="hero"><h1 id="title"></h1><p class="by">Mathias Guetat</p><p id="intro"></p></div>
 </header>
 <main id="main">
   <div class="msg" id="error" role="alert" hidden></div>
@@ -77,13 +80,13 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 </main>
 <script>
 const T={
-fr:{lang:'EN',title:'Le cercle off-market',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
+fr:{lang:'EN',title:'Off-market Megève',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
 name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone:'Téléphone (facultatif)',budget:'Budget',budget0:'Non précisé',project:'Votre recherche (facultatif)',
 consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
 privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite et les biens qui vous intéressent. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
 thanks:'Votre demande est bien reçue',thanks2:'Nous l’étudions personnellement et revenons vers vous avec votre accès.',empty:'Aucun bien n’est présenté en ce moment. Les prochains apparaîtront ici.',
 rooms:'chambres',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
-en:{lang:'FR',title:'The off-market circle',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
+en:{lang:'FR',title:'Off-market Megève',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
 name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget',budget0:'Not specified',project:'What you are looking for (optional)',
 consent:'I agree that Douglas Elliman Megève may use this information to review my request and show me off-market properties.',send:'Request access',sending:'Sending…',
 privacy:'Only the agency sees this information, along with the date of your last visit and the properties you like. You can ask for it to be deleted at any time.',contact:'Contact: ',

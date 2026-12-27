@@ -47,7 +47,7 @@ button:disabled{opacity:.5}
   <div id="msg" role="status" hidden></div>
   <form id="login"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required/><div class="row"><button class="main">Entrer</button></div></form>
   <div id="app" hidden>
-    <h2>Clients</h2><div class="row" style="margin:0 0 14px"><button id="csv">Exporter en CSV</button></div><div id="members"></div>
+    <h2>Clients</h2><div class="row" style="margin:0 0 14px"><button id="csv">Exporter en CSV</button><button id="alert">Tester l’alerte e-mail</button></div><div id="members"></div>
     <h2>Biens</h2><div id="listings"></div>
     <h2 id="ftitle">Ajouter un bien</h2>
     <form id="form">
@@ -137,6 +137,7 @@ $('form').onsubmit=async e=>{
 };
 $('cancel').onclick=()=>edit(null);
 $('login').onsubmit=async e=>{e.preventDefault();pw=$('pw').value;try{await load();$('login').hidden=true;$('app').hidden=false;$('pw').value='';say('')}catch(err){say(err.message,true)}};
+$('alert').onclick=async e=>{const b=e.target;b.disabled=true;try{await api('admin-test-alert',{body:{}});say('E-mail de test envoyé. Vérifiez aussi vos indésirables.')}catch(err){say(err.message,true)}scrollTo(0,0);b.disabled=false};
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
   const rows=[['Nom','Instagram','E-mail','Téléphone','Budget','Recherche','Langue','Statut','Engagement signé','Demande','Dernière visite','Intérêts'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,m.budget,m.project,m.lang,STATUS[m.status],m.nda?day(m.nda.signedAt):'non',day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', ')])];

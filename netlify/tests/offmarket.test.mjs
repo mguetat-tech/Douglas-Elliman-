@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler } from '../lib/offmarket-core.mjs';
+import { AlertError } from '../lib/alert.mjs';
 import { NDA } from '../lib/nda.mjs';
 import { memoryStore } from './memory-store.mjs';
 
@@ -115,6 +116,31 @@ test('demande : consentement, e-mail, robots et limite', async () => {
   assert.equal((await a.call('admin-data', { auth: PW })).data.members.length, 0);
   for (let i = 0; i < 5; i++) await a.call('request', { body: person });
   assert.equal((await a.call('request', { body: person })).status, 429);
+});
+
+test('alerte : une par demande, plafonnée, sans jamais bloquer la demande', async () => {
+  let calls = [];
+  const a = app({ alert: async (...args) => { calls.push(args); throw new Error('panne'); } });
+  for (let i = 0; i < 12; i++) assert.equal((await a.call('request', { body: person, ip: `3.3.3.${i}` })).status, 200);
+  assert.equal((await a.call('admin-data', { auth: PW })).data.members.length, 12);
+  assert.equal(calls.length, 10);
+  assert.ok(calls.every((c) => c.length === 0), 'aucune donnée client transmise');
+  await a.call('request', { body: { ...person, website: 'spam' }, ip: '4.4.4.4' });
+  a.skip(3_600_001);
+  await a.call('request', { body: person, ip: '4.4.4.4' });
+  assert.equal(calls.length, 11);
+});
+
+test('test d’alerte réservé à l’administration', async () => {
+  assert.equal((await app().call('admin-test-alert', { body: {}, auth: PW })).status, 503);
+  let ok = 0;
+  const a = app({ alert: async (isTest) => { if (isTest) ok++; } });
+  assert.equal((await a.call('admin-test-alert', { body: {} })).status, 401);
+  assert.equal((await a.call('admin-test-alert', { body: {}, auth: PW })).status, 200);
+  assert.equal(ok, 1);
+  const ko = app({ alert: async () => { throw new AlertError('Clé refusée'); } });
+  const r = await ko.call('admin-test-alert', { body: {}, auth: PW });
+  assert.deepEqual([r.status, r.data.error], [502, 'Clé refusée']);
 });
 
 test('un prix exige les mentions légales ; seules les photos JPEG passent', async () => {

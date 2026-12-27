@@ -1,11 +1,13 @@
 /* Logique du cercle privé off-market, indépendante de Netlify pour pouvoir être testée. */
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { AlertError } from './alert.mjs';
 import { NDA } from './nda.mjs';
 
 const MIN_PASSWORD = 12;
 const MAX_PHOTO = 3_000_000;
 const MAX_PHOTOS = 12;
 const HOUR = 3_600_000;
+const MAX_ALERTS = 10; // par heure, pour ne pas inonder la boîte de l'agence
 const ID = /^[0-9a-f-]{36}$/;
 
 class HttpError extends Error {
@@ -20,7 +22,7 @@ const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const bearer = (req) => (req.headers.get('authorization') || '').replace(/^Bearer /, '');
 const checkId = (id) => { if (!ID.test(id || '')) throw new HttpError(400, 'Identifiant invalide'); return id; };
 
-export function createHandler({ store, adminPassword, contact, now = Date.now }) {
+export function createHandler({ store, adminPassword, contact, alert = null, now = Date.now }) {
   const read = (key) => store.get(key, { type: 'json' });
   const all = async (prefix) => {
     const { blobs } = await store.list({ prefix });
@@ -82,6 +84,13 @@ export function createHandler({ store, adminPassword, contact, now = Date.now })
       member.consentAt = member.createdAt;
       await bump('request', ip);
       await store.setJSON(`member/${member.id}`, member);
+      // La demande est déjà enregistrée : un échec de l'alerte ne doit pas la bloquer
+      try {
+        if (alert && (await count('alert', 'agence')).n < MAX_ALERTS) {
+          await bump('alert', 'agence');
+          await alert();
+        }
+      } catch (err) { console.error('Alerte non envoyée :', err.message); }
       return json({ ok: true });
     }
   };
@@ -128,6 +137,14 @@ export function createHandler({ store, adminPassword, contact, now = Date.now })
   };
 
   const adminActions = {
+    'admin-test-alert': async () => {
+      if (!alert) throw new HttpError(503, 'Alertes non configurées : ajoutez RESEND_API_KEY et OFFMARKET_ALERT_EMAIL dans Netlify, puis redéployez');
+      try { await alert(true); } catch (err) {
+        if (err instanceof AlertError) throw new HttpError(502, err.message);
+        throw err;
+      }
+      return json({ ok: true });
+    },
     'admin-data': async () => json({ members: await all('member/'), listings: await all('listing/') }),
     'admin-photo': async ({ url }) => photo(url.searchParams.get('id')),
 

@@ -30,8 +30,9 @@ button:disabled{opacity:.5}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .item{border:1px solid var(--border);padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
 .item b{font-weight:500}
+.item b+.tag{margin-left:8px}
 .dim{color:var(--dim);font-size:13px}
-.tag{font-size:12px;font-weight:500;margin-left:8px;color:var(--dim)}
+.tag{font-size:12px;font-weight:500;color:var(--dim)}
 .tag.approved{color:var(--green)}.tag.pending{color:#8a5a00}
 #msg{position:sticky;top:0;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);margin-bottom:12px}
 #msg.bad{color:var(--red);border-color:var(--red)}
@@ -47,7 +48,8 @@ button:disabled{opacity:.5}
   <div id="msg" role="status" hidden></div>
   <form id="login"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required/><div class="row"><button class="main">Entrer</button></div></form>
   <div id="app" hidden>
-    <h2>Clients</h2><div class="row" style="margin:0 0 14px"><button id="csv">Exporter en CSV</button><button id="alert">Tester l’alerte e-mail</button></div><div id="members"></div>
+    <h2>Vos liens à partager</h2><div id="links"></div>
+    <h2>Clients</h2><p class="dim" id="stats"></p><div class="row" style="margin:0 0 14px"><button id="csv">Exporter en CSV</button><button id="alert">Tester l’alerte e-mail</button></div><div id="members"></div>
     <h2>Biens</h2><div id="listings"></div>
     <h2 id="ftitle">Ajouter un bien</h2>
     <form id="form">
@@ -84,14 +86,22 @@ const message=m=>m.lang==='en'
  :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nÀ votre première visite, vous signerez un court engagement de confidentialité. Ce lien est personnel, merci de ne pas le partager.\n\nMathias Guetat\nDouglas Elliman Megève`;
 function save(name,type,content){const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));a.download=name;a.click()}
 function proof(m){save('engagement-'+m.nda.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'.txt','text/plain',`ENGAGEMENT DE CONFIDENTIALITÉ (version ${m.nda.version})\n\n${m.nda.text}\n\nSigné par : ${m.nda.name}\nLe : ${new Date(m.nda.signedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})} (heure de Paris)\nDemandeur : ${m.name} · ${m.email}\nRéférence : ${m.id}\n`)}
+const LINKS=[['Bio Instagram','/cercle'],['Story Instagram (autocollant Lien)','/cercle-story'],['Message privé ou WhatsApp','/cercle-prive']];
+const SOURCE={bio:'Bio Instagram',story:'Story',message:'Message privé',page:'Page Cercle'},PROFILE={buy:'Acheteur',sell:'Vendeur',both:'Acheteur et vendeur'},TIMING={now:'dès maintenant','6m':'dans les 6 mois',later:'plus tard'};
+const visitsOf=m=>(m.visits||[]).map(v=>[db.listings.find(l=>l.id===v.id)?.titleFr,v.at]).filter(v=>v[0]);
 const STATUS={pending:'À valider',approved:'Accès ouvert',refused:'Refusé'};
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'jamais';
 const member=(m,op)=>async()=>{await api('admin-member',{body:{id:m.id,op}});await load();say(op==='approve'?'Accès ouvert. Copiez le message et envoyez-le au client.':'C’est fait.')};
 function draw(){
+  $('links').replaceChildren(...LINKS.map(([n,p])=>{const d=el('div','item');d.append(el('b','',n),el('p','dim',location.origin+p));const r=el('div','row');r.append(btn('Copier le lien',async()=>{await navigator.clipboard.writeText(location.origin+p);say('Lien copié : '+n)}));d.append(r);return d}));
+  const by={};db.members.forEach(m=>{const s=SOURCE[m.source]||'Origine inconnue';by[s]=(by[s]||0)+1});
+  $('stats').textContent=db.members.length?db.members.length+' demande(s), dont '+db.members.filter(m=>m.profile==='sell'||m.profile==='both').length+' vendeur(s) · '+Object.entries(by).map(([k,n])=>k+' : '+n).join(' · '):'';
   const order={pending:0,approved:1,refused:2},ms=[...db.members].sort((a,b)=>order[a.status]-order[b.status]||b.createdAt.localeCompare(a.createdAt));
   $('members').replaceChildren(...(ms.length?ms.map(m=>{
     const d=el('div','item'),h=el('p');h.append(el('b','',m.name),el('span','tag '+m.status,STATUS[m.status]));
     d.append(h,el('p','dim',[m.instagram&&'@'+m.instagram,m.email,m.phone,m.budget].filter(Boolean).join(' · ')));
+    d.append(el('p','dim',[PROFILE[m.profile],TIMING[m.timing],m.referral&&'recommandé par '+m.referral,SOURCE[m.source]&&'via '+SOURCE[m.source]].filter(Boolean).join(' · ')));
+    visitsOf(m).forEach(([t,at])=>d.append(el('p','tag approved','Visite demandée : '+t+' ('+day(at)+')')));
     if(m.project)d.append(el('p','',m.project));
     if(m.status==='approved'){const w=m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr).filter(Boolean);d.append(el('p','dim',m.nda?'Engagement signé le '+day(m.nda.signedAt)+' par '+m.nda.name:'Engagement de confidentialité pas encore signé'),el('p','dim','Dernière visite : '+day(m.lastVisit)+(w.length?' · Intéressé par : '+w.join(', '):'')))}
     const r=el('div','row');
@@ -140,7 +150,7 @@ $('login').onsubmit=async e=>{e.preventDefault();pw=$('pw').value;try{await load
 $('alert').onclick=async e=>{const b=e.target;b.disabled=true;try{await api('admin-test-alert',{body:{}});say('E-mail de test envoyé. Vérifiez aussi vos indésirables.')}catch(err){say(err.message,true)}scrollTo(0,0);b.disabled=false};
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
-  const rows=[['Nom','Instagram','E-mail','Téléphone','Budget','Recherche','Langue','Statut','Engagement signé','Demande','Dernière visite','Intérêts'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,m.budget,m.project,m.lang,STATUS[m.status],m.nda?day(m.nda.signedAt):'non',day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', ')])];
+  const rows=[['Nom','Instagram','E-mail','Téléphone','Profil','Budget','Calendrier','Projet','Recommandé par','Provenance','Langue','Statut','Engagement signé','Demande','Dernière visite','Intérêts','Visites demandées'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,PROFILE[m.profile]||'',m.budget,TIMING[m.timing]||'',m.project,m.referral,SOURCE[m.source]||'',m.lang,STATUS[m.status],m.nda?day(m.nda.signedAt):'non',day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', '),visitsOf(m).map(v=>v[0]).join(', ')])];
   save('clients-off-market.csv','text/csv',rows.map(r=>r.map(cell).join(';')).join('\n'));
 };
 </script>

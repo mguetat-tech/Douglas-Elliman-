@@ -4,6 +4,22 @@
   # Les skills Claude restent dans le dépôt mais ne sont pas publiés sur le site
   command = "rm -rf .agents .claude skills-lock.json"
 
+# Liens courts du cercle off-market : chacun indique d'où vient le client
+[[redirects]]
+  from = "/cercle"
+  to = "/off-market.html?s=bio"
+  status = 302
+
+[[redirects]]
+  from = "/cercle-story"
+  to = "/off-market.html?s=story"
+  status = 302
+
+[[redirects]]
+  from = "/cercle-prive"
+  to = "/off-market.html?s=message"
+  status = 302
+
 [[redirects]]
   from = "/api/claude"
   to = "/.netlify/functions/claude"

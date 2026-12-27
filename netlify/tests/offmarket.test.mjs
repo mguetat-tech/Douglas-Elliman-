@@ -124,17 +124,45 @@ test('alerte : une par demande, plafonnée, sans jamais bloquer la demande', asy
   for (let i = 0; i < 12; i++) assert.equal((await a.call('request', { body: person, ip: `3.3.3.${i}` })).status, 200);
   assert.equal((await a.call('admin-data', { auth: PW })).data.members.length, 12);
   assert.equal(calls.length, 10);
-  assert.ok(calls.every((c) => c.length === 0), 'aucune donnée client transmise');
+  assert.ok(calls.every((c) => c.length === 1 && c[0] === 'request'), 'aucune donnée client transmise');
   await a.call('request', { body: { ...person, website: 'spam' }, ip: '4.4.4.4' });
   a.skip(3_600_001);
   await a.call('request', { body: person, ip: '4.4.4.4' });
   assert.equal(calls.length, 11);
 });
 
+test('profil, provenance et recommandation ; valeurs inconnues ignorées', async () => {
+  const a = app();
+  await a.call('request', { body: { ...person, profile: 'sell', timing: '6m', referral: 'Un ami', source: 'bio' } });
+  await a.call('request', { body: { ...person, name: 'Autre', profile: 'x', timing: 'x', source: '<x>' } });
+  const list = (await a.call('admin-data', { auth: PW })).data.members;
+  const pick = (n) => { const { profile, timing, referral, source } = list.find((m) => m.name === n); return [profile, timing, referral, source]; };
+  assert.deepEqual(pick('Client Test'), ['sell', '6m', 'Un ami', 'bio']);
+  assert.deepEqual(pick('Autre'), ['buy', '', '', '']);
+});
+
+test('visite : une seule fois par bien, avec alerte, après signature', async () => {
+  const kinds = [];
+  const a = app({ alert: async (k) => { kinds.push(k); } });
+  const m = await join(a, false);
+  const mk = async (b) => (await a.call('admin-listing', { auth: PW, body: b })).data.listing;
+  const l = await mk({ titleFr: 'A', published: true }), draft = await mk({ titleFr: 'B' });
+  assert.equal((await a.call('visit', { auth: m.token, body: { id: l.id } })).status, 403);
+  await a.call('sign', { auth: m.token, body: signature });
+  assert.equal((await a.call('visit', { auth: m.token, body: { id: draft.id } })).status, 404);
+  for (let i = 0; i < 2; i++) assert.equal((await a.call('visit', { auth: m.token, body: { id: l.id } })).status, 200);
+  assert.deepEqual((await a.call('listings', { auth: m.token })).data.visits, [l.id]);
+  assert.deepEqual(kinds, ['request', 'visit']);
+  // Client inscrit avant cette version : pas de champ « visits »
+  const old = JSON.parse(a.store.map.get(`member/${m.id}`)); delete old.visits;
+  a.store.map.set(`member/${m.id}`, JSON.stringify(old));
+  assert.deepEqual((await a.call('listings', { auth: m.token })).data.visits, []);
+});
+
 test('test d’alerte réservé à l’administration', async () => {
   assert.equal((await app().call('admin-test-alert', { body: {}, auth: PW })).status, 503);
   let ok = 0;
-  const a = app({ alert: async (isTest) => { if (isTest) ok++; } });
+  const a = app({ alert: async (kind) => { if (kind === 'test') ok++; } });
   assert.equal((await a.call('admin-test-alert', { body: {} })).status, 401);
   assert.equal((await a.call('admin-test-alert', { body: {}, auth: PW })).status, 200);
   assert.equal(ok, 1);

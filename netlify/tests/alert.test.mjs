@@ -11,7 +11,7 @@ test('sans clé ou sans destinataire, pas d’alerte', () => {
 
 test('envoie au seul destinataire configuré, avec le lien d’administration', async () => {
   let sent;
-  await createAlert({ ...base, fetch: async (url, o) => { sent = { url, ...o, body: JSON.parse(o.body) }; return new Response('{}'); } })();
+  await createAlert({ ...base, fetch: async (url, o) => { sent = { url, ...o, body: JSON.parse(o.body) }; return new Response('{}'); } })('request');
   assert.equal(sent.url, 'https://api.resend.com/emails');
   assert.equal(sent.headers.Authorization, 'Bearer cle');
   assert.deepEqual(sent.body.to, ['agence@example.com']);
@@ -20,7 +20,7 @@ test('envoie au seul destinataire configuré, avec le lien d’administration', 
 
 test('les refus deviennent des messages clairs', async () => {
   for (const status of [401, 403, 429, 500]) {
-    await assert.rejects(createAlert({ ...base, fetch: async () => new Response('', { status }) })(), AlertError);
+    await assert.rejects(createAlert({ ...base, fetch: async () => new Response('', { status }) })('test'), AlertError);
   }
-  await assert.rejects(createAlert({ ...base, fetch: async () => { throw new Error('réseau'); } })(), /injoignable/);
+  await assert.rejects(createAlert({ ...base, fetch: async () => { throw new Error('réseau'); } })('visit'), /injoignable/);
 });

@@ -18,6 +18,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }
 });
 const sha = (s) => createHash('sha256').update(String(s)).digest();
+const oneOf = (v, list) => (list.includes(v) ? v : '');
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const bearer = (req) => (req.headers.get('authorization') || '').replace(/^Bearer /, '');
 const checkId = (id) => { if (!ID.test(id || '')) throw new HttpError(400, 'Identifiant invalide'); return id; };
@@ -66,6 +67,16 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
     return new Response(data, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' } });
   };
 
+  /* L'action du client est déjà enregistrée : un échec de l'alerte ne doit jamais la bloquer */
+  const notify = async (kind) => {
+    if (!alert) return;
+    try {
+      if ((await count('alert', kind)).n >= MAX_ALERTS) return;
+      await bump('alert', kind);
+      await alert(kind);
+    } catch (err) { console.error('Alerte non envoyée :', err.message); }
+  };
+
   const publicActions = {
     config: async () => json({ contact: contact || '' }),
 
@@ -77,20 +88,16 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
         name: text(body.name, 100), instagram: text(body.instagram, 60).replace(/^@+/, ''),
         email: text(body.email, 200).toLowerCase(), phone: text(body.phone, 40),
         budget: text(body.budget, 60), project: text(body.project, 1000),
-        lang: body.lang === 'en' ? 'en' : 'fr', interests: []
+        profile: oneOf(body.profile, ['buy', 'sell', 'both']) || 'buy', timing: oneOf(body.timing, ['now', '6m', 'later']),
+        referral: text(body.referral, 100), source: oneOf(body.source, ['bio', 'story', 'message', 'page']),
+        lang: body.lang === 'en' ? 'en' : 'fr', interests: [], visits: []
       };
       if (!member.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(member.email)) throw new HttpError(400, 'Nom et e-mail valides obligatoires');
       if (body.consent !== true) throw new HttpError(400, 'Le consentement est obligatoire');
       member.consentAt = member.createdAt;
       await bump('request', ip);
       await store.setJSON(`member/${member.id}`, member);
-      // La demande est déjà enregistrée : un échec de l'alerte ne doit pas la bloquer
-      try {
-        if (alert && (await count('alert', 'agence')).n < MAX_ALERTS) {
-          await bump('alert', 'agence');
-          await alert();
-        }
-      } catch (err) { console.error('Alerte non envoyée :', err.message); }
+      await notify('request');
       return json({ ok: true });
     }
   };
@@ -112,7 +119,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
     listings: async ({ member }) => {
       await store.setJSON(`member/${member.id}`, { ...member, lastVisit: new Date(now()).toISOString() });
       const items = (await all('listing/')).filter((l) => l.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      return json({ name: member.name, lang: member.lang, interests: member.interests, listings: items });
+      return json({ name: member.name, lang: member.lang, interests: member.interests, visits: (member.visits || []).map((v) => v.id), listings: items });
     },
     photo: async ({ url }) => {
       const id = checkId(url.searchParams.get('id'));
@@ -127,6 +134,16 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
         await store.setJSON(`member/${member.id}`, { ...member, interests: [...member.interests, listing.id] });
       }
       return json({ ok: true });
+    },
+    visit: async ({ member, body }) => {
+      const listing = await read(`listing/${checkId(body.id)}`);
+      if (!listing || !listing.published) throw new HttpError(404, 'Bien introuvable');
+      const visits = member.visits || [];
+      if (!visits.some((v) => v.id === listing.id)) {
+        await store.setJSON(`member/${member.id}`, { ...member, visits: [...visits, { id: listing.id, at: new Date(now()).toISOString() }] });
+        await notify('visit');
+      }
+      return json({ ok: true });
     }
   };
 
@@ -139,7 +156,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
   const adminActions = {
     'admin-test-alert': async () => {
       if (!alert) throw new HttpError(503, 'Alertes non configurées : ajoutez RESEND_API_KEY et OFFMARKET_ALERT_EMAIL dans Netlify, puis redéployez');
-      try { await alert(true); } catch (err) {
+      try { await alert('test'); } catch (err) {
         if (err instanceof AlertError) throw new HttpError(502, err.message);
         throw err;
       }

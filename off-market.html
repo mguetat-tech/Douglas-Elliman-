@@ -8,6 +8,7 @@
 <meta name="referrer" content="no-referrer"/>
 <title>Off-market Megève · Mathias Guetat</title>
 <meta name="apple-mobile-web-app-title" content="Off-market Megève"/>
+<meta property="og:description" content="Des biens confidentiels à Megève et dans les Alpes, sur invitation. Demandez votre accès."/>
 <meta property="og:title" content="Off-market Megève · Mathias Guetat"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -49,8 +50,17 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 .facts{color:var(--dim);font-size:13px}
 .desc{white-space:pre-line}
 .legal{font-size:11px;color:var(--dim);white-space:pre-line}
-.in .btn{margin-top:auto}
+.in .btn:not(.alt){margin-top:auto}
 .center{text-align:center}
+fieldset{border:0}legend{font-size:12px;font-weight:500;color:var(--mid);margin-bottom:6px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick label{margin:0;position:relative}
+.pick input{position:absolute;opacity:0}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px;text-align:center;border:1px solid var(--border);background:var(--bg3);font-size:13px;font-weight:400;line-height:1.3;cursor:pointer}
+.pick input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.pick input:focus-visible+span{outline:2px solid var(--royal);outline-offset:2px}
+.steps{padding-left:22px;margin-bottom:32px}.steps li{margin-bottom:8px;padding-left:6px}
+.btn.alt{background:#fff;color:var(--navy)}
 #ndaText{white-space:pre-line;margin-top:16px;padding:20px;background:var(--bg2);border:1px solid var(--border)}
 </style>
 </head>
@@ -61,16 +71,29 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 </header>
 <main id="main">
   <div class="msg" id="error" role="alert" hidden></div>
+  <section id="pitch" hidden>
+    <ol class="steps"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+  </section>
   <form id="form" hidden>
+    <fieldset><legend data-t="profile"></legend><div class="pick">
+      <label><input type="radio" name="profile" value="buy" checked/><span data-t="buy"></span></label>
+      <label><input type="radio" name="profile" value="sell"/><span data-t="sell"></span></label>
+      <label><input type="radio" name="profile" value="both"/><span data-t="both"></span></label>
+    </div></fieldset>
     <div class="two">
       <div><label for="name" data-t="name"></label><input id="name" autocomplete="name" maxlength="100" required/></div>
       <div><label for="instagram" data-t="insta"></label><input id="instagram" autocapitalize="none" placeholder="@" maxlength="60"/></div>
       <div><label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" maxlength="200" required/></div>
       <div><label for="phone" data-t="phone"></label><input id="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
     </div>
-    <label for="budget" data-t="budget"></label>
-    <select id="budget"><option value="" data-t="budget0"></option><option>1,5 – 3 M€</option><option>3 – 6 M€</option><option>6 – 10 M€</option><option>10 M€ +</option></select>
+    <div class="two">
+    <div><label for="budget" data-t="budget"></label>
+    <select id="budget"><option value="" data-t="budget0"></option><option>1,5 – 3 M€</option><option>3 – 6 M€</option><option>6 – 10 M€</option><option>10 M€ +</option></select></div>
+    <div><label for="timing" data-t="timing"></label>
+    <select id="timing"><option value="" data-t="budget0"></option><option value="now" data-t="tnow"></option><option value="6m" data-t="t6m"></option><option value="later" data-t="tlater"></option></select></div>
+    </div>
     <label for="project" data-t="project"></label><textarea id="project" maxlength="1000"></textarea>
+    <label for="referral" data-t="referral"></label><input id="referral" maxlength="100" autocomplete="off"/>
     <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"/></div>
     <label class="check"><input id="consent" type="checkbox" required/><span data-t="consent"></span></label>
     <button class="btn" id="send" data-t="send"></button>
@@ -90,22 +113,29 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 <script>
 const T={
 fr:{lang:'EN',title:'Off-market Megève',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
-name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone:'Téléphone (facultatif)',budget:'Budget',budget0:'Non précisé',project:'Votre recherche (facultatif)',
-consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
-privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite et les biens qui vous intéressent. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
+name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone:'Téléphone (facultatif)',budget:'Budget ou valeur du bien',budget0:'Non précisé',project:'Quelques mots sur votre projet (facultatif)',
+profile:'Votre projet',buy:'Acheter',sell:'Vendre',both:'Les deux',timing:'Calendrier',tnow:'Dès maintenant',t6m:'Dans les 6 mois',tlater:'Plus tard',referral:'Recommandé par (facultatif)',
+s1:'Vous demandez votre accès en une minute.',s2:'Mathias Guetat étudie personnellement chaque demande.',s3:'Vous signez un engagement de confidentialité, puis découvrez les biens.',
+visit:'Demander une visite privée',visited:'Visite demandée, nous vous contactons',
+consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande, me contacter au sujet de mon projet et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
+privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite, les biens qui vous intéressent et la page d’où vous venez. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
 thanks:'Votre demande est bien reçue',thanks2:'Nous l’étudions personnellement et revenons vers vous avec votre accès.',empty:'Aucun bien n’est présenté en ce moment. Les prochains apparaîtront ici.',
 ndaTitle:'Engagement de confidentialité',ndaIntro:'Avant de découvrir les biens, merci de lire et de signer cet engagement.',ndaName:'Votre nom complet, valant signature',ndaOk:'J’ai lu cet engagement et je l’accepte.',ndaSend:'Signer et découvrir les biens',ndaKeep:'Votre nom, la date et le texte signé sont conservés par l’agence comme preuve de cet engagement.',
 rooms:'chambres',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
 en:{lang:'FR',title:'Off-market Megève',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
-name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget',budget0:'Not specified',project:'What you are looking for (optional)',
-consent:'I agree that Douglas Elliman Megève may use this information to review my request and show me off-market properties.',send:'Request access',sending:'Sending…',
-privacy:'Only the agency sees this information, along with the date of your last visit and the properties you like. You can ask for it to be deleted at any time.',contact:'Contact: ',
+name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget or property value',budget0:'Not specified',project:'A few words about your project (optional)',
+profile:'Your project',buy:'Buy',sell:'Sell',both:'Both',timing:'Timing',tnow:'Right now',t6m:'Within 6 months',tlater:'Later',referral:'Referred by (optional)',
+s1:'You request your access in one minute.',s2:'Mathias Guetat reviews every request personally.',s3:'You sign a confidentiality undertaking, then view the properties.',
+visit:'Request a private viewing',visited:'Viewing requested, we will contact you',
+consent:'I agree that Douglas Elliman Megève may use this information to review my request, contact me about my project and show me off-market properties.',send:'Request access',sending:'Sending…',
+privacy:'Only the agency sees this information, along with the date of your last visit, the properties you like and the page you came from. You can ask for it to be deleted at any time.',contact:'Contact: ',
 thanks:'We have received your request',thanks2:'We review each one personally and will come back to you with your access.',empty:'No property is being shown right now. New ones will appear here.',
 ndaTitle:'Confidentiality undertaking',ndaIntro:'Before viewing the properties, please read and sign this undertaking.',ndaName:'Your full name, as your signature',ndaOk:'I have read this undertaking and I accept it.',ndaSend:'Sign and view the properties',ndaKeep:'Your name, the date and the signed text are kept by the agency as proof of this undertaking.',
 rooms:'bedrooms',onreq:'Price on request',want:'I am interested',wanted:'The agency has been told',photo:'Photo ',bad:'This link is no longer valid. You can request new access below.',net:'Connection failed. Please try again in a moment.'}};
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,nda=null,contact='',errKey='',errText='';
 const token=new URLSearchParams(location.hash.slice(1)).get('t');
+const source=new URLSearchParams(location.search).get('s')||'';
 const photos=new Map();
 async function api(action,{body,query=''}={}){
   const r=await fetch('/api/offmarket?action='+action+query,{method:body?'POST':'GET',body:body&&JSON.stringify(body),headers:token?{Authorization:'Bearer '+token}:{}});
@@ -124,7 +154,9 @@ function card(l){
   if(l.legal)b.append(el('p','legal',l.legal));
   const done=data.interests.includes(l.id),btn=el('button','btn'+(done?' done':''),done?t.wanted:t.want);btn.disabled=done;
   btn.onclick=async()=>{btn.disabled=true;try{await api('interest',{body:{id:l.id}});data.interests.push(l.id);fail('');render()}catch{btn.disabled=false;fail('net')}};
-  b.append(btn);c.append(b);return c;
+  const asked=data.visits.includes(l.id),v=el('button','btn alt'+(asked?' done':''),asked?t.visited:t.visit);v.disabled=asked;
+  v.onclick=async()=>{v.disabled=true;try{await api('visit',{body:{id:l.id}});data.visits.push(l.id);fail('');render()}catch{v.disabled=false;fail('net')}};
+  b.append(btn,v);c.append(b);return c;
 }
 function fail(key,txt=''){errKey=key;errText=txt;$('error').hidden=!key&&!txt;$('error').textContent=txt||(key?T[lang][key]:'')}
 function render(){
@@ -139,8 +171,8 @@ function render(){
 $('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
 $('form').onsubmit=async e=>{
   e.preventDefault();const b=$('send');b.disabled=true;b.textContent=T[lang].sending;fail('');
-  const body={lang,consent:$('consent').checked};for(const k of['name','instagram','email','phone','budget','project','website'])body[k]=$(k).value;
-  try{await api('request',{body});$('form').hidden=true;$('thanks').hidden=false;scrollTo(0,0)}
+  const body={lang,consent:$('consent').checked,source,profile:document.querySelector('[name=profile]:checked').value};for(const k of['name','instagram','email','phone','budget','timing','project','referral','website'])body[k]=$(k).value;
+  try{await api('request',{body});$('form').hidden=$('pitch').hidden=true;$('thanks').hidden=false;scrollTo(0,0)}
   catch(err){err.status&&err.status<500&&lang==='fr'?fail('',err.message):fail('net')}
   b.disabled=false;b.textContent=T[lang].send;
 };
@@ -157,7 +189,7 @@ $('nda').onsubmit=async e=>{
     try{nda=await(await api('nda')).json();lang=nda.lang;if(nda.signed)return await open();return render()}
     catch(err){if(err.status!==401)return fail('net');fail('bad')}
   }
-  $('form').hidden=false;
+  $('form').hidden=$('pitch').hidden=false;
   try{contact=(await(await api('config')).json()).contact;render()}catch{}
 })();
 </script>

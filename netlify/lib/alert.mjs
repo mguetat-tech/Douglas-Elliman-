@@ -1,10 +1,17 @@
 /* Alerte e-mail à l'agence (service Resend). Ne contient jamais les coordonnées du client. */
 export class AlertError extends Error {}
 
+const MESSAGES = {
+  request: ['Nouvelle demande d’accès · Off-market Megève', 'Une nouvelle demande d’accès attend votre validation. Vous avez promis une réponse sous 48 h.'],
+  visit: ['Demande de visite · Off-market Megève', 'Un membre du cercle souhaite visiter un bien. Son nom et le bien sont dans l’administration.'],
+  test: ['Test : alerte Off-market Megève', 'Ceci est un test : vos alertes fonctionnent.']
+};
+
 export function createAlert({ apiKey, to, siteUrl, fetch = globalThis.fetch }) {
   if (!apiKey || !to) return null;
   const link = siteUrl ? `\n\nOuvrir l'administration :\n${siteUrl}/off-market-admin.html` : '';
-  return async (isTest = false) => {
+  return async (kind) => {
+    const [subject, message] = MESSAGES[kind];
     let res;
     try {
       res = await fetch('https://api.resend.com/emails', {
@@ -13,10 +20,8 @@ export function createAlert({ apiKey, to, siteUrl, fetch = globalThis.fetch }) {
         body: JSON.stringify({
           from: 'Off-market Megève <onboarding@resend.dev>',
           to: [to],
-          subject: isTest ? 'Test : alerte Off-market Megève' : 'Nouvelle demande d’accès · Off-market Megève',
-          text: (isTest
-            ? 'Ceci est un test : vos alertes fonctionnent.'
-            : 'Une nouvelle demande d’accès attend votre validation. Vous avez promis une réponse sous 48 h.') + link
+          subject,
+          text: message + link
         }),
         signal: AbortSignal.timeout(5000)
       });

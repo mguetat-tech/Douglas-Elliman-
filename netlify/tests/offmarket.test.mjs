@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler } from '../lib/offmarket-core.mjs';
+import { NDA } from '../lib/nda.mjs';
 import { memoryStore } from './memory-store.mjs';
 
 const PW = 'mot-de-passe-de-test';
@@ -20,10 +21,13 @@ function app(opts = {}) {
 }
 const person = { name: 'Client Test', email: 'client@example.com', instagram: '@client', consent: true };
 const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 1]);
-async function join(a) {
+const signature = { version: NDA.version, name: 'Client Test', accept: true, lang: 'fr' };
+async function join(a, sign = true) {
   await a.call('request', { body: person });
   const { members } = (await a.call('admin-data', { auth: PW })).data;
-  return (await a.call('admin-member', { auth: PW, body: { id: members[0].id, op: 'approve' } })).data.member;
+  const m = (await a.call('admin-member', { auth: PW, body: { id: members[0].id, op: 'approve' } })).data.member;
+  if (sign) assert.equal((await a.call('sign', { auth: m.token, body: signature })).status, 200);
+  return m;
 }
 
 test('parcours complet : demande, validation, biens, intérêt', async () => {
@@ -38,6 +42,33 @@ test('parcours complet : demande, validation, biens, intérêt', async () => {
   assert.equal((await a.call('photo', { auth: m.token, query: `&id=${up.data.id}` })).status, 200);
   assert.equal((await a.call('interest', { auth: m.token, body: { id: l.id } })).status, 200);
   assert.deepEqual((await a.call('admin-data', { auth: PW })).data.members[0].interests, [l.id]);
+});
+
+test('sans engagement signé, ni bien ni photo ; la preuve est conservée', async () => {
+  const a = app();
+  const m = await join(a, false);
+  const id = (await a.call('admin-upload', { auth: PW, raw: jpeg })).data.id;
+  const l = (await a.call('admin-listing', { auth: PW, body: { titleFr: 'Secret', published: true, photos: [id] } })).data.listing;
+  const locked = async () => [
+    (await a.call('listings', { auth: m.token })).status,
+    (await a.call('photo', { auth: m.token, query: `&id=${id}` })).status,
+    (await a.call('interest', { auth: m.token, body: { id: l.id } })).status
+  ];
+  assert.deepEqual(await locked(), [403, 403, 403]);
+  assert.equal((await a.call('nda', { auth: m.token })).data.signed, false);
+  assert.equal((await a.call('nda')).status, 401);
+  assert.equal((await a.call('sign', { auth: m.token, body: { ...signature, accept: false } })).status, 400);
+  assert.equal((await a.call('sign', { auth: m.token, body: { ...signature, name: ' ' } })).status, 400);
+  assert.equal((await a.call('sign', { auth: m.token, body: { ...signature, version: 'ancienne' } })).status, 409);
+  assert.deepEqual(await locked(), [403, 403, 403]);
+  await a.call('sign', { auth: m.token, body: signature });
+  assert.deepEqual(await locked(), [200, 200, 200]);
+  await a.call('sign', { auth: m.token, body: { ...signature, name: 'Autre Nom' } });
+  const kept = (await a.call('admin-data', { auth: PW })).data.members[0];
+  assert.equal(kept.nda.name, 'Client Test');
+  assert.equal(kept.nda.text, NDA.fr);
+  a.store.map.set(`member/${m.id}`, JSON.stringify({ ...kept, nda: { ...kept.nda, version: 'ancienne' } }));
+  assert.deepEqual(await locked(), [403, 403, 403]);
 });
 
 test('sans lien valide, rien n’est visible', async () => {

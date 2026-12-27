@@ -1,5 +1,6 @@
 /* Logique du cercle privé off-market, indépendante de Netlify pour pouvoir être testée. */
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
+import { NDA } from './nda.mjs';
 
 const MIN_PASSWORD = 12;
 const MAX_PHOTO = 3_000_000;
@@ -85,7 +86,20 @@ export function createHandler({ store, adminPassword, contact, now = Date.now })
     }
   };
 
+  const signed = (member) => member.nda?.version === NDA.version;
+
   const memberActions = {
+    nda: async ({ member }) => json({ name: member.name, lang: member.lang, signed: signed(member), version: NDA.version, fr: NDA.fr, en: NDA.en }),
+    sign: async ({ member, body }) => {
+      if (signed(member)) return json({ ok: true });
+      const name = text(body.name, 100);
+      if (body.version !== NDA.version) throw new HttpError(409, 'Le texte a changé, rechargez la page');
+      if (name.length < 3 || body.accept !== true) throw new HttpError(400, 'Nom complet et acceptation obligatoires');
+      const lang = body.lang === 'en' ? 'en' : 'fr';
+      const nda = { version: NDA.version, name, lang, signedAt: new Date(now()).toISOString(), text: NDA[lang] };
+      await store.setJSON(`member/${member.id}`, { ...member, nda });
+      return json({ ok: true });
+    },
     listings: async ({ member }) => {
       await store.setJSON(`member/${member.id}`, { ...member, lastVisit: new Date(now()).toISOString() });
       const items = (await all('listing/')).filter((l) => l.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -173,7 +187,7 @@ export function createHandler({ store, adminPassword, contact, now = Date.now })
     }
   };
 
-  const GET = new Set(['config', 'listings', 'photo', 'admin-data', 'admin-photo']);
+  const GET = new Set(['config', 'nda', 'listings', 'photo', 'admin-data', 'admin-photo']);
 
   return async (req, context = {}) => {
     try {
@@ -185,6 +199,7 @@ export function createHandler({ store, adminPassword, contact, now = Date.now })
       if (req.method !== (GET.has(action) ? 'GET' : 'POST')) throw new HttpError(405, 'Méthode non autorisée');
       if (group === adminActions) await requireAdmin(req, ip);
       const member = group === memberActions ? await requireMember(req) : null;
+      if (member && action !== 'nda' && action !== 'sign' && !signed(member)) throw new HttpError(403, 'Engagement de confidentialité à signer');
       let body = {};
       if (req.method === 'POST' && action !== 'admin-upload') {
         const raw = await req.text();

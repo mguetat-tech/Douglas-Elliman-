@@ -51,6 +51,7 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
 .legal{font-size:11px;color:var(--dim);white-space:pre-line}
 .in .btn{margin-top:auto}
 .center{text-align:center}
+#ndaText{white-space:pre-line;margin-top:16px;padding:20px;background:var(--bg2);border:1px solid var(--border)}
 </style>
 </head>
 <body>
@@ -76,6 +77,14 @@ h2{font:400 28px/1.2 'Cormorant Garamond',serif}
     <p class="small"><span data-t="privacy"></span> <span id="contact"></span></p>
   </form>
   <div id="thanks" class="center" role="status" hidden><h2 data-t="thanks"></h2><p data-t="thanks2"></p></div>
+  <form id="nda" hidden>
+    <h2 data-t="ndaTitle"></h2>
+    <div id="ndaText"></div>
+    <label for="ndaName" data-t="ndaName"></label><input id="ndaName" autocomplete="name" minlength="3" maxlength="100" required/>
+    <label class="check"><input id="ndaOk" type="checkbox" required/><span data-t="ndaOk"></span></label>
+    <button class="btn" id="ndaSend" data-t="ndaSend"></button>
+    <p class="small" data-t="ndaKeep"></p>
+  </form>
   <section id="space" hidden><p id="empty" class="center" data-t="empty" hidden></p><div class="grid" id="grid"></div></section>
 </main>
 <script>
@@ -85,15 +94,17 @@ name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone
 consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
 privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite et les biens qui vous intéressent. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
 thanks:'Votre demande est bien reçue',thanks2:'Nous l’étudions personnellement et revenons vers vous avec votre accès.',empty:'Aucun bien n’est présenté en ce moment. Les prochains apparaîtront ici.',
+ndaTitle:'Engagement de confidentialité',ndaIntro:'Avant de découvrir les biens, merci de lire et de signer cet engagement.',ndaName:'Votre nom complet, valant signature',ndaOk:'J’ai lu cet engagement et je l’accepte.',ndaSend:'Signer et découvrir les biens',ndaKeep:'Votre nom, la date et le texte signé sont conservés par l’agence comme preuve de cet engagement.',
 rooms:'chambres',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
 en:{lang:'FR',title:'Off-market Megève',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
 name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget',budget0:'Not specified',project:'What you are looking for (optional)',
 consent:'I agree that Douglas Elliman Megève may use this information to review my request and show me off-market properties.',send:'Request access',sending:'Sending…',
 privacy:'Only the agency sees this information, along with the date of your last visit and the properties you like. You can ask for it to be deleted at any time.',contact:'Contact: ',
 thanks:'We have received your request',thanks2:'We review each one personally and will come back to you with your access.',empty:'No property is being shown right now. New ones will appear here.',
+ndaTitle:'Confidentiality undertaking',ndaIntro:'Before viewing the properties, please read and sign this undertaking.',ndaName:'Your full name, as your signature',ndaOk:'I have read this undertaking and I accept it.',ndaSend:'Sign and view the properties',ndaKeep:'Your name, the date and the signed text are kept by the agency as proof of this undertaking.',
 rooms:'bedrooms',onreq:'Price on request',want:'I am interested',wanted:'The agency has been told',photo:'Photo ',bad:'This link is no longer valid. You can request new access below.',net:'Connection failed. Please try again in a moment.'}};
 const $=id=>document.getElementById(id);
-let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,contact='',errKey='',errText='';
+let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,nda=null,contact='',errKey='',errText='';
 const token=new URLSearchParams(location.hash.slice(1)).get('t');
 const photos=new Map();
 async function api(action,{body,query=''}={}){
@@ -119,7 +130,8 @@ function fail(key,txt=''){errKey=key;errText=txt;$('error').hidden=!key&&!txt;$(
 function render(){
   const t=T[lang];document.documentElement.lang=lang;$('lang').textContent=t.lang;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
-  $('title').textContent=data?t.hello+data.name:t.title;$('intro').textContent=data?t.introIn:t.intro;
+  const who=data||nda;$('title').textContent=who?t.hello+who.name:t.title;$('intro').textContent=data?t.introIn:nda?t.ndaIntro:t.intro;
+  $('nda').hidden=!nda||!!data;if(nda)$('ndaText').textContent=nda[lang];
   $('contact').textContent=contact?t.contact+contact:'';
   if(errKey)$('error').textContent=t[errKey];
   if(data){$('main').className='wide';$('space').hidden=false;$('empty').hidden=data.listings.length>0;$('grid').replaceChildren(...data.listings.map(card))}
@@ -132,10 +144,17 @@ $('form').onsubmit=async e=>{
   catch(err){err.status&&err.status<500&&lang==='fr'?fail('',err.message):fail('net')}
   b.disabled=false;b.textContent=T[lang].send;
 };
+async function open(){data=await(await api('listings')).json();fail('');render();scrollTo(0,0)}
+$('nda').onsubmit=async e=>{
+  e.preventDefault();const b=$('ndaSend');b.disabled=true;fail('');
+  try{await api('sign',{body:{version:nda.version,name:$('ndaName').value,accept:$('ndaOk').checked,lang}});await open()}
+  catch(err){err.status&&err.status<500&&lang==='fr'?fail('',err.message):fail('net');scrollTo(0,0)}
+  b.disabled=false;
+};
 (async()=>{
   render();
   if(token){
-    try{data=await(await api('listings')).json();lang=data.lang;return render()}
+    try{nda=await(await api('nda')).json();lang=nda.lang;if(nda.signed)return await open();return render()}
     catch(err){if(err.status!==401)return fail('net');fail('bad')}
   }
   $('form').hidden=false;

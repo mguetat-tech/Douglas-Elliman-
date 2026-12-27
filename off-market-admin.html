@@ -80,8 +80,10 @@ function btn(txt,fn,cls){const b=el('button',cls,txt);b.type='button';b.onclick=
 async function load(){db=await(await api('admin-data')).json();draw()}
 const link=m=>location.origin+'/off-market.html#t='+m.token;
 const message=m=>m.lang==='en'
- ?`Hello ${m.name},\n\nHere is your personal access to our off-market selection in Megève:\n${link(m)}\n\nThis link is confidential, please do not share it.\n\nMathias Guetat\nDouglas Elliman Megève`
- :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nCe lien est confidentiel, merci de ne pas le partager.\n\nMathias Guetat\nDouglas Elliman Megève`;
+ ?`Hello ${m.name},\n\nHere is your personal access to our off-market selection in Megève:\n${link(m)}\n\nOn your first visit, you will be asked to sign a short confidentiality undertaking. This link is personal, please do not share it.\n\nMathias Guetat\nDouglas Elliman Megève`
+ :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nÀ votre première visite, vous signerez un court engagement de confidentialité. Ce lien est personnel, merci de ne pas le partager.\n\nMathias Guetat\nDouglas Elliman Megève`;
+function save(name,type,content){const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type}));a.download=name;a.click()}
+function proof(m){save('engagement-'+m.nda.name.replace(/[^\p{L}\p{N}]+/gu,'-')+'.txt','text/plain',`ENGAGEMENT DE CONFIDENTIALITÉ (version ${m.nda.version})\n\n${m.nda.text}\n\nSigné par : ${m.nda.name}\nLe : ${new Date(m.nda.signedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})} (heure de Paris)\nDemandeur : ${m.name} · ${m.email}\nRéférence : ${m.id}\n`)}
 const STATUS={pending:'À valider',approved:'Accès ouvert',refused:'Refusé'};
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'jamais';
 const member=(m,op)=>async()=>{await api('admin-member',{body:{id:m.id,op}});await load();say(op==='approve'?'Accès ouvert. Copiez le message et envoyez-le au client.':'C’est fait.')};
@@ -91,14 +93,15 @@ function draw(){
     const d=el('div','item'),h=el('p');h.append(el('b','',m.name),el('span','tag '+m.status,STATUS[m.status]));
     d.append(h,el('p','dim',[m.instagram&&'@'+m.instagram,m.email,m.phone,m.budget].filter(Boolean).join(' · ')));
     if(m.project)d.append(el('p','',m.project));
-    if(m.status==='approved'){const w=m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr).filter(Boolean);d.append(el('p','dim','Dernière visite : '+day(m.lastVisit)+(w.length?' · Intéressé par : '+w.join(', '):'')))}
+    if(m.status==='approved'){const w=m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr).filter(Boolean);d.append(el('p','dim',m.nda?'Engagement signé le '+day(m.nda.signedAt)+' par '+m.nda.name:'Engagement de confidentialité pas encore signé'),el('p','dim','Dernière visite : '+day(m.lastVisit)+(w.length?' · Intéressé par : '+w.join(', '):'')))}
     const r=el('div','row');
     if(m.status==='approved'){
       r.append(btn('Copier le message',async()=>{await navigator.clipboard.writeText(message(m));say('Message copié : collez-le dans Instagram, WhatsApp ou un e-mail.')},'main'),
       btn('Ouvrir un e-mail',()=>{location.href='mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Off-market Megève')+'&body='+encodeURIComponent(message(m))}),
       btn('Couper l’accès',member(m,'refuse')));
     }else{r.append(btn('Ouvrir l’accès',member(m,'approve'),'main'));if(m.status==='pending')r.append(btn('Refuser',member(m,'refuse')))}
-    r.append(btn('Supprimer',async()=>{if(confirm('Supprimer définitivement les données de '+m.name+' ?'))await member(m,'delete')()},'red'));
+    if(m.nda)r.append(btn('Engagement signé',()=>proof(m)));
+    r.append(btn('Supprimer',async()=>{if(confirm('Supprimer définitivement les données de '+m.name+(m.nda?', y compris son engagement signé':'')+' ?'))await member(m,'delete')()},'red'));
     d.append(r);return d}):[el('p','dim','Aucune demande pour le moment.')]));
   const ls=[...db.listings].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
   $('listings').replaceChildren(...(ls.length?ls.map(l=>{
@@ -136,8 +139,8 @@ $('cancel').onclick=()=>edit(null);
 $('login').onsubmit=async e=>{e.preventDefault();pw=$('pw').value;try{await load();$('login').hidden=true;$('app').hidden=false;$('pw').value='';say('')}catch(err){say(err.message,true)}};
 $('csv').onclick=()=>{
   const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
-  const rows=[['Nom','Instagram','E-mail','Téléphone','Budget','Recherche','Langue','Statut','Demande','Dernière visite','Intérêts'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,m.budget,m.project,m.lang,STATUS[m.status],day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', ')])];
-  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\n')],{type:'text/csv'}));a.download='clients-off-market.csv';a.click();
+  const rows=[['Nom','Instagram','E-mail','Téléphone','Budget','Recherche','Langue','Statut','Engagement signé','Demande','Dernière visite','Intérêts'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,m.budget,m.project,m.lang,STATUS[m.status],m.nda?day(m.nda.signedAt):'non',day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', ')])];
+  save('clients-off-market.csv','text/csv',rows.map(r=>r.map(cell).join(';')).join('\n'));
 };
 </script>
 </body>

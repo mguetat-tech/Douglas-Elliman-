@@ -8,12 +8,15 @@
 <meta name="referrer" content="no-referrer"/>
 <title>Off-market Megève · Mathias Guetat · Administration</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="icon" href="/off-market-icon.png"/>
+<link rel="apple-touch-icon" href="/off-market-icon.png"/>
 <style>
 :root{--navy:#1A1D2E;--royal:#0D2472;--bg3:#F2EFEA;--text:#1E1E1E;--dim:#6E6E67;--border:#E5E2DC;--red:#c0392b;--green:#2e7d4f}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 body{color:var(--text);font:300 14px/1.7 'Montserrat',sans-serif}
-header{background:linear-gradient(160deg,var(--royal),#0A1B57);color:#fff;padding:22px 20px;text-align:center}
+header{background:radial-gradient(120% 90% at 50% 0,#1A2C6B 0,#0E1738 55%,#0A0F24 100%);color:#fff;padding:22px 20px;text-align:center}
+.mono{display:block;width:60px;height:60px;margin:0 auto 12px;color:#FAF7F1}
 h1{font:400 28px 'Cormorant Garamond',serif}
 main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
 h2{font:400 26px 'Cormorant Garamond',serif;margin:34px 0 12px}
@@ -43,7 +46,7 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
-<header><h1>Off-market Megève</h1><p>Mathias Guetat · Administration</p></header>
+<header><svg class="mono" viewBox="54 47 1092 1092" aria-hidden="true"><circle cx="600" cy="593" r="515" fill="none" stroke="currentColor" stroke-width="54"/><path fill="currentColor" fill-rule="evenodd" d="M555 173.4A422 422 0 0 0 555 1012.6ZM462 292.1V893.9A331 331 0 0 1 462 292.1ZM645 173.4A422 422 0 0 1 1018.3 537H926.2A331 331 0 0 0 739 292.6V537H865V632H739V893.4A331 331 0 0 0 928.7 632H1020.2A422 422 0 0 1 645 1012.6Z"/></svg><h1>Off-market Megève</h1><p>Mathias Guetat · Administration</p></header>
 <main>
   <div id="msg" role="status" hidden></div>
   <form id="login"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required/><div class="row"><button class="main">Entrer</button></div></form>

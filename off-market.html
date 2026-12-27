@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Cercle privé off-market – Douglas Elliman Megève · page client (demande d'accès + espace privé) -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Douglas Elliman · Off-market Megève</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1A1D2E;--royal:#0D2472;--bg:#fff;--bg2:#F8F6F2;--bg3:#F2EFEA;--text:#1E1E1E;--mid:#3C3C3C;--dim:#6E6E67;--border:#E5E2DC;--red:#c0392b;--green:#2e7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--text);font:300 14px/1.8 'Montserrat',sans-serif;min-height:100vh}
+header{background:linear-gradient(160deg,var(--royal),#0A1B57);color:#fff;text-align:center}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.15)}
+.logo{grid-column:2;font:300 20px 'Cormorant Garamond',serif;letter-spacing:4px;text-transform:uppercase}
+.logo small{display:block;font:400 9px 'Montserrat',sans-serif;letter-spacing:4px;margin-top:4px}
+#lang{justify-self:end;background:none;border:0;color:#fff;font:500 12px 'Montserrat',sans-serif;letter-spacing:2px;padding:12px;cursor:pointer}
+.hero{padding:44px 24px 40px}
+h1{font:400 clamp(30px,6vw,46px)/1.15 'Cormorant Garamond',serif}
+.hero p{max-width:520px;margin:14px auto 0}
+main{max-width:640px;margin:0 auto;padding:36px 20px 70px}
+main.wide{max-width:1080px}
+label{display:block;font-size:12px;font-weight:500;color:var(--mid);margin:18px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:0;font:300 16px 'Montserrat',sans-serif;color:var(--text)}
+:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.check{display:flex;gap:12px;font-weight:300;font-size:13px;line-height:1.6;margin:22px 0}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--royal)}
+.trap{position:absolute;left:-9999px}
+.btn{width:100%;padding:16px;background:var(--navy);color:#fff;border:1px solid var(--navy);font:500 12px 'Montserrat',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.done{background:#f0f7f2;border-color:var(--green);color:var(--green);opacity:1}
+.msg{padding:14px 16px;margin:18px 0;background:#fdf2f2;border:1px solid #e8b4b4;color:var(--red)}
+.small{font-size:12px;color:var(--dim);margin-top:18px}
+h2{font:400 28px/1.2 'Cormorant Garamond',serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px;margin-top:28px}
+.card{border:1px solid var(--border);display:flex;flex-direction:column}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--bg3);aspect-ratio:4/3}
+.shots img{width:100%;height:100%;flex:none;object-fit:cover;scroll-snap-align:start}
+.in{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.facts{color:var(--dim);font-size:13px}
+.desc{white-space:pre-line}
+.legal{font-size:11px;color:var(--dim);white-space:pre-line}
+.in .btn{margin-top:auto}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><div class="logo">Douglas Elliman<small>Megève</small></div><button id="lang" type="button"></button></div>
+  <div class="hero"><h1 id="title"></h1><p id="intro"></p></div>
+</header>
+<main id="main">
+  <div class="msg" id="error" role="alert" hidden></div>
+  <form id="form" hidden>
+    <div class="two">
+      <div><label for="name" data-t="name"></label><input id="name" autocomplete="name" maxlength="100" required/></div>
+      <div><label for="instagram" data-t="insta"></label><input id="instagram" autocapitalize="none" placeholder="@" maxlength="60"/></div>
+      <div><label for="email" data-t="email"></label><input id="email" type="email" autocomplete="email" maxlength="200" required/></div>
+      <div><label for="phone" data-t="phone"></label><input id="phone" type="tel" autocomplete="tel" maxlength="40"/></div>
+    </div>
+    <label for="budget" data-t="budget"></label>
+    <select id="budget"><option value="" data-t="budget0"></option><option>1,5 – 3 M€</option><option>3 – 6 M€</option><option>6 – 10 M€</option><option>10 M€ +</option></select>
+    <label for="project" data-t="project"></label><textarea id="project" maxlength="1000"></textarea>
+    <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"/></div>
+    <label class="check"><input id="consent" type="checkbox" required/><span data-t="consent"></span></label>
+    <button class="btn" id="send" data-t="send"></button>
+    <p class="small"><span data-t="privacy"></span> <span id="contact"></span></p>
+  </form>
+  <div id="thanks" class="center" role="status" hidden><h2 data-t="thanks"></h2><p data-t="thanks2"></p></div>
+  <section id="space" hidden><p id="empty" class="center" data-t="empty" hidden></p><div class="grid" id="grid"></div></section>
+</main>
+<script>
+const T={
+fr:{lang:'EN',title:'Le cercle off-market',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
+name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone:'Téléphone (facultatif)',budget:'Budget',budget0:'Non précisé',project:'Votre recherche (facultatif)',
+consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
+privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite et les biens qui vous intéressent. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
+thanks:'Votre demande est bien reçue',thanks2:'Nous l’étudions personnellement et revenons vers vous avec votre accès.',empty:'Aucun bien n’est présenté en ce moment. Les prochains apparaîtront ici.',
+rooms:'chambres',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
+en:{lang:'FR',title:'The off-market circle',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
+name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget',budget0:'Not specified',project:'What you are looking for (optional)',
+consent:'I agree that Douglas Elliman Megève may use this information to review my request and show me off-market properties.',send:'Request access',sending:'Sending…',
+privacy:'Only the agency sees this information, along with the date of your last visit and the properties you like. You can ask for it to be deleted at any time.',contact:'Contact: ',
+thanks:'We have received your request',thanks2:'We review each one personally and will come back to you with your access.',empty:'No property is being shown right now. New ones will appear here.',
+rooms:'bedrooms',onreq:'Price on request',want:'I am interested',wanted:'The agency has been told',photo:'Photo ',bad:'This link is no longer valid. You can request new access below.',net:'Connection failed. Please try again in a moment.'}};
+const $=id=>document.getElementById(id);
+let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,contact='',errKey='',errText='';
+const token=new URLSearchParams(location.hash.slice(1)).get('t');
+const photos=new Map();
+async function api(action,{body,query=''}={}){
+  const r=await fetch('/api/offmarket?action='+action+query,{method:body?'POST':'GET',body:body&&JSON.stringify(body),headers:token?{Authorization:'Bearer '+token}:{}});
+  if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).error||'');e.status=r.status;throw e}
+  return r;
+}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function photo(id){if(!photos.has(id))photos.set(id,api('photo',{query:'&id='+id}).then(r=>r.blob()).then(b=>URL.createObjectURL(b)));return photos.get(id)}
+function card(l){
+  const t=T[lang],c=el('article','card'),title=(lang==='en'&&l.titleEn)||l.titleFr;
+  if(l.photos.length){const s=el('div','shots');s.tabIndex=0;l.photos.forEach((id,i)=>{const im=el('img');im.alt=t.photo+(i+1)+' – '+title;photo(id).then(u=>im.src=u).catch(()=>im.remove());s.append(im)});c.append(s)}
+  const b=el('div','in');b.append(el('h2','',title));
+  const facts=[l.sector,l.surface&&l.surface+' m²',l.bedrooms&&l.bedrooms+' '+t.rooms].filter(Boolean).join(' · ');
+  if(facts)b.append(el('p','facts',facts));
+  b.append(el('p','desc',(lang==='en'&&l.textEn)||l.textFr),el('p','',l.price||t.onreq));
+  if(l.legal)b.append(el('p','legal',l.legal));
+  const done=data.interests.includes(l.id),btn=el('button','btn'+(done?' done':''),done?t.wanted:t.want);btn.disabled=done;
+  btn.onclick=async()=>{btn.disabled=true;try{await api('interest',{body:{id:l.id}});data.interests.push(l.id);fail('');render()}catch{btn.disabled=false;fail('net')}};
+  b.append(btn);c.append(b);return c;
+}
+function fail(key,txt=''){errKey=key;errText=txt;$('error').hidden=!key&&!txt;$('error').textContent=txt||(key?T[lang][key]:'')}
+function render(){
+  const t=T[lang];document.documentElement.lang=lang;$('lang').textContent=t.lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  $('title').textContent=data?t.hello+data.name:t.title;$('intro').textContent=data?t.introIn:t.intro;
+  $('contact').textContent=contact?t.contact+contact:'';
+  if(errKey)$('error').textContent=t[errKey];
+  if(data){$('main').className='wide';$('space').hidden=false;$('empty').hidden=data.listings.length>0;$('grid').replaceChildren(...data.listings.map(card))}
+}
+$('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
+$('form').onsubmit=async e=>{
+  e.preventDefault();const b=$('send');b.disabled=true;b.textContent=T[lang].sending;fail('');
+  const body={lang,consent:$('consent').checked};for(const k of['name','instagram','email','phone','budget','project','website'])body[k]=$(k).value;
+  try{await api('request',{body});$('form').hidden=true;$('thanks').hidden=false;scrollTo(0,0)}
+  catch(err){err.status&&err.status<500&&lang==='fr'?fail('',err.message):fail('net')}
+  b.disabled=false;b.textContent=T[lang].send;
+};
+(async()=>{
+  render();
+  if(token){
+    try{data=await(await api('listings')).json();lang=data.lang;return render()}
+    catch(err){if(err.status!==401)return fail('net');fail('bad')}
+  }
+  $('form').hidden=false;
+  try{contact=(await(await api('config')).json()).contact;render()}catch{}
+})();
+</script>
+</body>
+</html>

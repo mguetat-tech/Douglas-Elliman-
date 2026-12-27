@@ -1,0 +1,7 @@
+{
+  "name": "douglas-elliman-megeve",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "test": "node --test netlify/tests/*.test.mjs" },
+  "dependencies": { "@netlify/blobs": "^11.1.15" }
+}

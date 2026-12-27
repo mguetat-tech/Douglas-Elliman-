@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHandler } from '../lib/offmarket-core.mjs';
+import { memoryStore } from './memory-store.mjs';
+
+const PW = 'mot-de-passe-de-test';
+function app(opts = {}) {
+  const store = memoryStore();
+  let t = Date.parse('2026-12-27T10:00:00Z');
+  const h = createHandler({ store, adminPassword: PW, now: () => t, ...opts });
+  const call = async (action, { body, auth, method, query = '', raw, ip = '1.1.1.1' } = {}) => {
+    const has = body !== undefined || raw !== undefined;
+    const r = await h(new Request(`https://x.test/api/offmarket?action=${action}${query}`, {
+      method: method || (has ? 'POST' : 'GET'), body: raw ?? (body && JSON.stringify(body)),
+      headers: auth ? { Authorization: `Bearer ${auth}` } : {}
+    }), { ip });
+    return { status: r.status, data: r.headers.get('content-type').includes('json') ? await r.json() : await r.arrayBuffer() };
+  };
+  return { store, call, skip: (ms) => { t += ms; } };
+}
+const person = { name: 'Client Test', email: 'client@example.com', instagram: '@client', consent: true };
+const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 1]);
+async function join(a) {
+  await a.call('request', { body: person });
+  const { members } = (await a.call('admin-data', { auth: PW })).data;
+  return (await a.call('admin-member', { auth: PW, body: { id: members[0].id, op: 'approve' } })).data.member;
+}
+
+test('parcours complet : demande, validation, biens, intérêt', async () => {
+  const a = app();
+  const m = await join(a);
+  assert.equal(m.instagram, 'client');
+  const up = await a.call('admin-upload', { auth: PW, raw: jpeg });
+  const l = (await a.call('admin-listing', { auth: PW, body: { titleFr: 'Chalet', published: true, photos: [up.data.id] } })).data.listing;
+  await a.call('admin-listing', { auth: PW, body: { titleFr: 'Brouillon', published: false } });
+  const seen = (await a.call('listings', { auth: m.token })).data;
+  assert.deepEqual(seen.listings.map((x) => x.titleFr), ['Chalet']);
+  assert.equal((await a.call('photo', { auth: m.token, query: `&id=${up.data.id}` })).status, 200);
+  assert.equal((await a.call('interest', { auth: m.token, body: { id: l.id } })).status, 200);
+  assert.deepEqual((await a.call('admin-data', { auth: PW })).data.members[0].interests, [l.id]);
+});
+
+test('sans lien valide, rien n’est visible', async () => {
+  const a = app();
+  for (const auth of [undefined, 'x', 'a'.repeat(43), PW]) assert.equal((await a.call('listings', { auth })).status, 401);
+  assert.equal((await a.call('photo', { query: '&id=x' })).status, 401);
+});
+
+test('refuser, supprimer ou revalider coupe l’ancien lien', async () => {
+  for (const op of ['refuse', 'delete', 'approve']) {
+    const a = app();
+    const m = await join(a);
+    await a.call('admin-member', { auth: PW, body: { id: m.id, op } });
+    assert.equal((await a.call('listings', { auth: m.token })).status, 401, op);
+  }
+});
+
+test('photo d’un brouillon invisible pour un membre, effacée avec le bien', async () => {
+  const a = app();
+  const m = await join(a);
+  const id = (await a.call('admin-upload', { auth: PW, raw: jpeg })).data.id;
+  const l = (await a.call('admin-listing', { auth: PW, body: { titleFr: 'B', photos: [id] } })).data.listing;
+  assert.equal((await a.call('photo', { auth: m.token, query: `&id=${id}` })).status, 404);
+  await a.call('admin-listing-delete', { auth: PW, body: { id: l.id } });
+  assert.equal(a.store.map.has(`photo/${id}`), false);
+});
+
+test('administration protégée et bloquée après 10 essais', async () => {
+  const a = app();
+  for (let i = 0; i < 10; i++) assert.equal((await a.call('admin-data', { auth: 'faux' })).status, 401);
+  assert.equal((await a.call('admin-data', { auth: PW })).status, 429);
+  assert.equal((await a.call('admin-data', { auth: PW, ip: '2.2.2.2' })).status, 200);
+  a.skip(3_600_001);
+  assert.equal((await a.call('admin-data', { auth: PW })).status, 200);
+  assert.equal((await app({ adminPassword: undefined }).call('admin-data', { auth: '' })).status, 503);
+  assert.equal((await app({ adminPassword: 'court' }).call('admin-data', { auth: 'court' })).status, 503);
+});
+
+test('demande : consentement, e-mail, robots et limite', async () => {
+  const a = app();
+  assert.equal((await a.call('request', { body: { ...person, consent: false } })).status, 400);
+  assert.equal((await a.call('request', { body: { ...person, email: 'non' } })).status, 400);
+  await a.call('request', { body: { ...person, website: 'spam' } });
+  assert.equal((await a.call('admin-data', { auth: PW })).data.members.length, 0);
+  for (let i = 0; i < 5; i++) await a.call('request', { body: person });
+  assert.equal((await a.call('request', { body: person })).status, 429);
+});
+
+test('un prix exige les mentions légales ; seules les photos JPEG passent', async () => {
+  const a = app();
+  assert.equal((await a.call('admin-listing', { auth: PW, body: { titleFr: 'C', price: '5 M€' } })).status, 400);
+  assert.equal((await a.call('admin-upload', { auth: PW, raw: '<svg>' })).status, 400);
+  assert.equal((await a.call('request', { method: 'GET' })).status, 405);
+  assert.equal((await a.call('constructor')).status, 404);
+});

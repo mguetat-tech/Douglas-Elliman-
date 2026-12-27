@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Cercle privé off-market – administration · Usage interne -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="referrer" content="no-referrer"/>
+<title>Off-market Megève · Mathias Guetat · Administration</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1A1D2E;--royal:#0D2472;--bg3:#F2EFEA;--text:#1E1E1E;--dim:#6E6E67;--border:#E5E2DC;--red:#c0392b;--green:#2e7d4f}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{color:var(--text);font:300 14px/1.7 'Montserrat',sans-serif}
+header{background:linear-gradient(160deg,var(--royal),#0A1B57);color:#fff;padding:22px 20px;text-align:center}
+h1{font:400 28px 'Cormorant Garamond',serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+h2{font:400 26px 'Cormorant Garamond',serif;margin:34px 0 12px}
+label{display:block;font-size:12px;font-weight:500;margin:14px 0 5px}
+input:not([type=checkbox]),textarea{width:100%;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:0;font:300 16px 'Montserrat',sans-serif}
+textarea{min-height:100px;resize:vertical}
+:focus-visible{outline:2px solid var(--royal);outline-offset:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+button{padding:11px 16px;background:#fff;color:var(--navy);border:1px solid var(--navy);font:500 12px 'Montserrat',sans-serif;cursor:pointer}
+button.main{background:var(--navy);color:#fff}
+button.red{color:var(--red);border-color:var(--red)}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.item{border:1px solid var(--border);padding:16px;margin-bottom:12px;overflow-wrap:anywhere}
+.item b{font-weight:500}
+.dim{color:var(--dim);font-size:13px}
+.tag{font-size:12px;font-weight:500;margin-left:8px;color:var(--dim)}
+.tag.approved{color:var(--green)}.tag.pending{color:#8a5a00}
+#msg{position:sticky;top:0;padding:12px 16px;background:var(--bg3);border:1px solid var(--border);margin-bottom:12px}
+#msg.bad{color:var(--red);border-color:var(--red)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumbs button{padding:0;border:1px solid var(--border);position:relative}
+.thumbs img{width:96px;height:72px;object-fit:cover;display:block}
+.pub{display:flex;gap:10px;align-items:center;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1>Off-market Megève</h1><p>Mathias Guetat · Administration</p></header>
+<main>
+  <div id="msg" role="status" hidden></div>
+  <form id="login"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required/><div class="row"><button class="main">Entrer</button></div></form>
+  <div id="app" hidden>
+    <h2>Clients</h2><div class="row" style="margin:0 0 14px"><button id="csv">Exporter en CSV</button></div><div id="members"></div>
+    <h2>Biens</h2><div id="listings"></div>
+    <h2 id="ftitle">Ajouter un bien</h2>
+    <form id="form">
+      <div class="two">
+        <div><label for="titleFr">Titre français</label><input id="titleFr" maxlength="120" required/></div>
+        <div><label for="titleEn">Titre anglais</label><input id="titleEn" maxlength="120"/></div>
+        <div><label for="sector">Secteur (jamais l’adresse exacte)</label><input id="sector" maxlength="80"/></div>
+        <div class="two"><div><label for="surface">Surface m²</label><input id="surface" maxlength="20"/></div><div><label for="bedrooms">Chambres</label><input id="bedrooms" maxlength="10"/></div></div>
+        <div><label for="textFr">Texte français</label><textarea id="textFr" maxlength="4000"></textarea></div>
+        <div><label for="textEn">Texte anglais</label><textarea id="textEn" maxlength="4000"></textarea></div>
+      </div>
+      <label for="price">Prix (vide = « Prix sur demande »)</label><input id="price" maxlength="60"/>
+      <label for="legal">Mentions légales (obligatoires si prix : honoraires, DPE/GES, Géorisques…)</label><textarea id="legal" maxlength="1500"></textarea>
+      <label for="files">Photos (12 maximum, touchez une photo pour la retirer)</label><input id="files" type="file" accept="image/*" multiple/><div class="thumbs" id="thumbs"></div>
+      <label class="pub"><input id="published" type="checkbox"/> Visible par les clients validés</label>
+      <div class="row"><button class="main" id="save">Enregistrer</button><button type="button" id="cancel" hidden>Annuler</button></div>
+    </form>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id),F=['titleFr','titleEn','sector','surface','bedrooms','textFr','textEn','price','legal'];
+let pw='',db={members:[],listings:[]},editing=null,photos=[];const urls=new Map();
+async function api(action,{body,raw,query=''}={}){
+  const r=await fetch('/api/offmarket?action='+action+query,{method:body||raw?'POST':'GET',body:raw||(body&&JSON.stringify(body)),headers:{Authorization:'Bearer '+pw}});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Connexion impossible');return r;
+}
+function say(t,bad){$('msg').textContent=t;$('msg').className=bad?'bad':'';$('msg').hidden=!t}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+function btn(txt,fn,cls){const b=el('button',cls,txt);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){say(e.message,true)}b.disabled=false};return b}
+async function load(){db=await(await api('admin-data')).json();draw()}
+const link=m=>location.origin+'/off-market.html#t='+m.token;
+const message=m=>m.lang==='en'
+ ?`Hello ${m.name},\n\nHere is your personal access to our off-market selection in Megève:\n${link(m)}\n\nThis link is confidential, please do not share it.\n\nMathias Guetat\nDouglas Elliman Megève`
+ :`Bonjour ${m.name},\n\nVoici votre accès personnel à notre sélection off-market à Megève :\n${link(m)}\n\nCe lien est confidentiel, merci de ne pas le partager.\n\nMathias Guetat\nDouglas Elliman Megève`;
+const STATUS={pending:'À valider',approved:'Accès ouvert',refused:'Refusé'};
+const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'jamais';
+const member=(m,op)=>async()=>{await api('admin-member',{body:{id:m.id,op}});await load();say(op==='approve'?'Accès ouvert. Copiez le message et envoyez-le au client.':'C’est fait.')};
+function draw(){
+  const order={pending:0,approved:1,refused:2},ms=[...db.members].sort((a,b)=>order[a.status]-order[b.status]||b.createdAt.localeCompare(a.createdAt));
+  $('members').replaceChildren(...(ms.length?ms.map(m=>{
+    const d=el('div','item'),h=el('p');h.append(el('b','',m.name),el('span','tag '+m.status,STATUS[m.status]));
+    d.append(h,el('p','dim',[m.instagram&&'@'+m.instagram,m.email,m.phone,m.budget].filter(Boolean).join(' · ')));
+    if(m.project)d.append(el('p','',m.project));
+    if(m.status==='approved'){const w=m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr).filter(Boolean);d.append(el('p','dim','Dernière visite : '+day(m.lastVisit)+(w.length?' · Intéressé par : '+w.join(', '):'')))}
+    const r=el('div','row');
+    if(m.status==='approved'){
+      r.append(btn('Copier le message',async()=>{await navigator.clipboard.writeText(message(m));say('Message copié : collez-le dans Instagram, WhatsApp ou un e-mail.')},'main'),
+      btn('Ouvrir un e-mail',()=>{location.href='mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Off-market Megève')+'&body='+encodeURIComponent(message(m))}),
+      btn('Couper l’accès',member(m,'refuse')));
+    }else{r.append(btn('Ouvrir l’accès',member(m,'approve'),'main'));if(m.status==='pending')r.append(btn('Refuser',member(m,'refuse')))}
+    r.append(btn('Supprimer',async()=>{if(confirm('Supprimer définitivement les données de '+m.name+' ?'))await member(m,'delete')()},'red'));
+    d.append(r);return d}):[el('p','dim','Aucune demande pour le moment.')]));
+  const ls=[...db.listings].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
+  $('listings').replaceChildren(...(ls.length?ls.map(l=>{
+    const d=el('div','item'),h=el('p');h.append(el('b','',l.titleFr),el('span','tag '+(l.published?'approved':''),l.published?'Visible':'Brouillon'));
+    const n=db.members.filter(m=>m.interests.includes(l.id)).length;
+    d.append(h,el('p','dim',[l.sector,l.photos.length+' photo(s)',n+' intéressé(s)'].filter(Boolean).join(' · ')));
+    const r=el('div','row');r.append(btn('Modifier',()=>edit(l)),btn('Supprimer',async()=>{if(confirm('Supprimer « '+l.titleFr+' » et ses photos ?')){await api('admin-listing-delete',{body:{id:l.id}});if(editing===l.id)edit(null);await load();say('Bien supprimé.')}},'red'));
+    d.append(r);return d}):[el('p','dim','Aucun bien pour le moment.')]));
+}
+function thumbs(){
+  $('thumbs').replaceChildren(...photos.map((id,i)=>{const b=el('button'),im=el('img');b.type='button';b.setAttribute('aria-label','Retirer la photo '+(i+1));im.alt='';b.append(im);
+    if(!urls.has(id))urls.set(id,api('admin-photo',{query:'&id='+id}).then(r=>r.blob()).then(x=>URL.createObjectURL(x)));
+    urls.get(id).then(u=>im.src=u).catch(()=>{});b.onclick=()=>{photos.splice(i,1);thumbs()};return b}));
+}
+function edit(l){editing=l?l.id:null;photos=l?[...l.photos]:[];F.forEach(k=>$(k).value=l?l[k]:'');$('published').checked=!!l&&l.published;$('ftitle').textContent=l?'Modifier le bien':'Ajouter un bien';$('cancel').hidden=!l;thumbs();if(l)$('ftitle').scrollIntoView()}
+/* Réduit la photo et retire ses métadonnées (dont la position GPS) avant l'envoi */
+async function shrink(file){
+  const bmp=await createImageBitmap(file),k=Math.min(1,1800/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Photo illisible')),'image/jpeg',.82));
+}
+$('files').onchange=async e=>{
+  $('save').disabled=true;
+  try{for(const f of [...e.target.files]){if(photos.length>=12){say('12 photos maximum.',true);break}say('Envoi des photos…');const b=await shrink(f).catch(()=>{throw new Error('Photo illisible : '+f.name)});const{id}=await(await api('admin-upload',{raw:b})).json();urls.set(id,Promise.resolve(URL.createObjectURL(b)));photos.push(id);thumbs();say('')}}
+  catch(err){say(err.message,true)}
+  e.target.value='';$('save').disabled=false;
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();$('save').disabled=true;
+  const body={photos,published:$('published').checked};if(editing)body.id=editing;F.forEach(k=>body[k]=$(k).value);
+  try{await api('admin-listing',{body});edit(null);await load();say(body.published?'Bien enregistré et visible.':'Bien enregistré en brouillon.')}catch(err){say(err.message,true)}
+  $('save').disabled=false;
+};
+$('cancel').onclick=()=>edit(null);
+$('login').onsubmit=async e=>{e.preventDefault();pw=$('pw').value;try{await load();$('login').hidden=true;$('app').hidden=false;$('pw').value='';say('')}catch(err){say(err.message,true)}};
+$('csv').onclick=()=>{
+  const cell=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  const rows=[['Nom','Instagram','E-mail','Téléphone','Budget','Recherche','Langue','Statut','Demande','Dernière visite','Intérêts'],...db.members.map(m=>[m.name,m.instagram,m.email,m.phone,m.budget,m.project,m.lang,STATUS[m.status],day(m.createdAt),day(m.lastVisit),m.interests.map(i=>db.listings.find(l=>l.id===i)?.titleFr||'').join(', ')])];
+  const a=el('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\n')],{type:'text/csv'}));a.download='clients-off-market.csv';a.click();
+};
+</script>
+</body>
+</html>

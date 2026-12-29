@@ -1,0 +1,26 @@
+{
+  "negociateurs": [
+    "Négociateur 1",
+    "Négociateur 2",
+    "Négociateur 3",
+    "Négociateur 4"
+  ],
+  "quartiers": {
+    "Europole - Esplanade - Presqu'île": "Négociateur 1",
+    "Bouchayer-Viallet - Vallier": "Négociateur 1",
+    "Berriat - Saint-Bruno": "Négociateur 1",
+    "Estacade - Gares": "Négociateur 2",
+    "L'Aigle - Jaurès": "Négociateur 2",
+    "Championnet - Gambetta": "Négociateur 2",
+    "Préfecture - Albert 1er": "Négociateur 3",
+    "Hypercentre - Saint-Laurent": "Négociateur 3",
+    "Île Verte - Mutualité": "Négociateur 4",
+    "La Tronche plaine": "Négociateur 4",
+    "La Tronche coteau": "Négociateur 4",
+    "Corenc Montfleury": "Négociateur 4",
+    "Corenc village": "Négociateur 4",
+    "Meylan bas - Plaine Fleurie": "Négociateur 4",
+    "Meylan haut": "Négociateur 4",
+    "Meylan Béalières - Charlaix": "Négociateur 4"
+  }
+}

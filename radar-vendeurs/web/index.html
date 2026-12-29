@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Radar vendeurs</title>
+<meta name="claude:search" content="Radar vendeurs : carte 3D des immeubles de Grenoble 38000, Meylan, Corenc et La Tronche, colorés selon la chance qu'un logement s'y vende dans les 12 mois. Un clic ouvre la fiche de l'immeuble avec ventes, DPE et audits sourcés. Liste de prospection de la semaine par négociateur.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#17120f;--mut:#6a615b;--ligne:#e6e0db;--fond:#f4f1ee;--fort:#b52a08;
+--s0:#e9ddd5;--s1:#f9c0a8;--s2:#f4845f;--s3:#d9431a;--s4:#8f1d04}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;display:grid;grid-template-columns:400px minmax(0,1fr);overflow:hidden}
+h1,h2,.pct{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:38px}h2{font-size:30px}
+h3{font-size:15px;margin:22px 0 6px}
+p{margin:6px 0}
+aside{overflow-y:auto;border-right:1px solid var(--ligne);padding:20px 20px 32px;height:100vh;height:100dvh}
+#zone{position:relative;height:100vh;height:100dvh}#carte{position:absolute;inset:0;background:var(--fond)}
+.mut{color:var(--mut);font-size:14px}
+.filtres{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.filtres input{grid-column:1/-1}
+select,input{font:inherit;color:inherit;background:var(--bg);width:100%;height:44px;border:1px solid #b9afa8;border-radius:6px;padding:0 10px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--s3);outline-offset:1px}
+ol{list-style:none;margin:8px 0 0;padding:0}
+ol button{width:100%;display:grid;grid-template-columns:56px 1fr;gap:10px;text-align:left;padding:10px 0;border-top:1px solid var(--ligne);min-height:44px}
+ol button:hover{background:var(--fond)}
+ol .pct{font-size:24px}
+ol b{display:block;font-weight:600}
+.legende{position:absolute;left:12px;bottom:28px;background:var(--bg);padding:10px 12px;border-radius:6px;font-size:13px;box-shadow:0 1px 6px #0003}
+.legende div{display:flex;gap:2px;margin-top:6px}
+.legende span{width:52px;text-align:center}
+.legende i{display:block;height:12px;margin-bottom:3px}
+#fiche .pct{font-size:64px;white-space:nowrap;flex:none;color:var(--ink)}
+#fiche .tete{display:flex;gap:14px;align-items:center;margin:10px 0}
+#fiche ul{list-style:none;margin:0;padding:0}
+#fiche li{border-top:1px solid var(--ligne);padding:8px 0;font-size:15px}
+#fiche li small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.retour{min-height:44px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.adr{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.adr button{border:1px solid #b9afa8;border-radius:6px;padding:0 10px;min-height:44px;font-size:14px}
+.adr button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+a{color:var(--fort)}
+aside summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.bulle .maplibregl-popup-content{font:14px/1.35 "Instrument Sans",system-ui,sans-serif;padding:8px 10px;color:#17120f}
+[hidden]{display:none!important}
+@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:46dvh 1fr}#zone{grid-row:1;height:46dvh}aside{height:54dvh;border:0;padding:14px 16px 32px}h1{font-size:32px}.legende{left:8px;bottom:40px;padding:6px 8px}.legende span{width:42px}.legende p{display:none}}
+</style>
+</head>
+<body>
+<aside>
+  <div id="accueil">
+    <h1>Radar vendeurs</h1>
+    <p class="mut" id="sous">Chargement des immeubles…</p>
+    <div class="filtres">
+      <input id="cherche" type="search" placeholder="Chercher une adresse" aria-label="Chercher une adresse">
+      <select id="nego" aria-label="Négociateur"><option value="">Toute l'équipe</option></select>
+      <select id="quartier" aria-label="Quartier"><option value="">Tous les quartiers</option></select>
+      <select id="mode" aria-label="Immeubles affichés" style="grid-column:1/-1"><option value="liste">Liste de la semaine</option><option value="tous">Tous les immeubles, par score</option></select>
+    </div>
+    <p class="mut" id="compte" aria-live="polite"></p>
+    <ol id="liste"></ol>
+    <details><summary>Peut-on se fier au score ?</summary><div id="fiable"></div></details>
+  </div>
+  <div id="fiche" hidden></div>
+</aside>
+<div id="zone">
+  <div id="carte" role="application" aria-label="Carte 3D des immeubles"></div>
+  <div class="legende"><p style="margin:0">Chances d'une vente dans les 12 mois</p><div id="echelle"></div></div>
+</div>
+<script type="module">
+import * as maplibregl from './vendor/maplibre-gl.js';
+const $ = i => document.getElementById(i);
+const SEUILS = [0, .05, .15, .3, .5], TEXTES = ['< 5 %', '5–15', '15–30', '30–50', '> 50 %'];
+const css = getComputedStyle(document.documentElement);
+const COUL = SEUILS.map((_, i) => css.getPropertyValue('--s' + i).trim());
+$('echelle').innerHTML = TEXTES.map((t, i) => `<span><i style="background:${COUL[i]}"></i>${t}</span>`).join('');
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pc = s => s < .01 ? '< 1 %' : Math.round(s * 100) + ' %';
+const jour = d => d.split('-').reverse().join('/');
+const eur = n => n.toLocaleString('fr-FR') + ' €';
+const norme = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const lire = async f => { const r = await fetch('data/' + f); if (!r.ok) throw Error(f + ' : ' + r.status); return r.json(); };
+
+let A = [], fiches = null, infos, bats, map, choisi = null, parAdresse = new Map();
+// adresse : 0 rue, 1 commune, 2 quartier, 3 négociateur, 4 score, 5 indice, 6 logements, 7 pourquoi, 8 lon, 9 lat, 10 liste
+
+function filtre() {
+  const n = $('nego').value, q = $('quartier').value, c = norme($('cherche').value.trim());
+  const liste = $('mode').value === 'liste' && !c;
+  return A.map((a, i) => i).filter(i => {
+    const a = A[i];
+    return (!n || a[3] === n) && (!q || a[2] === q) && (!liste || a[10]) && (!c || norme(a[0] + ' ' + a[1]).includes(c));
+  }).sort((x, y) => A[y][4] - A[x][4]);
+}
+function afficher() {
+  const r = filtre(), vus = r.slice(0, 100);
+  $('compte').textContent = r.length + (r.length > 1 ? ' adresses' : ' adresse') + (r.length > 100 ? ', les 100 meilleures affichées' : '');
+  $('liste').innerHTML = vus.map(i => { const a = A[i];
+    return `<li><button data-i="${i}"><span class="pct">${pc(a[4])}</span><span><b>${esc(a[0])}</b><span class="mut">${esc(a[1])}, ${esc(a[2])}<br>${esc(a[7])}</span></span></button></li>`; }).join('');
+  colorer(r);
+}
+function colorer(r) {
+  if (!map?.getLayer('bats')) return;
+  // seuls les immeubles filtrés gardent leur couleur
+  const actif = $('nego').value || $('quartier').value || $('cherche').value.trim() || $('mode').value === 'liste';
+  const ids = actif ? [...new Set(r.map(i => parAdresse.get(i)))] : null;
+  const echelle = ['step', ['get', 's'], COUL[0], ...SEUILS.slice(1).flatMap((s, i) => [s, COUL[i + 1]])];
+  const pale = $('mode').value === 'liste' && !$('cherche').value.trim();
+  map.setPaintProperty('bats', 'fill-extrusion-color',
+    ['case', ['==', ['id'], choisi === null ? -1 : parAdresse.get(choisi)], '#17120f',
+      ...(ids && !pale ? [['in', ['id'], ['literal', ids]], echelle, '#e4dfdb'] : [echelle])]);
+  map.getSource('puces').setData({ type: 'FeatureCollection', features: pale ? r.map(i => ({ type: 'Feature', properties: { i, s: A[i][4] }, geometry: { type: 'Point', coordinates: [A[i][8], A[i][9]] } })) : [] });
+}
+
+const SRC = {
+  dvf: '<a href="https://www.data.gouv.fr/datasets/demandes-de-valeurs-foncieres-geolocalisees" target="_blank" rel="noopener">DVF</a>',
+  audit: '<a href="https://data.ademe.fr/datasets/audit-opendata" target="_blank" rel="noopener">ADEME</a>',
+  rnic: '<a href="https://www.data.gouv.fr/datasets/registre-national-dimmatriculation-des-coproprietes" target="_blank" rel="noopener">Registre des copropriétés</a>',
+  bodacc: '<a href="https://www.bodacc.fr" target="_blank" rel="noopener">BODACC</a>',
+  dpe: n => `<a href="https://observatoire-dpe-audit.ademe.fr/afficher-dpe/${encodeURIComponent(n)}" target="_blank" rel="noopener">ADEME</a>`
+};
+const bloc = (t, l, plus) => l?.length ? `<h3>${t}</h3><ul>${l.map(([a, b]) => `<li>${a}<small>${b}</small></li>`).join('')}</ul>${plus || ''}` : '';
+const loin = x => x ? ', rattaché par distance : à vérifier' : '';
+const reste = (n, l, m) => n > (l?.length || 0) ? `<p class="mut">${n - l.length} ${m} plus anciens non affichés.</p>` : '';
+
+async function ouvrir(i, voler) {
+  choisi = i;
+  const a = A[i], bat = bats.features[parAdresse.get(i)];
+  $('accueil').hidden = true; $('fiche').hidden = false;
+  $('fiche').innerHTML = '<p class="mut">Chargement de la fiche…</p>';
+  if (voler) map?.flyTo({ center: [a[8], a[9]], zoom: 17.2, pitch: 55, essential: false });
+  colorer(filtre());
+  fiches ??= lire('fiches.json');
+  let f; try { f = (await fiches)[i]; } catch (e) { fiches = null; $('fiche').innerHTML = '<button class="retour">Retour</button><p>Fiche illisible. Vérifiez la connexion puis réessayez.</p>'; return; }
+  if (choisi !== i) return;
+  const voisines = bat.properties.a.length > 1 ? `<div class="adr" aria-label="Adresses du bâtiment">${bat.properties.a.map(k => `<button data-i="${k}" aria-pressed="${k === i}">${esc(A[k][0])}</button>`).join('')}</div>` : '';
+  const vide = !f.v && !f.d && !f.g && !f.a && !f.s && !f.c;
+  $('fiche').innerHTML = `<button class="retour">Retour à la liste</button>
+<h2>${esc(a[0])}</h2><p class="mut">${esc(a[1])}, ${esc(a[2])}. Suivi par ${esc(a[3])}.</p>${voisines}
+<div class="tete"><span class="pct">${pc(a[4])}</span><span>de chances qu'au moins un logement s'y vende dans les 12 mois.<br><span class="mut">${String(a[5]).replace('.', ',')} fois un immeuble de même taille (environ ${a[6]} logement${a[6] > 1 ? 's' : ''})</span></span></div>
+<p><b>Pourquoi :</b> ${esc(a[7])}.</p>
+${bloc('Dernières ventes', f.v?.map(v => [`${jour(v[0])} : <b>${v[5] === null ? 'prix non précisé' : eur(v[5])}</b>, ${esc((v[2] || '').toLowerCase())}${v[4] ? ' ' + v[4] + ' p.' : ''}${v[3] ? ', ' + v[3] + ' m²' : ''}${v[1] === 'enchere' ? ', <b>vente aux enchères</b>' : ''}`, `${SRC.dvf}, mutation ${esc(v[6])}${loin(v[7])}`]), reste(f.nv, f.v, 'biens vendus'))}
+${bloc('DPE', f.d?.map(d => [`${jour(d[0])} : classe <b>${esc(d[1])}</b>${d[2] ? ', ' + d[2] + ' m²' : ''}`, `${SRC.dpe(d[3])}, DPE ${esc(d[3])}${loin(d[4])}`]), reste(f.nd, f.d, 'DPE'))}
+${bloc('DPE groupés, non comptés', f.g?.map(g => [`${jour(g[0])} : <b>${g[1]} DPE le même jour</b>`, 'ADEME. Campagne de bailleur probable, sans valeur de signal']))}
+${bloc('Audits énergétiques', f.a?.map(d => [`${jour(d[0])}${d[1] ? ' : ' + d[1] + ' m²' : ''}`, `${SRC.audit}, audit ${esc(d[2])}`]))}
+${bloc('Sociétés immobilières', f.s?.map(s => [`${jour(s[0])} : SCI, ${({ radiation: 'radiation', dissolution: 'dissolution', cession: 'cession' })[s[1]]}`, `${SRC.bodacc}, annonce ${esc(s[2])}. Siège à cette adresse, le bien peut être ailleurs`]))}
+${bloc('Copropriété', f.c?.map(c => [`${c[1] ?? '?'} lots d'habitation${c[4] ? ', ' + esc(c[4].toLowerCase()) : ''}<br>Syndic : ${esc((c[2] || 'non renseigné').toLowerCase())}${c[3] ? '<br><b>Copropriété aidée</b>' : ''}`, `${SRC.rnic}, n° ${esc(c[0])}`]))}
+${vide ? '<p class="mut">Aucune vente, aucun DPE ni aucune annonce trouvés à cette adresse.</p>' : ''}`;
+  document.querySelector('aside').scrollTop = 0;
+}
+function fermer() { choisi = null; $('fiche').hidden = true; $('accueil').hidden = false; colorer(filtre()); }
+document.querySelector('aside').addEventListener('click', e => {
+  if (e.target.closest('.retour')) return fermer();
+  const b = e.target.closest('button[data-i]'); if (b) ouvrir(+b.dataset.i, true);
+});
+for (const i of ['nego', 'quartier', 'mode']) $(i).addEventListener('change', () => {
+  if (i === 'nego') quartiers();
+  afficher(); cadrer();
+});
+$('cherche').addEventListener('input', afficher);
+function quartiers() {
+  const n = $('nego').value;
+  $('quartier').innerHTML = '<option value="">Tous les quartiers</option>' + Object.entries(infos.quartiers).filter(([, v]) => !n || v === n).map(([q]) => `<option>${esc(q)}</option>`).join('');
+}
+function cadrer() {
+  const r = filtre(); if (!map || !r.length) return;
+  const b = new maplibregl.LngLatBounds(); r.forEach(i => b.extend([A[i][8], A[i][9]]));
+  map.fitBounds(b, { padding: 50, maxZoom: 16, pitch: 45 });
+}
+
+function carte(fond, ouvrier) {
+  maplibregl.setWorkerUrl(URL.createObjectURL(new Blob([ouvrier], { type: 'text/javascript' })));
+  map = new maplibregl.Map({
+    container: 'carte', center: [5.7245, 45.1905], zoom: 14.6, pitch: 50, bearing: -15, maxPitch: 70, minZoom: 11,
+    attributionControl: { compact: true, customAttribution: '© contributeurs OpenStreetMap, Overture Maps' },
+    style: { version: 8, sources: {
+        fond: { type: 'geojson', data: fond }, bats: { type: 'geojson', data: bats },
+        puces: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } } },
+      layers: [
+        { id: 'sol', type: 'background', paint: { 'background-color': '#f4f1ee' } },
+        { id: 'eau', type: 'fill', source: 'fond', filter: ['==', ['get', 't'], 'eau'], paint: { 'fill-color': '#c3d6df' } },
+        ...[[4, 1, 13], [3, 2, 11], [2, 3, 10], [1, 4, 9]].map(([k, w, z]) => ({ id: 'rue' + k, type: 'line', source: 'fond', minzoom: z, filter: ['==', ['get', 't'], 'rue' + k], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 12, w * .6, 17, w * 4] } })),
+        { id: 'noms', type: 'symbol', source: 'fond', minzoom: 14.5, filter: ['has', 'n'], layout: { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'text-size': 12 }, paint: { 'text-color': '#4d4540', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } },
+        { id: 'bats', type: 'fill-extrusion', source: 'bats', paint: { 'fill-extrusion-color': COUL[0], 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-opacity': .95 } },
+        { id: 'puces', type: 'circle', source: 'puces', paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 16, 9], 'circle-color': '#17120f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } }
+      ] }
+  });
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  const bulle = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'bulle', offset: 10 });
+  const cible = e => { const p = e.features[0]; return p.layer.id === 'puces' ? p.properties.i : [].concat(typeof p.properties.a === 'string' ? JSON.parse(p.properties.a) : p.properties.a)[0]; };
+  for (const l of ['bats', 'puces']) {
+    map.on('mousemove', l, e => { const a = A[cible(e)]; map.getCanvas().style.cursor = 'pointer';
+      bulle.setLngLat(e.lngLat).setHTML(`<b>${esc(a[0])}</b><br>${pc(a[4])}, ${esc(a[7])}`).addTo(map); });
+    map.on('mouseleave', l, () => { map.getCanvas().style.cursor = ''; bulle.remove(); });
+  }
+  map.on('click', e => {
+    const p = map.queryRenderedFeatures(e.point, { layers: ['puces', 'bats'] })[0];
+    if (p) { bulle.remove(); ouvrir(cible({ features: [p] }), false); }
+  });
+  map.on('load', () => { afficher(); window.pret = true; });
+  window.carte = map;
+}
+
+try {
+  let fond, ouvrier;
+  [infos, A, bats, fond, ouvrier] = await Promise.all([...['infos.json', 'adresses.json', 'batiments.geojson', 'fond.geojson'].map(lire), fetch('vendor/maplibre-gl-worker.js').then(r => r.text())]);
+  bats.features.forEach((b, k) => b.properties.a.forEach(i => parAdresse.set(i, k)));
+  $('sous').textContent = `${A.length.toLocaleString('fr-FR')} adresses notées le ${jour(infos.jour)}. Liste ${infos.semaine}. Ventes connues jusqu'au ${jour(infos.ventes_jusqu_au)}.`;
+  $('nego').innerHTML += infos.negociateurs.map(n => `<option>${esc(n)}</option>`).join('');
+  quartiers();
+  const v = infos.validation, p = x => (100 * x).toFixed(0) + ' %', d = x => x.toFixed(2).replace('.', ',');
+  $('fiable').innerHTML = `<p>Testé sur ${v.principal.n.toLocaleString('fr-FR')} adresses que le modèle n'avait jamais vues, pour l'année ${v.annee_cible}.</p>
+<p><b>${p(v.principal.taux_top10)}</b> des adresses du top 10 % ont eu une vente, contre <b>${p(v.principal.taux_moyen)}</b> en moyenne (AUC ${d(v.principal.auc)}).</p>
+<p>Sur les seules copropriétés confirmées, test plus exigeant : ${p(v.coproprietes.taux_top10)} contre ${p(v.coproprietes.taux_moyen)} (AUC ${d(v.coproprietes.auc)}, et ${d(v.taille_seule_coproprietes.auc)} en ne regardant que la taille).</p>
+<p class="mut">Le score vise l'immeuble, pas un logement ni une personne. Hauteurs et nombre de logements sont estimés quand la source manque.</p>`;
+  afficher();
+  try { carte(fond, ouvrier); } catch (e) { $('carte').innerHTML = '<p style="padding:20px">La carte 3D ne peut pas s’afficher sur cet appareil. La liste et les fiches restent utilisables.</p>'; console.error(e); }
+} catch (e) { $('sous').textContent = 'Données illisibles (' + e.message + '). Rechargez la page.'; console.error(e); }
+</script>
+</body>
+</html>

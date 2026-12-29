@@ -1,0 +1,6 @@
+requests
+pandas
+numpy
+scikit-learn
+shapely
+pyarrow

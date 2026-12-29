@@ -5,7 +5,7 @@
   python3 fetch.py --only dvf    # une seule source
   python3 fetch.py --force       # tout retélécharger
 
-Aucun nom n'est écrit sur disque : les champs nominatifs (BODACC, syndics)
+Aucun nom n'est conservé (le registre brut est effacé dès qu'il est filtré) : les champs nominatifs (BODACC, syndics)
 sont retirés à la volée, et les fichiers nationaux sont réduits au secteur.
 """
 import argparse

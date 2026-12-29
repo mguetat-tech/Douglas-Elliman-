@@ -28,7 +28,8 @@ Négociateurs : `equipe.json` (supprimer la clé `quartiers` pour répartir à n
   DVF est coupé 6 mois plus tôt, son délai de parution ; le registre des copropriétés est
   celui de fin d'année précédente. `tests/test_radar.py` le vérifie.
 - **Barre de qualité.** Sous AUC 0,70 ou x2 pour le top 10 %, aucun score n'est écrit.
-- **Aucun nom sur disque.** Les noms (dirigeants, SCI, syndics) sont retirés au téléchargement.
+- **Aucun nom conservé.** Les noms (dirigeants, SCI, syndics) sont retirés au téléchargement ; le
+  fichier brut du registre des copropriétés, qui en contient, est effacé dès qu'il est filtré.
 - **Rien de tout cela sur le site public.** `data/`, `listes/` et `web/data/` sont ignorés par
   Git, et le dossier est retiré de la publication Netlify. Ce dépôt est public : ne pas y
   écrire les vrais noms des négociateurs.

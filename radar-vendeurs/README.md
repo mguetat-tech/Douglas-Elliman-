@@ -1,6 +1,6 @@
 # Radar vendeurs
 
-Estime, pour chaque adresse d'habitation de Grenoble (38000), Meylan, Corenc et La Tronche,
+Estime, pour chaque adresse d'habitation de Grenoble (38000), Meylan, Corenc, La Tronche et Saint-Ismier,
 la chance qu'au moins un logement s'y vende dans les 12 mois, et dit pourquoi.
 
 ```

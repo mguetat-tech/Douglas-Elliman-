@@ -179,14 +179,16 @@ def dvf():
     for an, url in sorted(fichiers.items()):
         dest = C.RAW / f"dvf-{an}.csv"
         marque = C.RAW / f"dvf-{an}.source"
-        if dest.exists() and marque.exists() and marque.read_text() == url:
+        # le secteur fait partie de la marque : ajouter une commune recharge les ventes
+        etat = url + " " + ",".join(sorted(C.COMMUNES))
+        if dest.exists() and marque.exists() and marque.read_text() == etat:
             print(f"    {an} : déjà là")
         else:
             brut = telecharger(url, C.RAW / f"full-{an}.csv.gz")
             n = filtrer_csv(brut, dest, lambda l: l["code_commune"] in C.COMMUNES,
                             DVF_COLONNES, ",")
             brut.unlink()
-            marque.write_text(url)
+            marque.write_text(etat)
             print(f"    {an} : {n} lignes")
         with open(dest, encoding="utf-8") as f:
             total[an] = sum(1 for _ in f) - 1
@@ -304,7 +306,6 @@ def siege_par_siren(siren):
 def bodacc():
     """SCI dissoutes, radiées ou cédées. Beaucoup d'avis de dissolution n'ont pas
     d'adresse : on la retrouve par le SIREN, gardé en mémoire et jamais écrit."""
-    cps = {"38000", "38240", "38700"}
     familles = "'radiation','modification','vente','collective','dpc','creation','immatriculation'"
     annees = range(C.ANNEE_CIBLE - 3, date.today().year + 1)
 
@@ -336,7 +337,7 @@ def bodacc():
         ad = ad or connues.get(siren)
         if not ad:
             sans += 1
-        elif ad["code_postal"] in cps:
+        elif ad["code_postal"] in C.CODES_POSTAUX:
             lignes.append({"id": id_, "date": jour, "signal": signal, **ad})
     print(f"    {sans} signaux sans adresse retrouvée")
     return {"lignes": ecrire_jsonl(lignes, C.RAW / "bodacc.jsonl"), "sans_adresse": sans,

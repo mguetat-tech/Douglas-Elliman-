@@ -74,7 +74,13 @@ def selection(im, historique, jour, semaine):
     limite = pd.Timestamp(jour) - pd.Timedelta(weeks=C.SEMAINES_DE_REPOS)
     deja = set(h[pd.to_datetime(h.date) > limite].id)
     d = im[~im.id.isin(deja)].sort_values("score", ascending=False)
-    return d.groupby("negociateur").head(C.ADRESSES_PAR_LISTE)
+    listes = []
+    for _, g in d.groupby("negociateur"):
+        prises = pd.concat([g[g.code_insee == c].head(n) for c, n in C.PLACES.items()])
+        # commune non suivie ou épuisée : on complète avec les meilleures restantes
+        reste = g.drop(prises.index).head(max(0, C.ADRESSES_PAR_LISTE - len(prises)))
+        listes.append(pd.concat([prises, reste]))
+    return pd.concat(listes).sort_values("score", ascending=False)
 
 
 def phrase(r, x):

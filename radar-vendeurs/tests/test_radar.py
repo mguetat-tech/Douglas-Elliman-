@@ -80,13 +80,16 @@ class SansFuite(unittest.TestCase):
 class Listes(unittest.TestCase):
     def test_rotation(self):
         n = 3 * C.ADRESSES_PAR_LISTE
-        im = pd.DataFrame({"id": [str(i) for i in range(n)], "score": np.linspace(1, 0, n), "negociateur": "X"})
+        im = pd.DataFrame({"id": [str(i) for i in range(n)], "score": np.linspace(1, 0, n), "negociateur": "X",
+                           "code_insee": ["38185"] * (n // 2) + ["38229"] * (n - n // 2)})
         vide = pd.DataFrame(columns=["semaine", "date", "id"])
         un = equipe.selection(im, vide, "2026-01-05", "2026-S02")
         h = pd.DataFrame({"semaine": "2026-S02", "date": "2026-01-05", "id": un.id})
         self.assertEqual(list(un.id), list(equipe.selection(im, h, "2026-01-06", "2026-S02").id))
         deux = equipe.selection(im, h, "2026-01-12", "2026-S03")
         self.assertFalse(set(un.id) & set(deux.id))
+        self.assertEqual((un.code_insee == "38229").sum() >= C.PLACES["38229"], True)
+        self.assertEqual(len(un), C.ADRESSES_PAR_LISTE)
         self.assertTrue(deux.score.is_monotonic_decreasing)
         self.assertEqual(list(un.id), list(equipe.selection(im, h, "2026-03-09", "2026-S11").id))
 

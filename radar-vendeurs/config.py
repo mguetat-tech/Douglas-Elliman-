@@ -13,7 +13,11 @@ COMMUNES = {
     "38229": ("Meylan", None),
     "38126": ("Corenc", None),
     "38516": ("La Tronche", None),
+    "38397": ("Saint-Ismier", None),
 }
+
+# Codes postaux du secteur, pour les sources sans code INSEE (BODACC).
+CODES_POSTAUX = {"38000", "38240", "38700", "38330"}
 
 
 def dans_secteur(insee, code_postal):
@@ -38,7 +42,7 @@ OVERPASS = "https://overpass-api.de/api/interpreter"
 RECHERCHE = "https://recherche-entreprises.api.gouv.fr/search"
 # Secours si Overpass ne répond pas : Overture Maps redistribue OSM (ODbL).
 OVERTURE = "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/"
-EMPRISE = (5.67, 45.14, 5.83, 45.26)  # ouest, sud, est, nord
+EMPRISE = (5.67, 45.14, 5.90, 45.30)  # ouest, sud, est, nord
 
 # Quartiers de prospection : (commune, nom, lieux OSM qui le composent), d'ouest en est.
 QUARTIERS = [
@@ -58,7 +62,11 @@ QUARTIERS = [
     ("38229", "Meylan bas - Plaine Fleurie", ["L'Île d'Amour", "Les Ayguinards", "La Revirée", "Grand Pré"]),
     ("38229", "Meylan haut", ["Le Bachais", "Billerey", "Le Mollard", "Clos Saint-Germain"]),
     ("38229", "Meylan Béalières - Charlaix", ["Les Béalières", "Charlaix", "Bas Charlaix", "Champ Carré", "Lotissement les 3 Massifs"]),
+    ("38397", "Saint-Ismier centre - plaine", ["Le Fangeat", "La Bâtie", "Les Semaises - Le Bas"]),
+    ("38397", "Saint-Ismier haut - Manival", ["Les Massons", "Les Chevalières"]),
 ]
 
 ADRESSES_PAR_LISTE = 25
+# Places garanties par commune : sans elles, les tours de Grenoble prendraient tout.
+PLACES = {"38185": 15, "38229": 3, "38397": 3, "38126": 2, "38516": 2}
 SEMAINES_DE_REPOS = 8

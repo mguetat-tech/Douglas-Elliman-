@@ -32,7 +32,7 @@ def fiche(g):
     f = {}
     v = g[g.source == "dvf"].sort_values("date", ascending=False)
     f["v"] = [[str(r.date.date()), r.type, r.logement, nb(r.surface), nb(r.pieces), nb(r.prix),
-               r.ref, int(r.via == "distance")] for r in v.head(MAX_LIGNES).itertuples()]
+               r.ref, int(r.via == "distance"), int(r.biens_acte)] for r in v.head(MAX_LIGNES).itertuples()]
     f["nv"] = len(v)
     d = g[g.type == "dpe"].sort_values("date", ascending=False)
     seuls = d[~d.groupe]
@@ -65,6 +65,8 @@ def main():
          int(r.logements), r.pourquoi, round(r.lon, 6), round(r.lat, 6), int(r.id in liste)]
         for r in im.itertuples()])
 
+    # DVF donne le prix de l'acte entier : on signale les actes de plusieurs logements
+    ev["biens_acte"] = ev[ev.source == "dvf"].groupby("ref").ref.transform("size")
     ev = ev[ev.id.isin(num)]
     fiches = [{} for _ in num]
     for i, g in ev.groupby("id"):

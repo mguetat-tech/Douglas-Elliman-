@@ -20,7 +20,8 @@ python3 -m unittest discover -s tests
 | 6. Équipe et listes | `equipe.py`, `equipe.json` | `listes/` |
 
 Secteur, quartiers, taille des listes et semaines de repos : `config.py`.
-Négociateurs : `equipe.json` (supprimer la clé `quartiers` pour répartir à nouveau).
+Négociateurs : `equipe.json`, créé au premier lancement et ignoré par Git (il contient des noms).
+Supprimer la clé `quartiers` pour répartir à nouveau.
 
 ## Règles à ne pas casser
 
@@ -30,9 +31,8 @@ Négociateurs : `equipe.json` (supprimer la clé `quartiers` pour répartir à n
 - **Barre de qualité.** Sous AUC 0,70 ou x2 pour le top 10 %, aucun score n'est écrit.
 - **Aucun nom conservé.** Les noms (dirigeants, SCI, syndics) sont retirés au téléchargement ; le
   fichier brut du registre des copropriétés, qui en contient, est effacé dès qu'il est filtré.
-- **Rien de tout cela sur le site public.** `data/`, `listes/` et `web/data/` sont ignorés par
-  Git, et le dossier est retiré de la publication Netlify. Ce dépôt est public : ne pas y
-  écrire les vrais noms des négociateurs.
+- **Rien de tout cela sur le site public.** `data/`, `listes/`, `web/data/` et `equipe.json` sont
+  ignorés par Git, et le dossier est retiré de la publication Netlify. Ce dépôt est public.
 - **Garder `data/historique_listes.csv`** d'une semaine à l'autre : sans lui, pas de rotation.
 
 ## Limites connues

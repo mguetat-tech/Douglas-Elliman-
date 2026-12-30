@@ -141,7 +141,7 @@ async function ouvrir(i, voler) {
   const voisines = bat.properties.a.length > 1 ? `<div class="adr" aria-label="Adresses du bâtiment">${bat.properties.a.map(k => `<button data-i="${k}" aria-pressed="${k === i}">${esc(A[k][0])}</button>`).join('')}</div>` : '';
   const vide = !f.v && !f.d && !f.g && !f.a && !f.s && !f.c;
   $('fiche').innerHTML = `<button class="retour">Retour à la liste</button>
-<h2>${esc(a[0])}</h2><p class="mut">${esc(a[1])}, ${esc(a[2])}. Suivi par ${esc(a[3])}.</p>${voisines}
+<h2>${esc(a[0])}</h2><p class="mut">${esc(a[1])}, ${esc(a[2])}.${infos.negociateurs.length > 1 ? ' Suivi par ' + esc(a[3]) + '.' : ''}</p>${voisines}
 <div class="tete"><span class="pct">${pc(a[4])}</span><span>de chances qu'au moins un logement s'y vende dans les 12 mois.<br><span class="mut">${String(a[5]).replace('.', ',')} fois un immeuble de même taille (environ ${a[6]} logement${a[6] > 1 ? 's' : ''})</span></span></div>
 <p><b>Pourquoi :</b> ${esc(a[7])}.</p>
 ${bloc('Dernières ventes', f.v?.map(v => [`${jour(v[0])} : <b>${v[5] === null ? 'prix non précisé' : eur(v[5])}</b>, ${esc((v[2] || '').toLowerCase())}${v[4] ? ' ' + v[4] + ' p.' : ''}${v[3] ? ', ' + v[3] + ' m²' : ''}${v[1] === 'enchere' ? ', <b>vente aux enchères</b>' : ''}`, `${SRC.dvf}, mutation ${esc(v[6])}${loin(v[7])}`]), reste(f.nv, f.v, 'biens vendus'))}
@@ -212,6 +212,8 @@ try {
   bats.features.forEach((b, k) => b.properties.a.forEach(i => parAdresse.set(i, k)));
   $('sous').textContent = `${A.length.toLocaleString('fr-FR')} adresses notées le ${jour(infos.jour)}. Liste ${infos.semaine}. Ventes connues jusqu'au ${jour(infos.ventes_jusqu_au)}.`;
   $('nego').innerHTML += infos.negociateurs.map(n => `<option>${esc(n)}</option>`).join('');
+  // seul négociateur : le filtre et la mention n'apportent rien
+  if (infos.negociateurs.length < 2) { $('nego').hidden = true; $('quartier').style.gridColumn = '1/-1'; }
   quartiers();
   const v = infos.validation, p = x => (100 * x).toFixed(0) + ' %', d = x => x.toFixed(2).replace('.', ',');
   $('fiable').innerHTML = `<p>Testé sur ${v.principal.n.toLocaleString('fr-FR')} adresses que le modèle n'avait jamais vues, pour l'année ${v.annee_cible}.</p>

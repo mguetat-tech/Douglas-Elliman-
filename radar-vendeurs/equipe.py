@@ -54,7 +54,7 @@ def repartir(charge, equipe):
 
 def charger_equipe(im):
     e = json.loads(EQUIPE.read_text()) if EQUIPE.exists() else \
-        {"negociateurs": [f"Négociateur {i}" for i in range(1, 5)]}
+        {"negociateurs": ["Négociateur 1"]}
     ordre = [q for _, q, _ in C.QUARTIERS]
     if not e.get("quartiers"):
         attendu = im.groupby("quartier").score.sum()

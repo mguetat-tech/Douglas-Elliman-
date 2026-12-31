@@ -18,6 +18,9 @@
 3. **[2026-12-17] Reels uniquement : pas de logo ajouté, seulement la phrase d'accroche (choix de Mathias)**
    Do instead: ses vidéos sont déjà montées ; n'y ajouter que le titre d'accroche (bandeau gris, capitales espacées + serif blanc). Jamais de logo ou de signature Douglas Elliman en bas : « trop chargé ». Le logo déjà incrusté par son monteur ne peut pas être retiré d'ici. Les carrousels, eux, gardent la signature Douglas Elliman en bas (confirmé par Mathias).
 
+4. **[2026-12-31] Skills `ig-*` en version française (damyx.ai), scripts réglés sur le français par défaut**
+   Do instead: pour un script ou une légende en anglais, mettre `IG_LANG=en` devant `hookscore.py`, `beats.py`, `humanize.py` et `detect.py` ; débit de Mathias : `--wpm 175`.
+
 ## Publication Swiply
 1. **[2026-12-17] `publish_now` avec `ig_user_id` a aussi publié sur LinkedIn (miroir du compte LinkedIn), sans demande**
    Do instead: pour Instagram seul, passer `project_id` + `networks: ["instagram"]` ; annoncer chaque réseau visé avant de publier et vérifier `list_publications` juste après.

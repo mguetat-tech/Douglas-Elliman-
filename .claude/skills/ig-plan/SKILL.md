@@ -1,100 +1,92 @@
 ---
 name: ig-plan
 description: >-
-  Build the week on Instagram - what to post, which format, when, and who to
-  engage with. Use when the user says "plan my week", "what should I post",
-  "content calendar", "I have nothing to post about", or wants a posting
-  schedule and an engagement list.
+  Construit la semaine sur Instagram : quoi poster, dans quel format, quand, et
+  avec qui échanger. À utiliser quand l'utilisateur dit « planifie ma semaine »,
+  « je poste quoi », « calendrier de contenu », « j'ai rien à raconter », ou
+  qu'il veut un planning et une liste de comptes à commenter.
 ---
 
 # ig-plan
 
-The control room. Everything else in this pack executes; this decides what gets
-executed. Run it once a week, on the same day.
+La salle de commande. Les autres skills exécutent, celui-ci décide de ce qu'on
+exécute. Une fois par semaine, toujours le même jour.
 
-## Input
+## Ce qu'il faut
 
-If `~/.claude/instagram/voice.md`, `swipe.md` and `log.md` exist, read them.
-The swipe file is the user's own evidence from `/ig-viral` about which formulas
-are landing in their niche right now, and it outranks anything in this file.
-The log stops the plan repeating a theme from the last fortnight.
+Lis `voice.md`, `swipe.md` et `log.md` dans `~/.claude/instagram/` s'ils
+existent. Le fichier `swipe.md` contient les preuves de l'utilisateur sur ce
+qui marche dans sa niche : il passe avant tout ce qui est écrit ici. Le journal
+évite de répéter un thème de la quinzaine.
 
-If they do not exist, ask for four things and write them down:
+S'ils n'existent pas, demande quatre choses et note-les :
 
-1. What the user sells, and to whom.
-2. The three or four themes they want to be known for.
-3. What actually happened this week: a client call, a number, a mistake, a
-   thing they built, an argument they had. This is where posts come from.
-4. Ten accounts worth being visible to.
+1. Ce qu'il vend, et à qui.
+2. Les trois ou quatre thèmes pour lesquels il veut être connu.
+3. Ce qui s'est vraiment passé cette semaine : un appel client, un chiffre, une
+   erreur, une chose construite, un désaccord. C'est de là que viennent les
+   publications.
+4. Dix comptes auprès desquels il vaut la peine d'être visible.
 
-## What to post
+## Quoi poster
 
-Four to five posts a week, and at least three of them Reels. Reels are the only
-format on Instagram that reliably reaches people who do not follow the account.
-Carousels go deep with the people who already do. Stories are daily and are
-planned separately.
+Quatre à cinq publications par semaine, dont au moins trois Reels : c'est le
+format qui touche des gens qui ne suivent pas encore. Le carrousel approfondit
+avec ceux qui suivent déjà. Les stories sont quotidiennes et se planifient à
+part.
 
-Mix across the week, never two of the same type back to back:
+Jamais deux fois le même type de suite :
 
-| type | share | job |
+| type | dose | rôle |
 | --- | --- | --- |
-| **Proof** | 1 per week | something that happened, with a number. Reel. |
-| **Teach** | 1 to 2 per week | one thing the viewer can do today. Reel or carousel. |
-| **Opinion** | 1 per week | a position that could lose you followers. Reel. |
-| **Story** | 1 per fortnight | a scene with a cost. Reel. |
-| **Offer** | 1 per fortnight | what you sell, said plainly, no apology. Carousel or stories. |
+| **Preuve** | 1 par semaine | une chose arrivée, avec un chiffre. Reel. |
+| **Apprendre** | 1 à 2 par semaine | une chose à faire dès aujourd'hui. Reel ou carrousel. |
+| **Avis** | 1 par semaine | une position qui peut faire partir des abonnés. Reel. |
+| **Histoire** | 1 toutes les 2 semaines | une scène avec un prix payé. Reel. |
+| **Offre** | 1 toutes les 2 semaines | ce que tu vends, dit simplement. Carrousel ou stories. |
 
-For each slot give: the theme, the specific angle from what actually happened
-this week, the format, and the hook formula number from `ig-reel/hooks.json`.
-Not a topic, an angle. "AI" is not a plan. "The proposal we lost because the
-draft had an em dash in it" is a Reel.
+Pour chaque case : le thème, l'angle précis tiré de la semaine, le format et le
+numéro de la formule d'accroche (`ig-reel/hooks_fr.json`). Un angle, pas un
+sujet. « L'IA » n'est pas un plan. « Le devis perdu à cause d'une faute dans la
+première ligne » est un Reel.
 
-## When to post
+## Quand poster
 
-Post when the user's audience is awake and not at work. For most consumer
-audiences that is early evening local time; for a business audience, early
-morning.
+Quand le public est réveillé et pas au travail : le début de soirée pour le
+grand public, le matin tôt pour les professionnels. Mais dis-le clairement :
+**l'heure compte beaucoup moins que les deux premières secondes.** Instagram
+montre un bon Reel pendant des jours et enterre un mauvais posté à l'heure
+parfaite.
 
-But say this plainly: **the hour matters far less than the first two seconds.**
-Instagram will keep showing a Reel for days if it performs, and will bury a
-well-timed one that does not. If the user is optimising posting times before
-their hooks work, they are polishing the wrong thing, and you should say so.
+## Le tour des commentaires, obligatoire
 
-Anchor times to the audience's timezone, not the user's, if those differ.
+20 minutes par jour, avant de poster. Une liste de 10 comptes :
 
-## The engagement round, which is not optional
+- **5 de portée** : l'audience que l'utilisateur veut. Commente tôt.
+- **3 pairs** : même taille, même domaine. Ce sont eux qui rendent la pareille.
+- **2 acheteurs** : des gens qui pourraient vraiment acheter. Des semaines de
+  commentaires avant le moindre message, et jamais de vente en commentaire.
 
-20 minutes a day, before posting, not after. Build a list of 10:
+Passe la liste à `/ig-comment`.
 
-- **5 reach** - accounts with an audience the user wants, where a good comment
-  gets seen. Comment early, before the thread is 200 deep.
-- **3 peers** - same size, same field. This is the group that reciprocates.
-- **2 buyers** - people who could actually buy. Comment for weeks before any
-  DM, and never pitch in a comment.
-
-Hand the list to `/ig-comment`.
-
-## Output
+## Rendu
 
 ```
-WEEK OF SEP 15
+SEMAINE DU 15 SEPTEMBRE
 
-MON  engage only  (20 min, list below)
-TUE  7:30pm  REEL      PROOF    #5  Time Collapse   - 5hr proposal to 20 min
-WED  stories only + engage
-THU  7:00pm  CAROUSEL  TEACH    Job B caption       - the 4-slide clause breakdown
-FRI  7:30pm  REEL      OPINION  #2  Negative Command - stop doing discovery calls
-SAT  -
-SUN  6:00pm  REEL      STORY    #21 Mid-Sentence    - the refund email
+LUN  échanges seulement (20 min, liste dessous)
+MAR  19 h 30  REEL        PREUVE     n° 5  Le temps écrasé : devis de 5 h à 20 min
+MER  stories + échanges
+JEU  19 h     CARROUSEL   APPRENDRE  la clause en 4 pages
+VEN  19 h 30  REEL        AVIS       n° 2  Ordre négatif : arrête les appels découverte
+SAM  -
+DIM  18 h     REEL        HISTOIRE   n° 21 En pleine phrase : le mail de remboursement
 
-STORIES  every day, 3 to 5 frames, question box on Thursday.
+STORIES   chaque jour, 3 à 5 écrans, boîte à questions jeudi.
+ÉCHANGES  5 de portée / 3 pairs / 2 acheteurs
 
-ENGAGE  (5 reach / 3 peers / 2 buyers)
-  ...
-
-Say "write Tuesday" and I will draft it.
+Dis « écris mardi » et je le rédige.
 ```
 
-Write the plan to `~/.claude/instagram/plan.md` so the other skills can read
-it. Nothing is scheduled or posted anywhere. This is a plan and the user runs
-it.
+Écris le plan dans `~/.claude/instagram/plan.md` pour que les autres skills le
+lisent. Rien n'est programmé ni posté : c'est un plan, l'utilisateur l'exécute.

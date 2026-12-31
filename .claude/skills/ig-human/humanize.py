@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
 """
-humanize.py - strip the machine fingerprint out of a draft.
+humanize.py - enlève les traces de machine d'un texte.
 
-Three passes, in this order:
+Trois passages, dans cet ordre :
 
-  1. INVISIBLE   delete or normalise the characters a human keyboard never
-                 produces: zero-width joiners, word joiners, soft hyphens,
-                 BOMs, Unicode tag characters, non-breaking and narrow spaces.
-                 These survive copy-paste and are the most mechanical tell in
-                 any generated text.
-  2. TYPOGRAPHIC em dash -> comma, en dash -> hyphen, curly quotes -> straight,
-                 ellipsis -> three dots, bullet -> hyphen.
-  3. LEXICAL     replace the slop lexicon in slop.json with plain words,
-                 preserving capitalisation and leaving URLs untouched.
+  1. INVISIBLE     caractères qu'un clavier humain ne produit jamais (espaces
+                   invisibles, marques cachées) : supprimés ou normalisés.
+  2. TYPOGRAPHIE   tiret long -> virgule, guillemets courbes -> droits,
+                   points de suspension -> trois points, puce -> tiret.
+  3. VOCABULAIRE   les mots tout faits de slop_fr.json, remplacés par des mots
+                   simples. Les liens ne sont jamais touchés.
 
-Structural tells (rule-of-three, "not just X, it's Y", hashtag walls) are
-REPORTED, never auto-rewritten - rewriting a sentence's shape needs judgement,
-so that is the model's job, not a regex's.
+Les tics de structure (« ce n'est pas juste X, c'est Y », listes de trois...)
+sont SIGNALÉS, jamais réécrits : refaire une phrase demande du jugement.
 
 Usage
-  python3 humanize.py draft.txt
-  python3 humanize.py draft.txt --report
-  pbpaste | python3 humanize.py - --report
-  python3 humanize.py draft.txt --json
-  python3 humanize.py draft.txt -o clean.txt
+  python3 humanize.py brouillon.txt
+  python3 humanize.py brouillon.txt --report
+  python3 humanize.py brouillon.txt --json
+  python3 humanize.py brouillon.txt -o propre.txt
 """
 
 import argparse
@@ -34,7 +29,8 @@ import sys
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LEX = os.path.join(HERE, "slop.json")
+LANG = os.environ.get("IG_LANG", "fr")        # fr or en (original)
+LEX = os.path.join(HERE, "slop_fr.json" if LANG == "fr" else "slop.json")
 
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
@@ -87,7 +83,7 @@ def pass_invisible(text, lex):
     # Any remaining Cf (format) character is invisible by definition.
     stray = [c for c in text if unicodedata.category(c) == "Cf"]
     if stray:
-        hits.append({"name": "other invisible format chars", "count": len(stray),
+        hits.append({"name": "autres caractères invisibles", "count": len(stray),
                      "action": "delete"})
         text = "".join(c for c in text if unicodedata.category(c) != "Cf")
     return text, hits
@@ -100,7 +96,7 @@ def pass_typographic(text, lex):
         n = text.count(ch)
         if not n:
             continue
-        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(space)"})
+        hits.append({"name": f"{ch} {entry['name']}", "count": n, "to": entry["to"].strip() or "(espace)"})
         if ch == "—":
             # " word — word " and "word—word" both collapse to a comma + space.
             text = re.sub(r"\s*—\s*", ", ", text)
@@ -138,7 +134,7 @@ def pass_lexical(text, lex):
         found = pattern.findall(text)
         if not found:
             continue
-        hits.append({"find": find, "replace": entry["replace"] or "(deleted)",
+        hits.append({"find": find, "replace": entry["replace"] or "(supprimé)",
                      "count": len(found), "family": entry["family"]})
         text = pattern.sub(lambda m: _match_case(m.group(0), entry["replace"]), text)
     # Clean up after deletions. Deleting a whole clause leaves orphaned
@@ -148,7 +144,11 @@ def pass_lexical(text, lex):
     text = re.sub(r"(?m)^[ \t]*(?:[,.;:]+[ \t]*)+", "", text)
     text = re.sub(r"(?m)^[ \t](?=\S)", "", text)       # one space left by a deletion.
                                                       # Deeper indents are deliberate.
-    text = re.sub(r"\s+([,.;:!?])", r"\1", text)
+    text = re.sub(r"\s+([,.])", r"\1", text)   # en français, l'espace avant ; : ! ? reste
+    # A sentence opener was deleted ("possibilités. En conclusion, c'est" -> ". , c'est"):
+    # drop the orphan comma and restore the capital.
+    text = re.sub(r"([.!?])[ \t]*,[ \t]*([a-zà-öø-ÿ])",
+                  lambda m: m.group(1) + " " + m.group(2).upper(), text)
     text = re.sub(r",\s*([,.;:!?])", r"\1", text)      # an em dash became a comma,
                                                       # then the clause after it went
     text = text.replace("...", "\x00ELL\x00")          # protect real ellipses
@@ -182,9 +182,9 @@ def scan_structures(text, lex):
         cv = (var ** 0.5) / mean if mean else 0
         if cv < 0.35:
             flags.append({
-                "name": f"Uniform sentence length (variation {cv:.2f})",
+                "name": f"Phrases toutes de la même longueur (variation {cv:.2f})",
                 "count": len(lens),
-                "fix": "Break one sentence in half. Let another run long. Machines write even.",
+                "fix": "Coupe une phrase en deux, laisse-en une autre s'allonger.",
             })
     return flags
 
@@ -227,37 +227,40 @@ def render_report(report, out=sys.stderr):
         + sum(h["count"] for h in report["typographic"]) \
         + sum(h["count"] for h in report["lexical"])
 
-    head("HUMANIZE REPORT")
-    print(f"{total} machine artefacts removed, "
-          f"{len(report['structures'])} structural tells flagged for rewrite", file=out)
+    head("RAPPORT DE NETTOYAGE")
+    print(f"{total} traces de machine enlevées, "
+          f"{len(report['structures'])} tic(s) de structure à réécrire", file=out)
 
     if report["invisible"]:
-        head("1. INVISIBLE CHARACTERS")
+        head("1. CARACTÈRES INVISIBLES")
         for h in report["invisible"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['action']}", file=out)
     if report["typographic"]:
-        head("2. TYPOGRAPHY")
+        head("2. TYPOGRAPHIE")
         for h in report["typographic"]:
             print(f"  {h['count']:>3}x  {h['name']}  -> {h['to']}", file=out)
     if report["lexical"]:
-        head("3. SLOP LEXICON")
+        head("3. MOTS TOUT FAITS")
         for h in report["lexical"]:
             print(f"  {h['count']:>3}x  {h['find']}  -> {h['replace']}   [{h['family']}]", file=out)
     if report["structures"]:
-        head("4. STRUCTURAL TELLS  (not auto-fixed - rewrite these yourself)")
+        head("4. TICS DE STRUCTURE  (à réécrire toi-même)")
         for h in report["structures"]:
             print(f"  {h['count']:>3}x  {h['name']}\n        {h['fix']}", file=out)
     if not any(report.values()):
-        head("CLEAN")
-        print("  Nothing to strip.", file=out)
+        head("PROPRE")
+        print("  Rien à enlever.", file=out)
     print("", file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Strip the machine fingerprint out of a draft.")
-    ap.add_argument("input", nargs="?", default="-", help="file, or - for stdin")
-    ap.add_argument("-o", "--out", help="write cleaned text here instead of stdout")
-    ap.add_argument("--report", action="store_true", help="print what changed, to stderr")
+    for flux in (sys.stdout, sys.stderr, sys.stdin):   # accents sous Windows
+        if hasattr(flux, "reconfigure"):
+            flux.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description="Enlève les traces de machine d'un texte.")
+    ap.add_argument("input", nargs="?", default="-", help="fichier, ou -")
+    ap.add_argument("-o", "--out", help="écrit le texte propre dans ce fichier")
+    ap.add_argument("--report", action="store_true", help="montre ce qui a changé")
     ap.add_argument("--json", action="store_true", help="emit {text, report} as JSON")
     ap.add_argument("--lexicon", default=LEX, help="path to slop.json")
     args = ap.parse_args()
@@ -272,7 +275,7 @@ def main():
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:
             fh.write(clean)
-        print(f"wrote {args.out}", file=sys.stderr)
+        print(f"écrit : {args.out}", file=sys.stderr)
     else:
         sys.stdout.write(clean)
     if args.report:

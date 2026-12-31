@@ -1,119 +1,93 @@
 ---
 name: ig-caption
 description: >-
-  Write the Instagram caption - the line that survives the "... more" cut, the
-  body, the single ask, the search terms and the three hashtags - and lint it
-  before it goes out. Use when the user says "write the caption", "caption this",
-  "what do I put in the description", has a reel or a carousel ready and needs
-  the text, or asks about hashtags.
+  Écrit la légende Instagram : la ligne qui survit au « … plus », le corps, une
+  seule demande, les mots de recherche et cinq hashtags maximum, puis la
+  contrôle avant publication. À utiliser quand l'utilisateur dit « écris la
+  légende », « je mets quoi en description », qu'il a un reel ou un carrousel
+  prêt, ou qu'il pose une question sur les hashtags.
 ---
 
 # ig-caption
 
-One tool lives in this folder and it runs:
+Un outil vit dans ce dossier :
 
 ```bash
-python3 caption.py caption.txt
-python3 caption.py caption.txt --keywords "client proposals,agency pricing"
+python3 caption.py legende.txt
+python3 caption.py legende.txt --keywords "devis client,tarif agence"
 ```
 
-It prints the caption the way the feed prints it: the first 125 characters in a
-box, everything else behind the tap. Read that box before you read anything
-else you wrote.
+Il affiche la légende comme le fil l'affiche : les 125 premiers caractères dans
+un cadre, le reste derrière le « plus ». Lis ce cadre avant tout le reste.
 
-## First, decide which job this caption has
+## D'abord, choisir le rôle de la légende
 
-This is the decision that ruins captions when it is skipped.
+**Rôle A : la vidéo a déjà accroché.** Un Reel porte son accroche dans ses deux
+premières secondes. La légende n'est pas une deuxième accroche. Son rôle : la
+demande, le contexte qui lui donne du sens, et les mots que les gens cherchent.
 
-**Job A: the video already hooked them.** A Reel carries its own hook in the
-first two seconds, spoken and on screen. The caption is not a second hook and
-competing with the video is how you lose both. Its job is the ask, the context
-that makes the ask make sense, and the words people search.
+**Rôle B : la légende est le contenu.** Une photo, une image seule, une
+couverture de carrousel. Là, la ligne 1 est l'accroche : concrète, courte,
+coupée au bord du vide et pas au milieu d'un mot.
 
-**Job B: the caption is the content.** A photo, a single image, a carousel
-cover that opens a loop. Here line one is the hook and it works exactly like a
-Reel hook: concrete, short, and cut off at a cliff rather than mid-clause.
+Dis lequel tu écris, et pourquoi.
 
-Ask which one you are writing. If the user has a Reel with a strong hook,
-write A and say why.
-
-## The shape
+## La forme
 
 ```
-Line 1      125 characters of visible space. Job A: the ask, plainly.
-            Job B: the hook.
-            Never a greeting, never a hashtag, never an emoji as the first
-            character.
-Body        short paragraphs, one line of white space between each. Two to six
-            of them. This is where the search terms live.
-The ask     one. Comment a keyword, save it, or DM. One.
-Hashtags    up to five, on their own line at the bottom, or none.
+Ligne 1     125 caractères visibles. Rôle A : la demande, clairement.
+            Rôle B : l'accroche. Jamais un bonjour, un hashtag ou un emoji en
+            premier caractère.
+Corps       deux à six paragraphes courts, une ligne vide entre chacun. C'est
+            ici que vivent les mots de recherche.
+La demande  une seule : commenter un mot, enregistrer, ou écrire en DM.
+Hashtags    cinq au maximum, sur leur ligne, tout en bas. Ou aucun.
 ```
 
-Limit is 2,200 characters and almost nothing needs 2,200. A caption that earns
-the tap and then delivers 600 characters beats one that delivers 1,800.
+La limite est de 2 200 caractères. Une légende de 600 caractères qui tient sa
+promesse bat une légende de 1 800.
 
-## Hashtags, honestly
+## Les hashtags, honnêtement
 
-Hashtags are not a reach lever any more, and the platform has now said so with
-a product change. **Instagram capped hashtags at five per post on 18 December
-2025**, down from thirty, telling creators that "using fewer (up to 5) more
-targeted hashtags, rather than many generic ones" performs better. Adam Mosseri
-had already said in February 2025 that hashtags do not work to increase reach
-and are a label, not a distribution lever.
+Ce n'est plus un levier de portée. **Instagram a limité les hashtags à cinq par
+publication le 18 décembre 2025** (trente avant). Cinq au maximum, précis,
+comme des étiquettes de sujet. `#viral`, `#fyp`, `#pourtoi`, `#explore` ne
+décrivent rien : à couper.
 
-So: up to five, specific, as topic labels. If the user has a block of twenty
-saved in their notes app, that block is now dead weight and the linter will
-fail it.
+## Les mots de recherche comptent plus
 
-`#viral`, `#fyp`, `#explorepage`, `#foryou` describe nothing. Cut them.
+La recherche d'Instagram lit le texte de la légende. L'expression pour laquelle
+l'utilisateur veut être trouvé va donc dans une phrase normale : « devis
+client » à la troisième ligne, pas `#devisclient` dans un bloc. Demande deux ou
+trois expressions et passe-les au contrôle avec `--keywords`.
 
-## Search terms matter more than hashtags now
+## Règles
 
-Instagram search reads the caption text. So the phrase the user wants to be
-found for goes in the caption as a phrase a human would type, in a sentence
-that reads normally. "Client proposals" as words in line three, not
-"#clientproposals" in a block at the bottom.
+- **Pas de lien dans la légende** : il n'est pas cliquable. Bio ou DM.
+- **Une seule demande.** Deux demandes, c'est zéro demande.
+- **Le mot-clé se tape facilement** : un mot, sans espace ni emoji, dit aussi à
+  voix haute dans la vidéo. « Commente DEVIS » marche. « Commente "le guide des
+  devis" » ne marche pas.
+- **L'emoji ponctue, il ne décore pas.**
+- **Le texte alternatif vaut ses 20 secondes** sur les photos et carrousels.
 
-Ask for two or three of those terms, then pass them to the linter:
+## La méthode
 
-```bash
-python3 caption.py draft.txt --keywords "client proposals,agency pricing"
-```
-
-## Rules
-
-- **No link in the caption.** Captions are not clickable. A URL in the body is
-  dead text that says "I do not use this platform". Bio or DM.
-- **One ask.** Two asks is the same as none. `caption.py` counts them.
-- **The keyword ask needs a keyword people can type.** One word, no spaces, no
-  emoji, and say it out loud in the video too. `Comment CONTRACT` works.
-  `Comment "the contract guide"` does not.
-- **Write the first comment separately** if there is a link. Say so in the
-  receipt.
-- **Emoji as punctuation, not decoration.** The linter flags anything over
-  4 per 100 characters.
-- **Alt text is worth 20 seconds.** For carousels and photos, write it. It is
-  read by screen readers and by Instagram.
-
-## The loop
-
-1. Decide Job A or Job B and say which.
-2. Draft it.
-3. Run `/ig-human` on it. Captions are short, so slop is louder here than
-   anywhere else in the pack.
-4. Run `caption.py` with the user's search terms. Fix every FAIL. Decide on
-   every WARN out loud rather than silently.
-5. Print the copy-ready block, then the receipt:
+1. Choisis le rôle A ou B et dis-le.
+2. Rédige.
+3. Passe `/ig-human` dessus : dans un texte court, le jargon se voit encore plus.
+4. Lance `caption.py` avec les mots de recherche. Corrige chaque RATÉ et décide
+   à voix haute de chaque À VOIR.
+5. Rends le bloc à copier, puis le reçu :
 
 ```
-CAPTION READY
-job:        A - the reel carries the hook
-visible:    118 of 125 characters used before the cut
-ask:        one, comment CONTRACT
-hashtags:   3
-search:     "client proposals" in line 3, "agency pricing" in line 5
-linter:     READY
+LÉGENDE PRÊTE
+rôle :        A, le reel porte l'accroche
+visible :     118 caractères sur 125 avant la coupe
+demande :     une, commente DEVIS
+hashtags :    3
+recherche :   « devis client » ligne 3, « tarif agence » ligne 5
+contrôle :    BON
 ```
 
-Nothing is posted. The user pastes it.
+Rien n'est publié. L'utilisateur colle.

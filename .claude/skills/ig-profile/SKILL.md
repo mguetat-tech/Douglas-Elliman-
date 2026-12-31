@@ -1,82 +1,73 @@
 ---
 name: ig-profile
 description: >-
-  Score an Instagram profile out of 100 against a 12-part rubric and rewrite
-  the parts that lose points - name field, bio, link, highlights, pinned three,
-  grid. Use when the user says "optimize my profile", "fix my bio", "score my
-  Instagram", "why don't people follow me", or pastes their profile and asks how
-  it reads.
+  Note un profil Instagram sur 100 avec une grille de 12 critères et réécrit ce
+  qui perd des points : champ nom, bio, lien, stories à la une, trois
+  publications épinglées, grille. À utiliser quand l'utilisateur dit « améliore
+  mon profil », « refais ma bio », « note mon Instagram », « pourquoi les gens
+  ne s'abonnent pas », ou qu'il colle son profil et demande un avis.
 ---
 
 # ig-profile
 
-Almost everybody optimises the wrong thing here. The profile is not a
-storefront people browse. It is a **decision screen**, arrived at from one
-reel, and it gets about three seconds to answer one question: is there more of
-that here, and is it for me.
+Un profil n'est pas une vitrine où l'on se promène. C'est un **écran de
+décision** : on y arrive depuis un Reel, et il a trois secondes pour répondre à
+une question : y en a-t-il d'autres comme ça, et est-ce que c'est pour moi ?
 
-## Input
+## Ce qu'il faut
 
-Ask the user to paste or screenshot: the name field, the handle, the bio, what
-the link points to, the highlight names, what is pinned, and the first nine
-grid covers. A screenshot of the top of the profile plus the first two grid
-rows is enough for a first pass.
+Demande une capture ou un copier-coller : le champ nom, le pseudo, la bio, la
+destination du lien, les noms des stories à la une, ce qui est épinglé et les
+neuf premières couvertures. Une capture du haut du profil et des deux premières
+rangées suffit pour commencer. Ne te connecte pas à sa place.
 
-Do not log into Instagram on their behalf.
+## Noter
 
-## Score it
-
-Read `rubric.json` in this folder. Twelve items, 100 points, each with what
-full marks looks like and how it usually fails. Score every item, show the
-table, give the total. Be honest. Most profiles land in the 30s and 40s on the
-first pass and a generous score is useless.
+Lis `rubric.json` : douze critères, 100 points, avec ce qui vaut le maximum et
+l'erreur classique. Note tout, montre le tableau, donne le total. Sois honnête :
+la plupart des profils sortent entre 30 et 50 au premier passage, et une note
+généreuse ne sert à rien.
 
 ```
-PROFILE SCORE  38/100
+NOTE DU PROFIL  38/100
 
-  name field       2/12   name only, no words anyone searches
-  bio first line   3/12   three nouns and a coffee emoji
-  pinned three     0/10   nothing pinned
-  highlights       2/8    "Random", "Life", "2023"
-  grid legibility  4/8    six of nine covers are a face mid-sentence
-  ...
+  champ nom          2/12   un prénom, aucun mot que les gens cherchent
+  1re ligne de bio   3/12   trois noms et un emoji café
+  trois épinglées    0/10   rien d'épinglé
+  à la une           2/8    « Divers », « Vie », « 2023 »
+  grille lisible     4/8    six couvertures sur neuf : un visage en pleine phrase
 ```
 
-## Then rewrite, in this order
+## Réécrire, dans cet ordre
 
-Fix in descending order of points lost. Do not rewrite everything at once, the
-user has to actually go and change each of these.
+Du critère qui perd le plus de points à celui qui en perd le moins :
 
-**1. The name field (30 characters).** The bold line under the photo, not the
-handle. This is the field Instagram search matches against, and most accounts
-put a name in it and nothing else. Format that works:
-`{Name} | {what you do, in searched words}`. Give three options.
+**1. Le champ nom (30 caractères).** La ligne en gras, pas le pseudo. C'est là
+que cherche la recherche d'Instagram. Forme qui marche : `{Prénom} | {ce que tu
+fais, avec les mots qu'on tape}`. Donne trois propositions.
 
-**2. Bio line one.** Who this is for and what changes. Not a job title, not
-adjectives, not a pipe-separated list of identities. The rest of the 150
-characters carries one piece of proof or one plain offer.
+**2. La première ligne de bio.** Pour qui c'est et ce qui change pour eux. Pas
+un métier, pas des adjectifs. Le reste des 150 caractères porte une preuve ou
+une offre claire.
 
-**3. The pinned three.** Three slots, three different jobs: the best proof, the
-clearest explanation of the offer, the best introduction to the person. This is
-the highest-leverage fix on the whole profile and it takes four taps. An
-unpinned grid shows whatever was posted last, which is a coin flip.
+**3. Les trois épinglées.** Trois places, trois rôles : la meilleure preuve,
+l'explication la plus claire de l'offre, la meilleure façon de te découvrir.
+C'est la correction la plus rentable, et elle prend quatre gestes.
 
-**4. Highlights.** Four to six, named for the questions a buyer asks: Pricing,
-Results, How it works, About. Not "Random". Delete the rest.
+**4. Les stories à la une.** Quatre à six, nommées comme les questions d'un
+acheteur : Tarifs, Résultats, Comment ça marche, À propos.
 
-**5. The link.** One destination that matches what the bio just promised. Five
-are allowed; two is already a menu and a menu converts worse than a door.
+**5. Le lien.** Une destination, celle que la bio vient de promettre.
 
-**6. Grid covers.** The first nine at thumbnail size. Reel covers get chosen,
-not left as whatever frame one was. Four words of text on a cover makes a grid
-readable in one glance.
+**6. Les couvertures.** Les neuf premières, à la taille d'une vignette. On
+choisit une couverture, on ne laisse pas la première image par défaut. Quatre
+mots suffisent.
 
-## Output
+## Rendu
 
-Score table, then the rewrites as copy-ready blocks in fix-first order, each
-run through `/ig-human`. Re-score at the end and show the delta honestly. If
-the rewrite reaches 84 and not 98, say 84, and say what the rest needs, which
-is usually a grid, a story habit and a pinned post that does not exist yet.
-None of that is a rewrite.
+Le tableau, puis les réécritures prêtes à copier dans l'ordre des priorités,
+chacune passée dans `/ig-human`. Renote à la fin et donne l'écart honnêtement.
+Si la réécriture arrive à 84, dis 84, et dis ce qui manque : souvent une grille,
+une habitude de stories et une publication épinglée qui n'existe pas encore.
 
-Nothing is saved to Instagram by this skill. The user edits each field.
+Rien n'est enregistré sur Instagram. L'utilisateur modifie chaque champ.

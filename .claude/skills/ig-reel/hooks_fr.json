@@ -1,0 +1,304 @@
+{
+ "version": "1.0-fr",
+ "lang": "fr",
+ "note": "26 formules d'accroche pour Reels, en français : gabarits, exemples et repérage réécrits pour le français parlé. Un reel a deux accroches en même temps, et ce ne sont pas les mêmes mots : ce que tu dis en premier (environ 2 secondes) et ce qu'on lit en premier à l'écran (environ 1 seconde). Chaque formule porte une règle `match` pour nommer une accroche trouvée ailleurs (ig-viral), à parcourir dans l'ordre `classify_order`.",
+ "rules": [
+  "Écris l'accroche dite et l'accroche à l'écran séparément. L'écran est plus court et plus brutal : 4 mots ou moins, sans ponctuation inutile.",
+  "Pas de mise en place. La vidéo commence à la phrase que tu dirais normalement à la seconde six.",
+  "Dis le chiffre. « Beaucoup » n'est pas un chiffre, « énormément de temps » non plus.",
+  "La première image est aussi une accroche : ça bouge et un texte est lisible avant 0,25 s.",
+  "Si l'accroche marcherait pour n'importe qui dans ta niche, ce n'est pas la tienne.",
+  "Une accroche promet quelque chose. Livre-le avant la moitié de la vidéo.",
+  "Jamais de chiffre ni de source inventés : si tu ne peux pas le montrer, ne le dis pas."
+ ],
+ "hooks": [
+  {
+   "id": 1,
+   "name": "Aveu de coût",
+   "template": "{Montant précis}, c'est ce que {une erreur} m'a coûté.",
+   "example": "18 000 €, c'est ce qu'une clause oubliée m'a coûté.",
+   "on_screen": "18 000 € PERDUS",
+   "best_for": "La confiance, vite. On regarde jusqu'au bout les vidéos où c'est toi qui as l'air d'avoir raté.",
+   "trap": "Un faux coût. « Ça m'a coûté ma tranquillité » n'est pas un chiffre et tout le monde l'entend.",
+   "match": "\\bm['’]a co[uû]t[ée]\\b|\\b(?:ça|ca) (?:m['’]a|nous a) co[uû]t[ée]\\b|\\bj['’]ai perdu\\b[^.!?]{0,30}\\d"
+  },
+  {
+   "id": 2,
+   "name": "Ordre négatif",
+   "template": "Arrête de {habitude courante}. Fais {alternative} à la place.",
+   "example": "Arrête de poster trois fois par jour. Poste deux fois et réponds à chaque commentaire.",
+   "on_screen": "ARRÊTE DE POSTER 3 FOIS/JOUR",
+   "best_for": "Les enregistrements et les débats. L'impératif attire plus qu'une affirmation.",
+   "trap": "Dire d'arrêter ce que personne ne fait. L'habitude doit être une que le spectateur reconnaît chez lui.",
+   "match": "^\\s*(?:arr[êe]te(?:z)?|stop|jamais|[ée]vite(?:z)?)\\b|\\barr[êe]te(?:z)? de\\b|\\bne (?:fais|faites|dis|dites|utilise|utilisez|poste|postez)\\w* (?:pas|jamais|plus)\\b"
+  },
+  {
+   "id": 3,
+   "name": "Personne ne te le dit",
+   "template": "Personne ne te dit que {vérité qui dérange sur ce qu'il veut}.",
+   "example": "Personne ne te dit que tes 30 premiers reels sont censés flopper.",
+   "on_screen": "TES 30 PREMIERS VONT FLOPPER",
+   "best_for": "Les sujets « ce qu'on ne te dit pas » : la protection, le contre-pied.",
+   "trap": "Une fausse révélation que tout le monde connaît déjà. La vérité doit être inconfortable ET vérifiable.",
+   "match": "\\bpersonne (?:ne )?(?:te |vous |nous )?(?:dit|dira|parle|explique|montre|raconte|apprend)\\b|\\bce que personne (?:ne )?(?:te |vous )?(?:dit|montre)\\b|\\bpersonne n['’]en parle\\b|\\bce qu['’]on ne (?:te |vous )?(?:dit|montre) (?:pas|jamais)\\b"
+  },
+  {
+   "id": 4,
+   "name": "Le remplacement",
+   "template": "{Cet outil} a remplacé {la chose chère} à {prix}.",
+   "example": "Cet outil à 12 € a remplacé le monteur que je payais 2 000 € par mois.",
+   "on_screen": "2 000 € -> 12 €",
+   "best_for": "Les sujets outils : l'écart de prix se lit en une demi-seconde.",
+   "trap": "Un écart inventé ou non vérifié. Les deux chiffres doivent venir d'une source lue.",
+   "match": "\\ba remplac[ée]\\b|\\bremplace(?:r|z)?\\b[^.!?]*\\d|\\bau lieu de (?:payer|embaucher|engager)\\b"
+  },
+  {
+   "id": 5,
+   "name": "Effondrement du temps",
+   "template": "Ça me prenait {longtemps}. Ça prend {peu} maintenant.",
+   "example": "Mes devis me prenaient cinq heures. Ils prennent vingt minutes maintenant.",
+   "on_screen": "5 H -> 20 MIN",
+   "best_for": "Les gains de temps avec l'IA du quotidien.",
+   "trap": "Un rapport inventé. Le « avant » doit être celui d'une vraie personne ou d'une source.",
+   "match": "\\bme prenai(?:t|ent)\\b|\\bça prenait\\b|\\bprend (?:maintenant|désormais|seulement|juste)\\b|\\bprend\\s+\\d+\\s*(?:sec|secondes?|min|minutes?|heures?|h)\\b"
+  },
+  {
+   "id": 6,
+   "name": "Le relevé",
+   "template": "J'ai {fait X} pendant {N jours}. Voici les vrais chiffres.",
+   "example": "J'ai posté un reel par jour pendant 60 jours. Voici ce que ça a fait à mes DM.",
+   "on_screen": "60 JOURS. VRAIS CHIFFRES.",
+   "best_for": "Les tests et les bilans. À n'utiliser que si les chiffres existent vraiment.",
+   "trap": "Promettre des chiffres puis rester vague. Ne jamais en inventer : mettre {{ton chiffre}} et le signaler.",
+   "match": "\\bpendant\\s+\\d+\\s+(?:jours?|semaines?|mois|ans?)\\b|\\bvoici (?:les|mes) (?:vrais )?chiffres\\b|\\bj['’]ai (?:test[ée]|essay[ée]|post[ée]|utilis[ée])\\b[^.!?]{0,40}\\d+\\s+(?:jours?|semaines?|mois)"
+  },
+  {
+   "id": 7,
+   "name": "Mauvaise méthode",
+   "template": "Tu fais {X} à l'envers, et ce n'est pas ta faute. {La correction}.",
+   "example": "Tu écris tes légendes à l'envers, et ce n'est pas ta faute. Instagram cache tout après la première ligne.",
+   "on_screen": "TES LÉGENDES SONT COUPÉES",
+   "best_for": "Les corrections concrètes : le spectateur se reconnaît et reste pour le fix.",
+   "trap": "Accuser le spectateur sans lui donner la correction dans la vidéo.",
+   "match": "\\btu (?:fais|utilises|écris|configures|le fais)\\b[^.!?]*\\b(?:mal|à l['’]envers|faux)\\b|\\bla (?:plus grosse|pire|principale) erreur\\b|\\bl['’]erreur (?:que|de|n°)\\b|\\bvous faites\\b[^.!?]*\\bmal\\b|\\btu te trompes\\b"
+  },
+  {
+   "id": 8,
+   "name": "Fuite d'initié",
+   "template": "J'ai passé {N ans} {dans le milieu}. Voici ce qu'on ne dit jamais.",
+   "example": "J'ai passé six ans à vendre des abonnements d'agence. Voici ce qu'on ne met jamais dans le devis.",
+   "on_screen": "6 ANS À L'INTÉRIEUR",
+   "best_for": "L'autorité. Ne marche que si le passé est réel et dit en première phrase.",
+   "trap": "Un faux passé d'initié. Sans le vécu réel, utiliser la formule 3 ou 23 à la place.",
+   "match": "\\bj['’]ai (?:passé|travaillé|dirigé|été)\\b[^.!?]*\\b\\d+\\s*ans?\\b|\\bce qu['’]on (?:ne )?(?:te )?(?:dit|montre|met|avoue)\\b[^.!?]*\\bjamais\\b"
+  },
+  {
+   "id": 9,
+   "name": "Le vol",
+   "template": "Vole ce {modèle}. Il m'a fallu {temps} pour le mettre au point.",
+   "example": "Vole ce message de relance en quatre lignes. Il m'a coûté deux ans et pas mal de clients perdus.",
+   "on_screen": "VOLE ÇA",
+   "best_for": "Les enregistrements : un objet prêt à copier (prompt, réglage, modèle).",
+   "trap": "Annoncer un modèle puis ne pas le montrer à l'écran. L'objet doit être lisible dans la vidéo.",
+   "match": "^\\s*(?:vole|copie|pique|récupère)\\b|\\b(?:vole|copie)(?:z)? (?:ce|cette|mon|ma|ces)\\b|^\\s*voici (?:mon|ma|le|la) (?:vrai|exact|propre)\\b"
+  },
+  {
+   "id": 10,
+   "name": "Si c'est toi, regarde",
+   "template": "Si {situation précise}, ces {durée} règlent ça.",
+   "example": "Si tes reels font des vues mais pas d'abonnés, les 40 prochaines secondes règlent ça.",
+   "on_screen": "DES VUES SANS ABONNÉS ?",
+   "best_for": "Cibler une situation vécue : les bons spectateurs restent, les autres partent vite (c'est voulu).",
+   "trap": "Une situation trop large (« si tu veux réussir »). Elle doit désigner quelqu'un de précis.",
+   "match": "^\\s*si (?:tu|vous|ton|ta|tes|j['’]|je|on|nous)\\b"
+  },
+  {
+   "id": 11,
+   "name": "Numéroté avec un favori",
+   "template": "{N} {trucs} qui {résultat}. Le n°{k}, personne ne l'utilise.",
+   "example": "Cinq retouches de légende qui doublent les enregistrements. La quatrième, personne ne la fait.",
+   "on_screen": "5 RETOUCHES. LA N°4.",
+   "best_for": "Les listes : le favori donne une raison de regarder jusqu'au bout.",
+   "trap": "Une liste dont le n°k n'est pas meilleur que les autres. Le favori doit tenir sa promesse.",
+   "match": "^\\s*(?:voici\\s+)?\\d+\\s+\\w+|\\b(?:le|la)\\s+(?:n°|numéro)\\s?\\d+\\b|\\b(?:trois|quatre|cinq|sept|dix)\\s+\\w+\\s+(?:qui|que|pour|à)\\b"
+  },
+  {
+   "id": 12,
+   "name": "L'objection",
+   "template": "« {Objection réellement entendue} » Très bien. Voici la version qui marche quand même.",
+   "example": "« Je ne veux pas montrer mon visage. » Très bien. Voici la version sans visage qui vend quand même.",
+   "on_screen": "« JE NE MONTRE PAS MON VISAGE »",
+   "best_for": "Les doutes courants : le spectateur voit son excuse écrite à l'écran.",
+   "trap": "Inventer une objection que personne ne dit. Prendre une vraie phrase de commentaire ou de DM.",
+   "match": "^\\s*[\\\"«“'][^\\\"»”']{5,120}[\\\"»”']?[,.]?\\s*(?:très bien|ok|d['’]accord|bon|voilà|voici)"
+  },
+  {
+   "id": 13,
+   "name": "Avant / après à l'écran",
+   "template": "{Montre l'ancien}. {Montre le nouveau}. {Une phrase sur le levier}.",
+   "example": "Ça, c'était mon profil en mars. Ça, c'est maintenant. J'ai changé le champ du nom, rien d'autre.",
+   "on_screen": "MARS  /  MAINTENANT",
+   "best_for": "Tout ce qui se voit : un avant/après d'écran vaut dix phrases.",
+   "trap": "Montrer un après sans le levier. Dire UNE chose qui a changé.",
+   "match": "\\bça,? c['’]était\\b[^.!?]*[.!?]\\s*ça,? c['’]est\\b|\\bavant\\b[^.!?]*\\baprès\\b|\\bj['’]ai (?:revu|regardé)\\b[^.!?]*\\bil y a\\b"
+  },
+  {
+   "id": 14,
+   "name": "L'interpellation",
+   "template": "{Groupe précis}, c'est celui que tu ignores.",
+   "example": "Photographes qui facturent moins de 2 000 €, voilà la page de tarifs que tu évites.",
+   "on_screen": "PHOTOGRAPHES < 2 000 €",
+   "best_for": "Un public étroit : peu de vues mais des abonnés qui restent.",
+   "trap": "Un groupe qui n'existe pas dans ton audience. Appelle quelqu'un que tu sais nommer.",
+   "match": "^\\s*(?:tous|toutes|tout|chaque)\\s+\\w+|^\\s*[a-zéèêàâîôûç][\\w' -]{2,30}\\b(?:eurs|euses|istes|ants|aires|iers)\\b\\s*[,:]|^\\s*(?:attention|écoute|écoutez)\\b|^\\s*pour (?:ceux|celles|tous)\\b"
+  },
+  {
+   "id": 15,
+   "name": "Le bilan de flops",
+   "template": "Mes {N} premiers {essais} n'ont rien donné. Voici ce qui a changé au {N+1}e.",
+   "example": "Mes 47 premiers reels ont fait 300 vues. Le 48e en a fait 400 000. Une seule chose était différente.",
+   "on_screen": "47 FLOPS, PUIS ÇA",
+   "best_for": "La persévérance et la preuve : tu es la preuve que le tâtonnement mène quelque part.",
+   "trap": "Des chiffres de flop inventés. Reprends ton vrai historique.",
+   "match": "\\bmes\\s+\\d+\\s+premi(?:er|ère)s?\\b|\\bles\\s+\\d+\\s+premi(?:er|ère)s?\\s+(?:reels?|vidéos?|posts?|clients?|mois)\\b"
+  },
+  {
+   "id": 16,
+   "name": "La question mot pour mot",
+   "template": "« {Question exactement comme posée} » On me la pose toutes les semaines.",
+   "example": "« Comment poster régulièrement sans le détester ? » On me la pose toutes les semaines.",
+   "on_screen": "POSÉE CHAQUE SEMAINE",
+   "best_for": "Les sujets issus des commentaires et des DM : le spectateur se reconnaît.",
+   "trap": "Une question reformulée proprement. Garder la formulation brute, fautes comprises.",
+   "match": "^\\s*[\\\"«“']?\\s*(?:comment|pourquoi|quand|où|qui|quel(?:le)?s?|combien|est-ce que|est-ce qu['’]|peut-on|faut-il|dois-je|est-ce)\\b[^?]{3,110}\\?"
+  },
+  {
+   "id": 17,
+   "name": "Face à face",
+   "template": "{A} contre {B}. J'ai testé les deux {durée}, et ce n'était même pas proche.",
+   "example": "Carrousels contre reels. J'ai testé les deux 90 jours, et ce n'était même pas proche.",
+   "on_screen": "CARROUSELS vs REELS",
+   "best_for": "Les comparatifs d'outils (ChatGPT contre Claude…) : un choix simple à trancher en commentaire.",
+   "trap": "Un vainqueur annoncé sans test. Le test (même court) doit être montré à l'écran.",
+   "match": "\\b(?:vs\\.?|versus|contre)\\b|\\bdiff[ée]rences? entre\\b|\\b(?:a|b) ou (?:b|a)\\b"
+  },
+  {
+   "id": 18,
+   "name": "Démo à froid",
+   "template": "{Commence en pleine action.} Regarde ce que ça fait.",
+   "example": "Regarde ce qui se passe quand je colle la légende d'un concurrent là-dedans.",
+   "on_screen": "REGARDE ÇA",
+   "best_for": "Les démos d'outils : la première image montre déjà l'action.",
+   "trap": "Commencer par une introduction avant la démo. La première seconde est la démo.",
+   "match": "^\\s*(?:regarde|regardez)\\b|^\\s*(?:laisse|laissez)[- ]moi (?:te |vous )?montrer\\b|^\\s*(?:je te montre|je vous montre|tu vas voir)\\b|^\\s*r[ée]p[èe]te apr[èe]s moi\\b"
+  },
+  {
+   "id": 19,
+   "name": "L'échéance",
+   "template": "{Truc} change le {date}. Fais {action} avant.",
+   "example": "Ta grille change dès que tu publies un reel. Corrige d'abord les couvertures.",
+   "on_screen": "AVANT DE REPUBLIER",
+   "best_for": "L'actualité (une mise à jour, une date limite) : urgence réelle, pas fabriquée.",
+   "trap": "Une fausse urgence. La date doit être vérifiée dans une source officielle.",
+   "match": "\\bavant (?:que|de|le|la|les|qu['’])\\b[^.!?]*\\b(?:change|changent|ferme|ferment|expire|finit|disparaît|supprim\\w*)\\b|\\bchange (?:le|dès|à partir)\\b|\\bd['’]ici (?:le|fin|demain)\\b|\\ben 20\\d\\d\\b"
+  },
+  {
+   "id": 20,
+   "name": "Permission",
+   "template": "Tu n'as pas besoin de {ce qu'on dit qu'il faut}.",
+   "example": "Tu n'as pas besoin d'une niche. Tu as besoin d'une personne que tu sais nommer.",
+   "on_screen": "PAS BESOIN D'UNE NICHE",
+   "best_for": "Libérer d'une croyance : très partagé, très sauvegardé.",
+   "trap": "Contredire un conseil que personne ne donne. Prendre un conseil réellement répandu.",
+   "match": "\\btu n['’]as pas besoin\\b|\\bvous n['’]avez pas besoin\\b|\\binutile de\\b|\\bpas besoin (?:de|d['’])\\b"
+  },
+  {
+   "id": 21,
+   "name": "Début en plein milieu",
+   "template": "{…et c'est là que {le retournement}.}",
+   "example": "…et c'est là que le client a demandé à être remboursé. Trois jours après avoir validé.",
+   "on_screen": "IL A DEMANDÉ UN REMBOURSEMENT",
+   "best_for": "Les récits : le cerveau cherche le début manquant.",
+   "trap": "Un récit sans retournement réel à la fin. Le suspens doit être payé.",
+   "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:et c['’]est (?:là|alors) que|et puis|et là)\\b|^\\s*(?:euh|hum)\\b"
+  },
+  {
+   "id": 22,
+   "name": "Retournement",
+   "template": "{Dicton connu, inversé.}",
+   "example": "Les gentils finissent premiers.",
+   "on_screen": "LES GENTILS FINISSENT PREMIERS",
+   "best_for": "Les opinions tranchées sur un proverbe : débat facile en commentaire.",
+   "trap": "Un retournement qui n'est pas défendable. Si tu ne peux pas le tenir 20 secondes, ne le dis pas.",
+   "match": "^\\s*(?:les|le|la)\\s+[a-zéèêàâîôûç' -]{2,34}\\b(?:finissent|gagnent|perdent|battent|sont|est)\\s+(?:premiers?|derniers?|morts?|faux|vrais?|meilleurs?|surcotés?|sous-cotés?)\\b"
+  },
+  {
+   "id": 23,
+   "name": "La statistique",
+   "template": "{N} % des {groupe} {fait surprenant}.",
+   "example": "33 % des diplômés ne lisent plus jamais un livre.",
+   "on_screen": "33 % NE LISENT PLUS",
+   "best_for": "Les chiffres issus d'une étude que tu as vraiment lue.",
+   "trap": "Un pourcentage sans source nommée. Nomme l'étude ou ne le dis pas.",
+   "match": "^\\s*\\d[\\d\\s,.]*\\s?%|\\b\\d[\\d\\s,.]*\\s?%\\s+(?:des?|d['’]|du)\\b|\\bune? (?:personne|français|utilisateur)\\w* sur (?:deux|trois|quatre|cinq|dix|\\d+)\\b"
+  },
+  {
+   "id": 24,
+   "name": "La révélation",
+   "template": "Voici le nouveau {truc}.",
+   "example": "Voici le nouveau mode vocal, et il règle ce que je détestais.",
+   "on_screen": "LE NOUVEAU",
+   "best_for": "Les sorties produit : l'actualité de la semaine.",
+   "trap": "Annoncer « nouveau » ce qui date de plusieurs semaines. Vérifier la date de sortie.",
+   "match": "^\\s*(?:alors,?\\s+)?(?:voici|voilà|c['’]est)\\s+(?:le|la|les|l['’])?\\s*(?:nouveau|nouvelle|nouveaux|nouvelles)\\b|^\\s*(?:ce|cette|ces) nouve\\w+\\b"
+  },
+  {
+   "id": 25,
+   "name": "Le résultat d'un autre",
+   "template": "Il y avait un {personne} qui a {résultat} en {temps}.",
+   "example": "Un créateur a gagné un million d'abonnés en un seul mois.",
+   "on_screen": "1 M D'ABONNÉS EN UN MOIS",
+   "best_for": "Les études de cas publiques et sourcées.",
+   "trap": "Une personne ou un résultat introuvable. La personne doit pouvoir être citée.",
+   "match": "\\bil y (?:avait|a) (?:un|une|ce)\\b|\\b(?:un|une) (?:mec|type|gars|fille|créateur|créatrice|étudiant|fondateur|ado|client|ami|amie|développeur)\\b[^.!?]{0,30}\\b(?:a|est|avait)\\b"
+  },
+  {
+   "id": 26,
+   "name": "Le superlatif",
+   "template": "Le/La {plus rapide / plus gros / seul} {truc}, c'est {la réponse}.",
+   "example": "Le moyen le plus rapide de prendre confiance : te fabriquer des preuves incontestables.",
+   "on_screen": "LE PLUS RAPIDE",
+   "best_for": "Les affirmations tranchées avec une preuve derrière.",
+   "trap": "Un superlatif non prouvé. Si tu ne peux pas le sourcer, ne l'affirme pas.",
+   "match": "^\\s*(?:le|la|les)\\s+(?:seul|seule|meilleur|meilleure|pire|moyen le plus|façon la plus|manière la plus|vrai|vraie)\\b|\\bla (?:seule|meilleure|pire) (?:façon|manière|chose)\\b|\\ble (?:seul|meilleur|pire)\\b|\\ble secret\\b"
+  }
+ ],
+ "classify_order": [
+  1,
+  23,
+  5,
+  4,
+  3,
+  15,
+  20,
+  7,
+  9,
+  26,
+  25,
+  24,
+  18,
+  17,
+  8,
+  6,
+  16,
+  12,
+  10,
+  2,
+  13,
+  19,
+  21,
+  22,
+  11,
+  14
+ ]
+}

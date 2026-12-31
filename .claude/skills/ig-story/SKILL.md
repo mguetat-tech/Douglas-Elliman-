@@ -1,97 +1,83 @@
 ---
 name: ig-story
 description: >-
-  Write the day's Instagram Stories - the frame-by-frame sequence, which
-  stickers to use where, and the one that moves people into the DMs. Use when
-  the user says "stories", "what do I post on my story", "story sequence",
-  "poll idea", "I have nothing to story about", or wants to sell something
-  without making a post about it.
+  Écrit les stories du jour : la suite d'écrans, le bon autocollant au bon
+  endroit et celui qui amène les gens en message privé. À utiliser quand
+  l'utilisateur dit « stories », « je mets quoi en story », « idée de
+  sondage », « j'ai rien à dire en story », ou qu'il veut vendre quelque chose
+  sans en faire une publication.
 ---
 
 # ig-story
 
-Stories are not a smaller feed. The feed is how strangers find you. Stories are
-how the people who already follow you decide whether you are a person worth
-buying from, and they are the only surface on Instagram where a tap turns into
-a conversation in one move.
+Une story n'est pas un petit fil. Le fil, c'est comment des inconnus te
+trouvent. Les stories, c'est comment ceux qui te suivent déjà décident si tu es
+quelqu'un à qui acheter. Le travail est différent : de la profondeur, pas de la
+portée.
 
-Nobody outside your followers sees these, so the job is completely different:
-depth, not reach.
+## La forme du jour
 
-## The daily shape
-
-Three to seven frames a day. Beyond about seven, the tap-forward rate climbs
-and the last frames play to nobody, which is exactly where people put the ask.
+Trois à sept écrans par jour. Au-delà, les derniers défilent dans le vide, et
+c'est justement là que la plupart des gens mettent leur demande.
 
 ```
-1       THE OPEN     something happening today, with a face or a hand in it.
-2-3     THE MIDDLE   the actual content: the process, the result, the mistake.
-4       THE ASK      one sticker. Poll, question box, quiz or link.
-5       THE CLOSE    the answer, the outcome, or tomorrow's setup.
+1       L'OUVERTURE   ce qui se passe aujourd'hui, avec un visage ou une main.
+2-3     LE MILIEU     le vrai contenu : le travail, le résultat, l'erreur.
+4       LA DEMANDE    un autocollant : sondage, question, quiz ou lien.
+5       LA FIN        la réponse, le résultat, ou ce qui arrive demain.
 ```
 
-Put the ask at frame 4, not frame 7. Completion drops with every tap and the
-ask should be seen by the people who are still there.
+La demande à l'écran 4, pas au 7.
 
-## The stickers, and what each is actually for
+## Les autocollants et leur vrai rôle
 
-| sticker | job | use when |
+| autocollant | rôle | quand |
 | --- | --- | --- |
-| **Poll** | the cheapest tap there is | you want volume of response, not information |
-| **Question box** | harvesting the exact words people use | you need content ideas or objections, verbatim |
-| **Quiz** | teaching by letting them be wrong | there is a common misconception in the niche |
-| **Slider** | vibe check | nothing important. Fun, low value |
-| **Link** | the only clickable surface besides the bio | there is somewhere real to go |
-| **Countdown** | a deadline people can subscribe to | a launch, a live, a close date |
-| **Add yours** | reach beyond your followers, occasionally | the prompt is one anyone in the niche can answer |
+| **Sondage** | le geste le moins cher | tu veux beaucoup de réponses |
+| **Question** | récolter les mots exacts des gens | tu cherches des idées ou des objections |
+| **Quiz** | apprendre en se trompant | il y a une idée reçue dans la niche |
+| **Curseur** | prendre la température | rien d'important |
+| **Lien** | la seule surface cliquable avec la bio | il y a un vrai endroit où aller |
+| **Compte à rebours** | une date à laquelle s'abonner | un lancement, un direct, une fin d'offre |
+| **À toi** | sortir parfois de tes abonnés | tout le monde dans la niche peut répondre |
 
-The question box is the most undervalued one in the list. Every answer is a
-caption, a Reel hook or a DM opener written in the audience's own words. Feed
-them to `/ig-reel` as formula #16.
+La boîte à questions est la plus sous-estimée : chaque réponse est une légende,
+une accroche ou un début de message écrit avec les mots du public. Passe-les à
+`/ig-reel` (formule n° 16).
 
-## Rules
+## Règles
 
-- **A face or a hand in the first frame.** Text on a coloured background gets
-  tapped through, and the first frame decides whether the rest get watched.
-- **One idea per frame.** Reading a paragraph on a story is not a thing anyone
-  does.
-- **Keep text inside the middle.** On 1080x1920, nothing above y=250 or below
-  y=1600. The profile row sits on top and the reply bar sits underneath.
-- **Talk to one person.** "You" singular. Stories are the closest thing to a
-  DM that is not one.
-- **Do not repost your own feed post to stories with no comment.** It is the
-  single most ignored frame on the platform. If you are pointing at a post, say
-  what happened in the comments and why it is worth going back for.
-- **Sell on stories, not in posts.** Three frames of context, one frame of
-  offer, one frame of proof. That sequence sells more than a feed post about
-  the same thing and costs you no reach.
+- **Un visage ou une main au premier écran.** Le premier écran décide du reste.
+- **Une idée par écran.**
+- **Texte au milieu** : rien au-dessus de y = 250 ni sous y = 1600.
+- **Parle à une seule personne.** « Tu », pas « vous tous ».
+- **Ne republie pas ta publication sans rien dire.** Raconte ce qui s'est passé
+  dans les commentaires et pourquoi ça vaut le détour.
+- **Vends en story** : trois écrans de contexte, un d'offre, un de preuve.
 
-## The DM funnel, done honestly
+## Des stories aux messages privés, proprement
 
-The sequence that works: a story that names a problem, a question box or a poll
-that lets people say "that's me", and then a reply to each person who answered.
-The conversation starts because they spoke first.
+Une story qui nomme un problème, une question ou un sondage qui laisse dire
+« c'est moi », puis une réponse à chaque personne. La conversation commence
+parce que l'autre a parlé en premier.
 
-Automated keyword DM replies are a real, supported feature for professional
-accounts, through Instagram's own tools and approved partners. Bulk DMing
-people who did not interact is not, and it is what gets accounts restricted.
-The rule is simple: **they act first, then you reply.**
+Les réponses automatiques à un mot-clé sont une fonction permise pour les
+comptes professionnels, par les outils d'Instagram ou un partenaire agréé.
+Écrire en masse à des gens qui n'ont rien demandé, non. **Ils agissent d'abord,
+tu réponds ensuite.**
 
-## Output
-
-The frames in order, each with what is on screen, what is said, and which
-sticker, plus what to do with the answers:
+## Rendu
 
 ```
-STORIES  ·  Tuesday  ·  5 frames
+STORIES · mardi · 5 écrans
 
-1  [selfie, walking]      "Third refund request this year. Same reason."
-2  [screen recording]     the clause, highlighted
-3  [talking]              "Approval is a feeling. Delivery is a date."
-4  [poll]                 "Have you been burned by a late approval?"  Yes / Not yet
-5  [text on photo]        "Reply and I will send you the clause."
+1  [selfie, en marchant]   « Troisième demande de remboursement cette année. »
+2  [capture d'écran]       la clause, surlignée
+3  [face caméra]           « Une validation, c'est un avis. Une livraison, c'est une date. »
+4  [sondage]               « Déjà fait avoir par une validation tardive ? » Oui / Pas encore
+5  [texte sur photo]       « Réponds et je t'envoie la clause. »
 
-After: everyone who votes Yes gets a reply. That is the whole funnel.
+Après : chaque « Oui » reçoit une réponse. C'est tout le système.
 ```
 
-Nothing is posted. The user posts it.
+Rien n'est publié. C'est l'utilisateur qui poste.

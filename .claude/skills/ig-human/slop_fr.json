@@ -1,0 +1,758 @@
+{
+ "version": "1.0-fr",
+ "lang": "fr",
+ "note": "Lexique français pour ig-human : mêmes mécanismes que slop.json (caractères invisibles, typographie, mots et expressions de modèle, tics de structure), vocabulaire réécrit pour le français parlé. À éditer : si un mot est le tien, supprime-le d'ici. Les structures sont signalées, jamais réécrites.",
+ "invisible": [
+  {
+   "cp": "U+200B",
+   "name": "ZERO WIDTH SPACE",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200C",
+   "name": "ZERO WIDTH NON-JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200D",
+   "name": "ZERO WIDTH JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+2060",
+   "name": "WORD JOINER",
+   "action": "delete"
+  },
+  {
+   "cp": "U+FEFF",
+   "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+   "action": "delete"
+  },
+  {
+   "cp": "U+00AD",
+   "name": "SOFT HYPHEN",
+   "action": "delete"
+  },
+  {
+   "cp": "U+180E",
+   "name": "MONGOLIAN VOWEL SEPARATOR",
+   "action": "delete"
+  },
+  {
+   "cp": "U+061C",
+   "name": "ARABIC LETTER MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200E",
+   "name": "LEFT-TO-RIGHT MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+200F",
+   "name": "RIGHT-TO-LEFT MARK",
+   "action": "delete"
+  },
+  {
+   "cp": "U+E0000-U+E007F",
+   "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+   "action": "delete"
+  },
+  {
+   "cp": "U+00A0",
+   "name": "NO-BREAK SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+202F",
+   "name": "NARROW NO-BREAK SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2009",
+   "name": "THIN SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2007",
+   "name": "FIGURE SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2003",
+   "name": "EM SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2002",
+   "name": "EN SPACE",
+   "action": "space"
+  },
+  {
+   "cp": "U+2063",
+   "name": "INVISIBLE SEPARATOR",
+   "action": "delete"
+  }
+ ],
+ "typographic": [
+  {
+   "from": "—",
+   "name": "EM DASH",
+   "to": ", "
+  },
+  {
+   "from": "–",
+   "name": "EN DASH",
+   "to": "-"
+  },
+  {
+   "from": "‘",
+   "name": "LEFT SINGLE QUOTE",
+   "to": "'"
+  },
+  {
+   "from": "’",
+   "name": "RIGHT SINGLE QUOTE",
+   "to": "'"
+  },
+  {
+   "from": "“",
+   "name": "LEFT DOUBLE QUOTE",
+   "to": "\""
+  },
+  {
+   "from": "”",
+   "name": "RIGHT DOUBLE QUOTE",
+   "to": "\""
+  },
+  {
+   "from": "…",
+   "name": "HORIZONTAL ELLIPSIS",
+   "to": "..."
+  },
+  {
+   "from": "′",
+   "name": "PRIME",
+   "to": "'"
+  },
+  {
+   "from": "·",
+   "name": "MIDDLE DOT",
+   "to": "-"
+  },
+  {
+   "from": "•",
+   "name": "BULLET",
+   "to": "-"
+  },
+  {
+   "from": "→",
+   "name": "RIGHTWARDS ARROW",
+   "to": "->"
+  }
+ ],
+ "words": [
+  {
+   "find": "explorons",
+   "replace": "regardons",
+   "family": "verbs"
+  },
+  {
+   "find": "décryptons",
+   "replace": "regardons",
+   "family": "verbs"
+  },
+  {
+   "find": "décupler",
+   "replace": "augmenter",
+   "family": "verbs"
+  },
+  {
+   "find": "propulser",
+   "replace": "pousser",
+   "family": "verbs"
+  },
+  {
+   "find": "révolutionner",
+   "replace": "changer",
+   "family": "verbs"
+  },
+  {
+   "find": "révolutionne",
+   "replace": "change",
+   "family": "verbs"
+  },
+  {
+   "find": "révolutionnaire",
+   "replace": "énorme",
+   "family": "adjectives"
+  },
+  {
+   "find": "révolutionnaires",
+   "replace": "énormes",
+   "family": "adjectives"
+  },
+  {
+   "find": "incontournable",
+   "replace": "à connaître",
+   "family": "adjectives"
+  },
+  {
+   "find": "incontournables",
+   "replace": "à connaître",
+   "family": "adjectives"
+  },
+  {
+   "find": "robuste",
+   "replace": "solide",
+   "family": "adjectives"
+  },
+  {
+   "find": "robustes",
+   "replace": "solides",
+   "family": "adjectives"
+  },
+  {
+   "find": "holistique",
+   "replace": "large",
+   "family": "adjectives"
+  },
+  {
+   "find": "foisonnant",
+   "replace": "riche",
+   "family": "adjectives"
+  },
+  {
+   "find": "crucial",
+   "replace": "important",
+   "family": "adjectives"
+  },
+  {
+   "find": "cruciale",
+   "replace": "importante",
+   "family": "adjectives"
+  },
+  {
+   "find": "cruciaux",
+   "replace": "importants",
+   "family": "adjectives"
+  },
+  {
+   "find": "primordial",
+   "replace": "important",
+   "family": "adjectives"
+  },
+  {
+   "find": "primordiale",
+   "replace": "importante",
+   "family": "adjectives"
+  },
+  {
+   "find": "méandres",
+   "replace": "détours",
+   "family": "nouns"
+  },
+  {
+   "find": "fondamentalement",
+   "replace": "",
+   "family": "connectives"
+  },
+  {
+   "find": "véritablement",
+   "replace": "vraiment",
+   "family": "connectives"
+  },
+  {
+   "find": "indubitablement",
+   "replace": "",
+   "family": "connectives"
+  },
+  {
+   "find": "assurément",
+   "replace": "",
+   "family": "connectives"
+  },
+  {
+   "find": "néanmoins",
+   "replace": "mais",
+   "family": "connectives"
+  },
+  {
+   "find": "toutefois",
+   "replace": "mais",
+   "family": "connectives"
+  }
+ ],
+ "phrases": [
+  {
+   "find": "dans un monde en constante évolution",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "dans un monde en perpétuel mouvement",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "dans le monde d'aujourd'hui",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "à l'ère du numérique",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "à l'ère de l'ia",
+   "replace": "avec l'IA",
+   "family": "openers"
+  },
+  {
+   "find": "dans le paysage actuel",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "dans un paysage en constante évolution",
+   "replace": "aujourd'hui",
+   "family": "openers"
+  },
+  {
+   "find": "il est important de noter que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "il est important de souligner que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "il convient de noter que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "il convient de souligner que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "force est de constater que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "et si je te disais que",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "sans plus attendre",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "à bien des égards",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "dans cet article",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "plongeons-nous dans",
+   "replace": "regardons",
+   "family": "verbs"
+  },
+  {
+   "find": "plongeons dans",
+   "replace": "regardons",
+   "family": "verbs"
+  },
+  {
+   "find": "plonger dans",
+   "replace": "regarder",
+   "family": "verbs"
+  },
+  {
+   "find": "plongez dans",
+   "replace": "regardez",
+   "family": "verbs"
+  },
+  {
+   "find": "levons le voile sur",
+   "replace": "regardons",
+   "family": "verbs"
+  },
+  {
+   "find": "tirer parti de",
+   "replace": "utiliser",
+   "family": "verbs"
+  },
+  {
+   "find": "tirer profit de",
+   "replace": "utiliser",
+   "family": "verbs"
+  },
+  {
+   "find": "exploiter la puissance de",
+   "replace": "utiliser",
+   "family": "verbs"
+  },
+  {
+   "find": "libérer le potentiel de",
+   "replace": "utiliser",
+   "family": "verbs"
+  },
+  {
+   "find": "libérez le potentiel de",
+   "replace": "utilisez",
+   "family": "verbs"
+  },
+  {
+   "find": "débloquer le potentiel de",
+   "replace": "utiliser",
+   "family": "verbs"
+  },
+  {
+   "find": "naviguer dans les méandres de",
+   "replace": "se repérer dans",
+   "family": "verbs"
+  },
+  {
+   "find": "il est essentiel de",
+   "replace": "il faut",
+   "family": "verbs"
+  },
+  {
+   "find": "il est crucial de",
+   "replace": "il faut",
+   "family": "verbs"
+  },
+  {
+   "find": "il est indispensable de",
+   "replace": "il faut",
+   "family": "verbs"
+  },
+  {
+   "find": "un véritable game-changer",
+   "replace": "un vrai changement",
+   "family": "nouns"
+  },
+  {
+   "find": "un game-changer",
+   "replace": "un vrai changement",
+   "family": "nouns"
+  },
+  {
+   "find": "game-changer",
+   "replace": "changement",
+   "family": "nouns"
+  },
+  {
+   "find": "un témoignage de",
+   "replace": "une preuve de",
+   "family": "nouns"
+  },
+  {
+   "find": "une pléthore de",
+   "replace": "beaucoup de",
+   "family": "nouns"
+  },
+  {
+   "find": "une myriade de",
+   "replace": "beaucoup de",
+   "family": "nouns"
+  },
+  {
+   "find": "une multitude de",
+   "replace": "beaucoup de",
+   "family": "nouns"
+  },
+  {
+   "find": "au cœur de",
+   "replace": "dans",
+   "family": "nouns"
+  },
+  {
+   "find": "au coeur de",
+   "replace": "dans",
+   "family": "nouns"
+  },
+  {
+   "find": "par ailleurs",
+   "replace": "aussi",
+   "family": "connectives"
+  },
+  {
+   "find": "de surcroît",
+   "replace": "en plus",
+   "family": "connectives"
+  },
+  {
+   "find": "en outre",
+   "replace": "en plus",
+   "family": "connectives"
+  },
+  {
+   "find": "qui plus est",
+   "replace": "en plus",
+   "family": "connectives"
+  },
+  {
+   "find": "voyons ensemble",
+   "replace": "voyons",
+   "family": "connectives"
+  },
+  {
+   "find": "en fin de compte",
+   "replace": "au final",
+   "family": "closers"
+  },
+  {
+   "find": "en conclusion",
+   "replace": "",
+   "family": "closers"
+  },
+  {
+   "find": "en résumé",
+   "replace": "",
+   "family": "closers"
+  },
+  {
+   "find": "en somme",
+   "replace": "",
+   "family": "closers"
+  },
+  {
+   "find": "pour conclure",
+   "replace": "",
+   "family": "closers"
+  },
+  {
+   "find": "pour résumer",
+   "replace": "",
+   "family": "closers"
+  },
+  {
+   "find": "arrête de scroller",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "arrête de scroll",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "ne scrolle pas",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "reste jusqu'à la fin",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "regarde jusqu'à la fin",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "dans cette vidéo",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "dans ce reel",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "abonne-toi pour plus",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "abonne-toi pour ne rien rater",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "n'oublie pas de t'abonner",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "like et abonne-toi",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "tag quelqu'un qui",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "identifie quelqu'un qui",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "ça va changer ta vie",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "tu ne vas pas en croire tes yeux",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "préparez-vous",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "prépare-toi",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "accrochez-vous",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "accroche-toi",
+   "replace": "",
+   "family": "openers"
+  },
+  {
+   "find": "l'algorithme adore",
+   "replace": "Instagram pousse",
+   "family": "openers"
+  },
+  {
+   "find": "c'est un secret bien gardé",
+   "replace": "",
+   "family": "openers"
+  }
+ ],
+ "structures": [
+  {
+   "id": "not-just",
+   "regex": "(?i)\\bce n['’]est pas (?:juste|seulement|uniquement|simplement) [^.!?\\n]{2,60}[,.] c['’]est\\b",
+   "name": "« Ce n'est pas juste X, c'est Y »",
+   "fix": "Dis la seule chose que tu penses. Supprime la moitié de mise en place."
+  },
+  {
+   "id": "not-only",
+   "regex": "(?i)\\bnon seulement\\b[^.!?\\n]{2,80}\\bmais (?:aussi|également|encore)\\b|\\bpas seulement\\b[^.!?\\n]{2,80}\\bmais (?:aussi|également)\\b",
+   "name": "« Non seulement X mais aussi Y »",
+   "fix": "Coupe en deux phrases, ou garde la moitié la plus forte."
+  },
+  {
+   "id": "isnt-about",
+   "regex": "(?i)\\bil ne s['’]agit pas (?:de|d['’])[^.!?\\n]{2,60}[.,!]\\s*(?:il s['’]agit|c['’]est)\\b",
+   "name": "« Il ne s'agit pas de X. Il s'agit de Y. »",
+   "fix": "Dis directement Y."
+  },
+  {
+   "id": "the-result",
+   "regex": "(?im)^\\s*(?:le résultat|le meilleur|le plus fou|le piège|la suite)\\s*\\?\\s*$",
+   "name": "Question rhétorique d'un seul mot",
+   "fix": "Réponds directement. La fausse question est un tic de modèle."
+  },
+  {
+   "id": "heres-what",
+   "regex": "(?i)\\bvoici ce que j['’]ai (?:appris|compris|découvert)\\b",
+   "name": "« Voici ce que j'ai appris »",
+   "fix": "Donne la chose apprise, sans l'annoncer."
+  },
+  {
+   "id": "what-if-i-told-you",
+   "regex": "(?i)\\bet si je (?:te|vous) disais que\\b|\\bimagine(?:z)? un monde où\\b",
+   "name": "« Et si je te disais que… » / « Imagine un monde où… »",
+   "fix": "Dis le fait. Pas de mise en scène."
+  },
+  {
+   "id": "hesite-pas",
+   "regex": "(?i)\\bn['’]hésite(?:z)? pas à\\b",
+   "name": "« N'hésite pas à… »",
+   "fix": "Donne l'ordre directement : « Teste-le » plutôt que « n'hésite pas à le tester »."
+  },
+  {
+   "id": "triad",
+   "regex": "(?i)\\b\\w+, \\w+ et \\w+\\.",
+   "name": "Triade « X, Y et Z. »",
+   "fix": "Garde les deux éléments qui comptent, ou un seul chiffre précis."
+  },
+  {
+   "id": "rocket",
+   "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
+   "name": "Emoji fusée / feu / ampoule / étincelles / cible",
+   "fix": "Un emoji au maximum, et pas un de ces cinq-là."
+  },
+  {
+   "id": "hashtag-wall",
+   "regex": "(?:#\\w+[ \\t]*){5,}",
+   "name": "Mur de mots-dièse (5+)",
+   "fix": "3 à 5 mots-dièse, en fin de description."
+  },
+  {
+   "id": "as-an-ai",
+   "regex": "(?i)\\ben tant qu['’](?:ia|intelligence artificielle|modèle de langage)\\b|\\bje suis (?:une? )?(?:ia|intelligence artificielle|modèle de langage)\\b",
+   "name": "Auto-référence de modèle",
+   "fix": "Supprime la phrase."
+  },
+  {
+   "id": "in-summary",
+   "regex": "(?i)^\\s*(?:en résumé|en conclusion|pour résumer|pour conclure|en somme)\\b",
+   "name": "Début de conclusion de dissertation",
+   "fix": "Termine sur le dernier fait ou l'appel à l'action, pas sur un résumé."
+  },
+  {
+   "id": "engagement-bait",
+   "regex": "(?i)\\b(?:d['’]accord \\?|vous en pensez quoi \\?|tu en penses quoi \\?|qui d['’]autre|j['’]ai tort \\?)\\s*$",
+   "name": "Question de piège à engagement",
+   "fix": "Pose la question précise que ce reel mérite, ou le mot-clé du guide."
+  },
+  {
+   "id": "stop-scroll",
+   "regex": "(?im)^\\s*(?:arr[êe]te(?:z)? (?:de )?scroll(?:er)?|ne scroll(?:e|ez) pas|attends,? ne scroll(?:e|ez) pas)\\b",
+   "name": "Ouverture « arrête de scroller »",
+   "fix": "L'arrêt du scroll doit être l'affirmation elle-même."
+  },
+  {
+   "id": "in-this-video",
+   "regex": "(?i)\\b(?:dans (?:cette|cet|ce) (?:vidéo|reel|post|publication)|aujourd['’]hui,? je vais (?:te|vous) (?:montrer|expliquer)|je vais (?:te|vous) (?:montrer|apprendre) comment)\\b",
+   "name": "Préambule vidéo",
+   "fix": "Supprime-le et commence par ce qui est promis."
+  },
+  {
+   "id": "emoji-bullets",
+   "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
+   "name": "Liste à puces d'emoji",
+   "fix": "Un tiret ou un saut de ligne. Les puces emoji font gabarit."
+  },
+  {
+   "id": "caps-shout",
+   "regex": "\\b[A-ZÀ-Þ]{3,}\\b(?:\\s+\\b[A-ZÀ-Þ]{3,}\\b){2,}",
+   "name": "Trois mots criés d'affilée ou plus",
+   "fix": "Les majuscules servent à insister, pas à surligner. Un mot, au plus."
+  },
+  {
+   "id": "follow-bait",
+   "regex": "(?i)\\b(?:abonne-toi pour plus|tag quelqu['’]un qui|identifie quelqu['’]un qui|double[- ]tap si|partage si|commente si)\\b",
+   "name": "Appel générique à s'abonner ou taguer",
+   "fix": "Demande l'action que ce contenu mérite, une seule."
+  }
+ ]
+}

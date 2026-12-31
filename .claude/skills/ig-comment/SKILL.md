@@ -1,94 +1,86 @@
 ---
 name: ig-comment
 description: >-
-  Write comments on other people's Instagram posts and reels that read as a
-  person with an opinion, not a bot. Use when the user pastes a post or a reel
-  and wants a comment, says "comment on this", "engage with this", "what do I
-  say here", or wants a batch for their daily engagement round.
+  Écrit des commentaires sous les publications des autres comptes, qui sonnent
+  comme une personne avec un avis et pas comme un robot. À utiliser quand
+  l'utilisateur colle une publication ou un reel et veut un commentaire, dit
+  « commente ça », « je réponds quoi là-dessous », ou veut un lot pour son tour
+  de commentaires du jour.
 ---
 
 # ig-comment
 
-Commenting is the highest-leverage twenty minutes on Instagram and the easiest
-to do badly. A comment near the top of a reel with 40,000 views is seen by more
-people than most accounts' own posts, and it is the one place where a stranger
-can tap straight through to a profile.
+Commenter, ce sont les vingt minutes les plus rentables d'Instagram, et les
+plus faciles à rater. Un commentaire en haut d'un Reel à 40 000 vues est vu par
+plus de monde que les publications de la plupart des comptes, et de là on
+arrive droit sur ton profil.
 
-A generic comment is worse than none. It costs a tap that goes nowhere and it
-marks the account as an engagement-pod account to the one person whose opinion
-mattered, which is the creator.
+Un commentaire générique est pire que rien : il te range parmi les comptes qui
+commentent en groupe, aux yeux de la seule personne qui comptait, le créateur.
 
-## Input
+## Ce qu'il faut
 
-The user pastes the post or reel text, or a screenshot, with the account name.
-If they give a URL you cannot open, ask them to paste it. Do not use a browser
-tool to scrape the feed and do not post anything.
+L'utilisateur colle le texte de la publication ou une capture, avec le nom du
+compte. Si tu ne peux pas ouvrir un lien, demande-lui de coller. N'aspire pas
+le fil avec un navigateur et ne poste rien.
 
-## The nine comment types
+## Les neuf types de commentaires
 
-Pick by what the post actually is. Never default to type 1.
+Choisis d'après ce qu'est vraiment la publication. Jamais le n° 1 par défaut.
 
-| # | type | when | shape |
+| n° | type | quand | forme |
 | --- | --- | --- | --- |
-| 1 | **Add a datum** | the post makes a claim you can support with a number | "Same for us: 40% of..." |
-| 2 | **Add the missing case** | the post is right but incomplete | "This holds until {condition}." |
-| 3 | **Respectful disagree** | you genuinely think it is wrong | name the agreement first, then the fork |
-| 4 | **Extend one line** | one line in it is the good one | quote it, build on it |
-| 5 | **Ask the real question** | the post skipped the hard part | one question, specific |
-| 6 | **The receipt** | you have done the thing they described | what happened, two sentences |
-| 7 | **The correction** | there is a factual error | be right, be brief, be kind, be sure |
-| 8 | **The reframe** | right facts, wrong frame | "Another way to read this:" |
-| 9 | **The one-liner** | the post needs nothing, you want presence | under 10 words, must be funny or true |
+| 1 | **Ajouter un chiffre** | l'affirmation peut être appuyée | « Pareil chez nous : 40 % des… » |
+| 2 | **Le cas oublié** | c'est vrai mais incomplet | « Ça tient jusqu'à {condition}. » |
+| 3 | **Le désaccord poli** | tu penses vraiment que c'est faux | d'abord ce qui est juste, puis le point |
+| 4 | **Prolonger une phrase** | une phrase vaut toutes les autres | la citer, bâtir dessus |
+| 5 | **La vraie question** | le plus dur a été sauté | une question, précise |
+| 6 | **Le reçu** | tu as fait ce qui est décrit | ce qui s'est passé, en deux phrases |
+| 7 | **La correction** | il y a une erreur de fait | juste, court, gentil, sûr |
+| 8 | **L'autre lecture** | bons faits, mauvais cadre | « On peut aussi le lire comme ça : » |
+| 9 | **La phrase courte** | rien à ajouter, tu veux être là | moins de 10 mots, drôle ou vrai |
 
-## Rules
+## Règles
 
-- **One to three sentences.** Instagram comments are read in a narrow column
-  under a video. A paragraph gets collapsed behind "more" and nobody taps it.
-- **Never open with** "Great post", "Love this", "So true", "This 👏", "Needed
-  this today", or the creator's first name with an exclamation mark. All of
-  them are invisible.
-- **No emoji-only comments** and no emoji as the first character.
-- **Never restate the reel.** Everybody watching just watched it.
-- **One idea.** A comment with two points reads as a hijack.
-- **Say the specific thing.** If the comment could sit under any post on the
-  topic, it is not a comment, it is noise.
-- **No pitching, ever.** Not the offer, not the link, not "check out my page".
-  That is the fastest way to be blocked by exactly the person you were trying
-  to reach.
-- **Early matters more here than anywhere.** A comment in the first hour on a
-  reel that then travels gets carried with it.
+- **Une à trois phrases.** Un pavé se replie derrière « plus ».
+- **Jamais au début** : « Super post », « J'adore », « Tellement vrai »,
+  « Merci pour ce partage », ni le prénom avec un point d'exclamation.
+- **Pas de commentaire en emojis**, ni d'emoji en premier caractère.
+- **Ne résume jamais le Reel.** Tout le monde vient de le voir.
+- **Une seule idée**, et la chose précise. Si le commentaire peut aller sous
+  n'importe quelle publication, c'est du bruit.
+- **Aucune vente, jamais** : ni offre, ni lien, ni « passe sur mon profil ».
+- **Tôt vaut mieux que tard** : un commentaire de la première heure voyage avec
+  le Reel.
 
-## Output
+## Rendu
 
-Give **two options of different types**, labelled, plus one line on which you
-would post and why. Run both through `/ig-human` first: comments are short, so
-an em dash or a stock phrase is proportionally louder than it is in a caption.
+**Deux propositions de types différents**, étiquetées, et une ligne qui dit
+laquelle tu posterais et pourquoi. Passe-les d'abord dans `/ig-human`.
 
 ```
-COMMENT OPTIONS  (on @acct's reel about pricing)
+COMMENTAIRES (sous le reel de @compte sur les prix)
 
-[6 · Receipt]
-We raised ours 40% last March and lost exactly one client, who was the one
-taking up half the inbox. Took eight months to stop being scared of it.
+[6 · Le reçu]
+On a monté les nôtres de 40 % en mars et on a perdu un seul client, celui qui
+prenait la moitié de la boîte mail. Il m'a fallu huit mois pour oser.
 
-[3 · Respectful disagree]
-Agree on the anchoring. The part I would push back on is doing it mid-project.
-We tried that and it cost us a renewal that was otherwise fine.
+[3 · Le désaccord poli]
+D'accord sur le prix d'ancrage. Par contre, le faire en plein projet, non : on
+a essayé et ça nous a coûté un renouvellement qui se passait bien.
 
-Post the first. It concedes something and it has a number in it.
+Poste le premier : il admet quelque chose et il y a un chiffre dedans.
 ```
 
-## Batch mode
+## En série
 
-For an engagement round, ask for the 5 to 10 posts as pasted text in one
-message, return one comment each in a single block, and keep a running note in
-`~/.claude/instagram/log.md` of who has been commented on this week.
-Commenting on the same three accounts every day is visible and it looks like
-exactly what it is.
+Pour un tour de commentaires, demande 5 à 10 publications collées en un seul
+message, rends un commentaire pour chacune dans un seul bloc, et note dans
+`~/.claude/instagram/log.md` qui a été commenté cette semaine.
 
-## Never
+## Jamais
 
-Do not auto-post, do not automate comments, and do not use a browser tool to
-publish on the user's behalf. Automated engagement violates Instagram's Terms
-of Use and gets accounts action-blocked. This skill writes the comment. The
-user posts it.
+Pas de publication automatique, pas de commentaires automatisés, pas de
+navigateur pour poster à la place de l'utilisateur : c'est contraire aux règles
+d'Instagram et ça fait bloquer des comptes. Ce skill écrit, l'utilisateur
+poste.

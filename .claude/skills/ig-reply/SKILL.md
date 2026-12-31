@@ -1,95 +1,84 @@
 ---
 name: ig-reply
 description: >-
-  Handle the comments under the user's own reels and posts - draft replies to
-  the ones worth answering, sorted by which ones are. Use when the user pastes
-  their comments, says "reply to these", "handle my comments", "someone said X
-  on my reel", or is dealing with a critic, a hater or a lead in the comments.
+  Traite les commentaires sous les publications de l'utilisateur : il les trie,
+  puis rédige les réponses qui en valent la peine. À utiliser quand il colle
+  ses commentaires, dit « réponds à ça », « gère mes commentaires », « quelqu'un
+  a dit X sous mon reel », ou qu'il a affaire à une critique, un haineux ou un
+  futur client.
 ---
 
 # ig-reply
 
-The comment thread under your own post is where reach is decided. Every reply
-is another interaction on the post, replies arriving in the first hour do most
-of the work, and on Instagram a reply can also be a Reel, which is the single
-most underused move on the platform.
+C'est sous ta publication que la portée se joue : chaque réponse est une
+interaction de plus, celles de la première heure font l'essentiel, et une
+réponse peut même devenir un Reel. Mais tous les commentaires ne se valent pas :
+ce skill trie avant d'écrire.
 
-But the value is not equal across comments, so this skill sorts before it
-writes.
+## Ce qu'il faut
 
-## Input
+L'utilisateur colle les commentaires, avec les pseudos si possible. Des captures
+conviennent. N'aspire pas le fil avec un navigateur.
 
-The user pastes the comments, ideally with handles. Screenshots are fine. Do
-not scrape the thread with a browser tool.
+## Trier d'abord
 
-## Triage first
+Range chaque commentaire dans une des six familles et annonce les nombres :
 
-Sort every comment into one of six buckets and say the counts out loud:
-
-| bucket | what it is | what it gets |
+| famille | c'est quoi | ce que ça reçoit |
 | --- | --- | --- |
-| **KEYWORD** | the word you asked them to comment | the promised thing, sent by hand or by your approved tool |
-| **LEAD** | someone describing the problem you solve | a real answer in public, then a door |
-| **SUBSTANCE** | adds data, disagrees, extends | the longest reply on the thread |
-| **QUESTION** | a question a lot of people have | this one becomes a Reel, not just a reply |
-| **SUPPORT** | "🔥", "great post", a tag | a like, and 3 to 8 words at most |
-| **NOISE** | pitch, spam, bad faith, bait | nothing, or one line and out |
+| **MOT-CLÉ** | le mot que tu as demandé | la chose promise |
+| **CLIENT** | quelqu'un qui décrit le problème que tu règles | une vraie réponse en public, puis une porte |
+| **FOND** | il ajoute, conteste, prolonge | la réponse la plus longue du fil |
+| **QUESTION** | une question que beaucoup se posent | un Reel, pas seulement une réponse |
+| **SOUTIEN** | « 🔥 », « top », un ami tagué | un j'aime et 3 à 8 mots |
+| **BRUIT** | pub, spam, mauvaise foi | rien, ou une ligne et c'est tout |
 
-Write in that order and stop when the value stops.
+Écris dans cet ordre et arrête-toi quand la valeur s'arrête.
 
-## The move most people miss
+## Le geste que presque personne ne fait
 
-If a question in the comments is one that thirty other people also have,
-**reply to it with a Reel**. Instagram will attach the comment to the new video
-as a sticker, the person who asked gets notified, and a question with real
-demand behind it becomes a post with the hook already written for you. Flag
-every QUESTION that qualifies and hand it to `/ig-reel` as formula #16.
+Si trente autres personnes ont la même question, **réponds avec un Reel**.
+Instagram colle le commentaire sur la vidéo, la personne est prévenue, et une
+question avec une vraie demande derrière devient une publication dont
+l'accroche est déjà écrite. Signale chaque QUESTION qui s'y prête et passe-la à
+`/ig-reel` (formule n° 16).
 
-## How to reply
+## Comment répondre
 
-- **Answer the actual question.** If someone asks how, tell them how, in the
-  reply. Do not send them to the DMs to hear an answer they could have had.
-- **Use their name once**, at the start, without an exclamation mark.
-- **Match their length.** A four-word comment does not get a four-line reply.
-- **To a critic:** concede the true part first, in their words, then hold the
-  line. Never delete, never get defensive, never reply twice on the same
-  thread.
-- **To a hater:** nothing. A reply is reach, and reach is what they came for.
-  Hide the comment if it is abusive. Instagram's comment controls exist and
-  using them is not losing.
-- **To a lead:** answer fully in public. The door is one sentence at the end
-  and it is an offer of help, not a pitch. The public answer is what makes the
-  next person DM you.
+- **Réponds à la vraie question.** S'il demande comment, dis comment, ici.
+- **Son prénom une fois**, au début, sans point d'exclamation.
+- **À sa longueur.** Quatre mots n'appellent pas quatre lignes.
+- **À une critique** : reconnais d'abord ce qui est vrai, avec ses mots, puis
+  tiens ta position. Ne supprime pas, ne te justifie pas, une seule réponse.
+- **À un haineux** : rien. Une réponse lui donne de la portée. Masque si c'est
+  insultant.
+- **À un futur client** : réponds complètement en public. La porte tient en une
+  phrase, à la fin, et c'est une aide, pas une vente.
 
-## Keyword comments
+## Les commentaires à mot-clé
 
-If the post used a keyword ask, those comments are the whole point of the post.
-Every one of them is a person who raised their hand. Reply to each, then send
-what was promised. If the user has automation set up through Instagram's own
-tools or an approved partner, say so and let it run; if not, the replies are
-manual and that is fine at this volume. Never bulk-DM people who did not
-comment.
+Chacun est une personne qui a levé la main. Réponds à chacun, puis envoie ce qui
+était promis. Si l'utilisateur a une automatisation permise par Instagram,
+laisse-la faire ; sinon, à la main. N'écris jamais en masse à des gens qui
+n'ont pas commenté.
 
-## Output
-
-One block, grouped by bucket, each reply copy-ready and already humanized:
+## Rendu
 
 ```
-REPLIES  ·  84 comments  ·  41 KEYWORD, 2 LEAD, 3 SUBSTANCE, 2 QUESTION, 34 SUPPORT, 2 NOISE
+RÉPONSES · 84 commentaires · 41 MOT-CLÉ, 2 CLIENT, 3 FOND, 2 QUESTION, 34 SOUTIEN, 2 BRUIT
 
-KEYWORD  (41)  send the clause. One line each, same warmth, not copy-paste.
+MOT-CLÉ (41)  envoie la clause. Une ligne chacun, sans copier-coller.
 
-LEAD
-@handle - "we had this exact thing happen in June"
-> The bit that fixed it for us was moving the payment trigger off approval
-> entirely. Happy to send the wording if it is useful.
+CLIENT
+@pseudo : « il nous est arrivé exactement ça en juin »
+> Ce qui a réglé le problème chez nous : on ne déclenche plus le paiement à la
+> validation. Je t'envoie la formulation si ça peut t'aider.
 
-QUESTION -> REEL
-@handle - "what do you do if they refuse to sign it?"
-  34 likes on this comment. That is a Reel, not a reply. Formula #16.
+QUESTION → REEL
+@pseudo : « et s'ils refusent de signer ? »
+  34 j'aime sur ce commentaire. C'est un Reel. Formule n° 16.
 
-NOISE  (2)  skipped. Replying gives them reach.
+BRUIT (2)  ignorés.
 ```
 
-Then the gate: nothing is posted until the user says yes. They paste the
-replies.
+Rien n'est posté tant que l'utilisateur n'a pas dit oui. C'est lui qui colle.

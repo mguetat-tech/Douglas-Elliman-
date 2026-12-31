@@ -170,8 +170,8 @@ n'ai pas : les skills ne les inventeront pas, ils laisseront un repère.
 
 ## My positions
 
-Les deux premières viennent de tes propres mots ; les suivantes sont des
-propositions à valider, corriger ou remplacer : c'est d'ici que viennent les meilleures accroches.
+Les deux premières viennent de tes propres mots, la 5 est validée ; les 3 et 4
+sont des propositions à valider, corriger ou remplacer : c'est d'ici que viennent les meilleures accroches.
 
 1. « The luxury market requires discretion, attentive listening and genuine
    care. » (dit face caméra dans la vidéo de présentation)
@@ -182,7 +182,10 @@ propositions à valider, corriger ou remplacer : c'est d'ici que viennent les me
    baisse trois fois. `[à valider]`
 4. On n'achète pas des mètres carrés à Megève, on achète une vue, une
    exposition et un accès aux pistes. `[à valider]`
-5. `[à compléter : une conviction liée au golf ou au lifestyle]`
+5. Megève se vit toute l'année. Celui qui n'achète que pour le ski passe à côté
+   de la moitié du lieu : le golf, le village, l'été. (validé par Mathias le
+   31 déc. 2026) À dire face caméra : « If you only buy Megève for the snow,
+   you're missing half of it. »
 
 ## Off limits
 
@@ -204,6 +207,8 @@ propositions à valider, corriger ou remplacer : c'est d'ici que viennent les me
 - 25 ans d'expérience dans l'immobilier.
 - Dirige l'implantation de Douglas Elliman à Megève (arrivée de la marque dans
   les Alpes).
+- 22 M€ de nouveaux mandats en une semaine, 4 biens (publication du 22 déc. 2026).
+- Première vente du bureau de Megève, dernier prix demandé 2 750 000 € (publication du 20 déc. 2026).
 - `[à compléter : nombre de ventes, volume vendu]`
 - `[à compléter : une histoire client que je peux raconter sans nom]`
 
@@ -213,5 +218,5 @@ propositions à valider, corriger ou remplacer : c'est d'ici que viennent les me
 - **What the keyword sends them:** la présentation confidentielle du bien.
 - **Other CTA:** me contacter en message privé ou par téléphone, avec mon
   e-mail et mon portable Douglas Elliman sur chaque post.
-- **Where my link goes:** `[à compléter]`
+- **Where my link goes:** http://www.elliman.fr (page d'accueil, lu sur le profil le 31 déc. 2026)
 - **Brand:** Douglas Elliman est toujours cité.

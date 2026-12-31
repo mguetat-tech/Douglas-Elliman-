@@ -1,37 +1,29 @@
 #!/usr/bin/env python3
 """
-hookscore.py - score the first line of a Reel on the five things strong hooks
-have in common, and rank a batch of them against each other.
+hookscore.py - note la première phrase d'un reel sur les cinq choses que les
+accroches fortes ont en commun, et classe tes accroches entre elles.
 
-What this is:  five local heuristics, computed on your machine from the text
-alone. They measure properties that hooks which hold attention tend to share -
-a length you can say in under three seconds, a concrete marker, something at stake,
-the payload at the front rather than the back, and a viewer to aim it at.
+Ce que c'est : cinq contrôles faits sur ta machine, à partir du texte seul. Ils
+mesurent une longueur qui se dit en moins de trois secondes, un repère concret,
+un enjeu, le mot fort au début plutôt qu'à la fin, et quelqu'un à qui ça parle.
 
-What this is NOT:  a view predictor. It was tested against 74 real short-form
-hooks, transcribed from the first three seconds of the top eight and bottom
-eight performers on five channels. Separating a real hook from a deliberately
-bad one it does well: AUC 0.83, and 9 of 10 written-to-be-bad hooks scored
-below the real median. Separating a good creator's hits from that same
-creator's misses it barely does at all: AUC 0.56, where 0.50 is a coin flip.
+Ce que ce n'est PAS : une prédiction de vues. L'auteur d'origine l'a essayé sur
+74 vraies accroches : l'outil sépare bien une vraie accroche d'une mauvaise, et
+presque pas une bonne d'une très bonne. Sers-t'en pour attraper les bonjours,
+les introductions et les phrases où rien n'est concret. Le reste dépend de ton
+visage, de ton montage et de ton son : ta courbe de rétention passe avant.
 
-So use it for what it measured well. It catches greetings, preambles, hooks
-with nothing concrete in them and hooks that take five seconds to say. It will
-not tell you which of two decent hooks will travel, and nothing that reads text
-can, because that is decided by your face, your edit, your audio and who
-Instagram shows it to. Trust the retention graph over this script.
-
-Each check returns 0 to 100. Higher is better.
+Chaque contrôle donne une note de 0 à 100. Plus haut = mieux.
 
 Usage
-  python3 hookscore.py hooks.txt              # one hook per line, ranked
-  python3 hookscore.py --hook "I lost $18,000 on one missing contract."
-  pbpaste | python3 hookscore.py -
-  python3 hookscore.py hooks.txt --json
+  python3 hookscore.py accroches.txt          # une accroche par ligne, classées
+  python3 hookscore.py --hook "18 000 euros, c'est ce qu'une clause m'a coûté."
+  python3 hookscore.py accroches.txt --json
 """
 
 import argparse
 import json
+import os
 import re
 import statistics
 import sys
@@ -109,30 +101,131 @@ DEALBREAKERS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Language profiles. `en` is the original. `fr` is the French profile added in
+# this adaptation: same five checks, French vocabulary and French speech rate.
+# Choose with --lang or the IG_LANG environment variable (default: fr).
+# These are still heuristics. They catch greetings, preambles, hooks with
+# nothing concrete in them and hooks that take too long to say. They do not
+# predict views.
+# ---------------------------------------------------------------------------
+_EN = dict(
+    WORD_RE=WORD_RE, NUMBER_RE=NUMBER_RE, PROPER_RE=PROPER_RE,
+    NUMSEP_RE=re.compile(r"(?<=\d),(?=\d)"),
+    SPOKEN_NUMBERS=SPOKEN_NUMBERS, MONEY_WORDS=MONEY_WORDS, STAKES=STAKES,
+    WEAK_OPENERS=WEAK_OPENERS, IMPERATIVES=IMPERATIVES, DEALBREAKERS=DEALBREAKERS,
+    VIEWER_RE=re.compile(r"\b(you|your|you're|youre|yourself)\b"),
+    SELF_RE=re.compile(r"\b(i|my|me|we|our)\b"),
+    LMIN=5, LMAX=12, WPS=2.75, CHARMAX=60,
+)
+
+_FR_LETTERS = "A-Za-zÀ-ÖØ-öø-ÿ"
+_FR_UP = "A-ZÀ-ÖØ-Þ"
+_FR_LOW = "a-zà-öø-ÿ"
+_FR = dict(
+    # The apostrophe splits words (l'IA = l + IA), like the way it is read aloud.
+    WORD_RE=re.compile(r"[" + _FR_LETTERS + r"0-9€$%-]+"),
+    NUMBER_RE=re.compile(
+        r"\$\s?\d[\d,]*(?:\.\d+)?"
+        r"|\d+(?:[\s\u202f.,]\d{3})*(?:[.,]\d+)?\s?"
+        r"(?:€|k€|%|k\b|x\b|euros?|dollars?|h\b|heures?|min\b|minutes?|jours?|"
+        r"semaines?|mois|ans?|ann[ée]es?|secondes?)?",
+        re.IGNORECASE),
+    # Capitalised name, brand with an inner capital (ChatGPT), or acronym (IA, GPT-5).
+    PROPER_RE=re.compile(
+        r"(?<!^)\b[" + _FR_UP + r"][" + _FR_LOW + r"]{2,}\b"
+        r"|\b[A-Z][a-z]+[A-Z]\w*\b|\b[A-Z]{2,}[A-Za-z0-9-]*\b"),
+    NUMSEP_RE=re.compile(r"(?<=\d)[\s\u202f\u00a0.,](?=\d{3}\b)"),
+    SPOKEN_NUMBERS={
+        "zéro", "zero", "deux", "trois", "quatre", "cinq", "six", "sept", "huit",
+        "neuf", "dix", "onze", "douze", "quinze", "vingt", "trente", "quarante",
+        "cinquante", "soixante", "cent", "cents", "mille", "million", "millions",
+        "milliard", "milliards", "douzaine", "moitié", "double", "triple",
+    },
+    MONEY_WORDS={
+        "euro", "euros", "balles", "dollar", "dollars", "pourcent", "centimes",
+        "millionnaire", "milliardaire", "salaire", "loyer", "abonnement", "facture",
+        "prix", "gratuit", "gratuite", "gratuits", "gratuites", "gratuitement",
+    },
+    STAKES={
+        "stop", "arrête", "arrêtez", "jamais", "faux", "fausse", "erreur", "erreurs",
+        "perdu", "perdre", "perds", "perdez", "coûté", "coûte", "coûter", "couté",
+        "cassé", "échoué", "échec", "personne", "aucun", "aucune", "rien", "pas",
+        "ne", "n", "non", "interdit", "interdite", "supprimé", "supprimer", "tué",
+        "remplacé", "remplace", "payé", "payer", "paies", "paie", "payes", "facturé", "viré", "sauvé", "banni",
+        "illégal", "pire", "gaspillé", "arnaque", "mensonge", "menti", "vérité",
+        "secret", "caché", "cachée", "cachés", "volé", "avant", "jusqu", "sinon",
+        "mais", "sauf", "problème", "risque", "danger", "dangereux", "attention",
+        "regret", "devrais", "encore", "déjà", "seulement", "sans", "contre", "vs",
+        "vraiment", "piège", "fuite", "bridé", "bridée", "alerte", "attends",
+        "plutôt", "enfin", "finalement", "trop", "tort",
+    },
+    WEAK_OPENERS=[
+        "alors", "ok", "okay", "salut", "bonjour", "coucou", "hello", "hey", "les amis",
+        "tout le monde", "bienvenue", "aujourd", "dans cette", "dans cet", "dans ce",
+        "en fait", "franchement", "écoute", "écoutez", "bon", "euh", "hum", "juste",
+        "je voulais", "je veux", "est ce que", "est-ce que", "as tu", "avez vous",
+        "tu savais", "vous savez", "tu sais", "c est", "il y a", "en tant que",
+    ],
+    IMPERATIVES={
+        "arrête", "arrêtez", "vole", "copie", "supprime", "essaie", "essaye", "regarde",
+        "regardez", "lis", "enregistre", "utilise", "construis", "fais", "écris",
+        "envoie", "prends", "commence", "quitte", "jamais", "toujours", "mets", "lance",
+        "vérifie", "écoute", "stop",
+    },
+    DEALBREAKERS=[
+        (re.compile(r"(?i)^\s*(?:arr[êe]te(?:z)? (?:de )?scroll|ne scroll\w* pas|stop scroll)"),
+         "Commence par « arrête de scroller ». Demander l'attention prouve qu'on ne l'a pas méritée."),
+        (re.compile(r"(?i)\b(?:dans (?:cette|cet|la) (?:vidéo|reel)|aujourd['’]hui,? (?:je|on|nous|tu)\b|je vais (?:te|vous) (?:montrer|expliquer))"),
+         "Préambule vidéo. Supprime-le et commence par ce qui est promis."),
+        (re.compile(r"(?i)^\s*(?:salut|bonjour|coucou|hello|hey|bienvenue|les amis|tout le monde)\b"),
+         "Salutation. Personne n'est venu dans le fil pour être salué."),
+        (HASHTAG_RE,
+         "Mot-dièse dans l'accroche. Les mots-dièse vont en bas de la description."),
+        (EMOJI_RE,
+         "Emoji dans l'accroche. À cette taille, le texte à l'écran a la place pour des mots ou un emoji, pas les deux."),
+    ],
+    VIEWER_RE=re.compile(r"\b(tu|toi|ton|ta|tes|te|t|vous|votre|vos)\b"),
+    SELF_RE=re.compile(r"\b(je|j|moi|mon|ma|mes|me|m|nous|notre|nos|on)\b"),
+    # French is wordier and spoken faster (about 3.7 words/s).
+    LMIN=6, LMAX=14, WPS=3.7, CHARMAX=75,
+)
+PROFILES = {"en": _EN, "fr": _FR}
+LANG = "en"
+
+
+def use_lang(lang):
+    """Switch the module to a language profile (rebinds the constants)."""
+    global LANG
+    prof = PROFILES[lang]
+    globals().update(prof)
+    LANG = lang
+
+
 def clamp(n):
     return max(0.0, min(100.0, n))
 
 
 def words(text):
-    # "$18,000" is one word when it is spoken, so it is one word here too.
-    return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+    # "$18,000" / "18 000 €" is one word when it is spoken, so it is one word here too.
+    return WORD_RE.findall(NUMSEP_RE.sub("", text))
 
 
 def check_length(text):
     """A hook has to land before the thumb moves. Roughly two seconds."""
     w = words(text)
     n = len(w)
-    secs = n / 2.75                      # ~165 words per minute, spoken
+    secs = n / WPS                       # spoken rate of the active profile
     chars = len(text.strip())
-    if 5 <= n <= 12:
+    if LMIN <= n <= LMAX:
         score = 100.0
-    elif n < 5:
-        score = clamp(100 - (5 - n) * 20)
+    elif n < LMIN:
+        score = clamp(100 - (LMIN - n) * 20)
     else:
-        score = clamp(100 - (n - 12) * 11)
-    if chars > 60:                       # two lines of big on-screen text
+        score = clamp(100 - (n - LMAX) * 11)
+    if chars > CHARMAX:                       # two lines of big on-screen text
         score -= 12
-    return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
+    return clamp(score), f"{n} mots, {chars} caractères, environ {secs:.1f} s à dire (vise {LMIN} à {LMAX} mots)"
 
 
 def check_specificity(text):
@@ -144,8 +237,8 @@ def check_specificity(text):
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
-    return score, (f"{hits} concrete marker(s)" + (f": {found}" if found else
-                   " - no number, no name, nothing checkable"))
+    return score, (f"{hits} repère(s) concret(s)" + (f" : {found}" if found else
+                   " - ni chiffre, ni nom, rien de vérifiable"))
 
 
 def check_stakes(text):
@@ -154,11 +247,11 @@ def check_stakes(text):
     hits = [x for x in w if x in STAKES]
     markers = sorted(set(hits))
     if re.search(r"\$\s?\d", text):
-        markers.append("a price")
+        markers.append("un prix")
     n = len(markers)
     score = {0: 20.0, 1: 70.0}.get(n, 100.0)
-    detail = f"{n} tension marker(s)" + (f": {', '.join(markers[:4])}" if markers else
-                                         " - nothing is at stake in this line")
+    detail = f"{n} mot(s) de tension" + (f": {', '.join(markers[:4])}" if markers else
+                                         " - rien n'est en jeu dans cette phrase")
     return clamp(score), detail
 
 
@@ -166,7 +259,7 @@ def check_frontload(text):
     """The interesting word cannot be in position nine."""
     w = words(text)
     if not w:
-        return 0.0, "empty"
+        return 0.0, "vide"
     low = [x.lower().strip("'’") for x in w]
     opener = " ".join(low[:2])
     penalty = 0
@@ -183,17 +276,17 @@ def check_frontload(text):
             break
     if payload is None:
         base = 30.0
-        where = "no payload word anywhere in the line"
+        where = "aucun mot fort dans la phrase"
     elif payload <= 3:
         base = 100.0
-        where = f"payload at word {payload + 1}"
+        where = f"mot fort en position {payload + 1}"
     elif payload <= 6:
         base = 70.0
-        where = f"payload at word {payload + 1}, could move forward"
+        where = f"mot fort en position {payload + 1}, à avancer"
     else:
         base = 40.0
-        where = f"payload at word {payload + 1}, too late"
-    detail = where + (f"; weak opener \"{hit_opener}\"" if hit_opener else "")
+        where = f"mot fort en position {payload + 1}, trop tard"
+    detail = where + (f" ; début mou « {hit_opener} »" if hit_opener else "")
     return clamp(base - penalty), detail
 
 
@@ -201,25 +294,25 @@ def check_address(text):
     """Aimed at one viewer, or floating in the air."""
     low = text.lower()
     w = [x.lower().strip("'’") for x in words(text)]
-    if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
-        return 100.0, "speaks to the viewer"
+    if VIEWER_RE.search(low):
+        return 100.0, "parle au spectateur"
     if w and w[0] in IMPERATIVES:
-        return 90.0, f"imperative opener (\"{w[0]}\")"
-    if re.search(r"\b(i|my|me|we|our)\b", low):
-        return 70.0, "first person, no viewer named"
-    return 35.0, "third person, nobody in the room"
+        return 90.0, f"commence par un ordre (« {w[0]} »)"
+    if SELF_RE.search(low):
+        return 70.0, "à la première personne, sans s'adresser à quelqu'un"
+    return 35.0, "à la troisième personne, ça ne parle à personne"
 
 
-CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
+CHECKS = ["LONGUEUR", "CONCRET", "ENJEU", "DÉBUT", "ADRESSE"]
 
 
 def run(text):
     results = {
-        "LENGTH": check_length(text),
-        "SPECIFICITY": check_specificity(text),
-        "STAKES": check_stakes(text),
-        "FRONTLOAD": check_frontload(text),
-        "ADDRESS": check_address(text),
+        "LONGUEUR": check_length(text),
+        "CONCRET": check_specificity(text),
+        "ENJEU": check_stakes(text),
+        "DÉBUT": check_frontload(text),
+        "ADRESSE": check_address(text),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
     scores = [results[c][0] for c in CHECKS]
@@ -227,8 +320,8 @@ def run(text):
     # property is enough for the thumb to keep moving.
     overall = statistics.mean(scores) * 0.6 + min(scores) * 0.4 - len(flags) * 15
     overall = clamp(overall)
-    verdict = "STRONG" if overall >= 70 and min(scores) >= 55 and not flags else (
-        "OK" if overall >= 50 else "WEAK")
+    verdict = "FORTE" if overall >= 70 and min(scores) >= 55 and not flags else (
+        "CORRECTE" if overall >= 50 else "FAIBLE")
     return results, overall, verdict, flags
 
 
@@ -238,7 +331,7 @@ def bar(score, width=24):
 
 
 def render_one(text, results, overall, verdict, flags, out=sys.stdout):
-    print("\nHOOK SCORE", file=out)
+    print("\nNOTE DE L'ACCROCHE", file=out)
     print("=" * 62, file=out)
     print(f"  \"{text.strip()}\"\n", file=out)
     for name in CHECKS:
@@ -246,34 +339,41 @@ def render_one(text, results, overall, verdict, flags, out=sys.stdout):
         print(f"  {name:<13} {bar(score)} {score:5.1f}", file=out)
         print(f"  {'':<13} {detail}", file=out)
     print("-" * 62, file=out)
-    print(f"  {'HOOK SCORE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
+    print(f"  {'NOTE':<13} {bar(overall)} {overall:5.1f}   {verdict}", file=out)
     for f in flags:
-        print(f"\n  DEALBREAKER  {f}", file=out)
-    if verdict != "STRONG":
+        print(f"\n  ÉLIMINATOIRE  {f}", file=out)
+    if verdict != "FORTE":
         weakest = min(CHECKS, key=lambda c: results[c][0])
-        print(f"\n  Weakest property: {weakest}. Fix that one and re-run.", file=out)
+        print(f"\n  Point le plus faible : {weakest}. Corrige-le et relance.", file=out)
     print("", file=out)
 
 
 def render_table(rows, out=sys.stdout):
-    print("\nHOOK RANKING\n" + "=" * 78, file=out)
+    print("\nCLASSEMENT DES ACCROCHES\n" + "=" * 78, file=out)
     for i, r in enumerate(rows, 1):
         mark = "->" if i == 1 else "  "
         hook = r["hook"] if len(r["hook"]) <= 62 else r["hook"][:59] + "..."
-        print(f"{mark} {r['score']:5.1f} {r['verdict']:<7} {hook}", file=out)
-        print(f"        weakest: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
+        print(f"{mark} {r['score']:5.1f} {r['verdict']:<8} {hook}", file=out)
+        print(f"        point faible : {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
-            print(f"        dealbreaker: {f}", file=out)
-    print("\nShoot the top one. If the top one is under 50, none of these are the hook.\n",
+            print(f"        éliminatoire : {f}", file=out)
+    print("\nFilme la première. Si elle est sous 50, aucune de celles-là n'est ton accroche.\n",
           file=out)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Score a Reel hook on five properties.")
-    ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
-    ap.add_argument("--hook", help="score a single hook given on the command line")
+    for flux in (sys.stdout, sys.stderr, sys.stdin):   # accents sous Windows
+        if hasattr(flux, "reconfigure"):
+            flux.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description="Note une accroche de reel sur cinq points.")
+    ap.add_argument("input", nargs="?", default="-", help="fichier, une accroche par ligne, ou -")
+    ap.add_argument("--hook", help="note une seule accroche")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=sorted(PROFILES), default=None,
+                    help="langue : fr (par défaut) ou en")
     args = ap.parse_args()
+    if args.lang:
+        use_lang(args.lang)
 
     if args.hook:
         lines = [args.hook]
@@ -281,7 +381,7 @@ def main():
         raw = sys.stdin.read() if args.input == "-" else open(args.input, encoding="utf-8").read()
         lines = [l.strip() for l in raw.splitlines() if l.strip()]
     if not lines:
-        print("nothing to score", file=sys.stderr)
+        print("rien à noter", file=sys.stderr)
         sys.exit(2)
 
     payload = []
@@ -307,6 +407,9 @@ def main():
         render_table(sorted(payload, key=lambda r: -r["score"]))
 
     sys.exit(0 if max(p["score"] for p in payload) >= 70 else 1)
+
+
+use_lang(os.environ.get("IG_LANG", "fr"))
 
 
 if __name__ == "__main__":

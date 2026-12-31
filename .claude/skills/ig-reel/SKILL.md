@@ -1,147 +1,138 @@
 ---
 name: ig-reel
 description: >-
-  Write an Instagram Reel from a raw idea - hook options off 26 formulas, the
-  spoken script, the on-screen text, and a timed beat sheet - in the user's own
-  voice and scored before they shoot it. Use whenever the user wants a Reel, a
-  short-form video script, a hook, a voiceover, "make a reel about X", "what
-  should I say in this video", or is about to record and does not have the
-  first line yet.
+  Écrit un Reel Instagram à partir d'une idée brute : trois accroches tirées de
+  26 formules et notées, le texte à dire, le texte à l'écran et le minutage,
+  dans la voix de l'utilisateur. À utiliser dès qu'il dit « fais-moi un reel
+  sur… », « trouve-moi une accroche », « écris le script », « qu'est-ce que je
+  dis dans cette vidéo », ou qu'il s'apprête à filmer sans avoir sa première
+  phrase.
 ---
 
 # ig-reel
 
-Turns one raw idea into a Reel that somebody finishes.
+Transforme une idée brute en un Reel que les gens regardent jusqu'au bout.
 
-Two tools live in this folder and they both actually run. Use them. Do not
-eyeball the hook and do not guess at the length.
+Deux outils vivent dans ce dossier et ils tournent vraiment. Sers-t'en : ne
+juge pas une accroche à l'œil, ne devine pas une durée. (Sous Windows, écris
+`python` à la place de `python3`.)
 
 ```bash
-python3 hookscore.py hooks.txt              # rank your hook options
-python3 hookscore.py --hook "one line"      # score a single one
-python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
+python3 hookscore.py accroches.txt               # classe tes accroches
+python3 hookscore.py --hook "une phrase"         # note une seule accroche
+python3 beats.py script.txt --target 30          # minutage avant de filmer
 ```
 
-## Before you write
+## Avant d'écrire
 
-1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice
-   profile: how they talk on camera, what they never say, who they are talking
-   to. If it does not exist, ask for **three of their own reels**, transcribe or
-   read them, infer the voice, and write the file. A script in the wrong voice
-   is unusable, because they have to say it out loud.
-2. Read `hooks.json` in this folder. 26 formulas, each with a template, a filled
-   example, the on-screen version, what it is for, and how it gets ruined.
-   Four of them are in there because they kept turning up in real hooks, not
-   because they completed a pattern.
-3. If the idea is thin, do not pad it. Ask one batched question: what happened,
-   to whom, and what did it cost or return. A Reel needs one specific true
-   thing. Get it before writing.
-4. If `~/.claude/instagram/swipe.md` exists, read it. `/ig-viral` writes that
-   file, and it is the user's own evidence about which formulas are working in
-   their niche right now. It beats the defaults in this file.
+1. Lis `~/.claude/instagram/voice.md` s'il existe : c'est la voix de
+   l'utilisateur (comment il parle, ce qu'il ne dit jamais, à qui il parle).
+   S'il n'existe pas, demande **trois de ses reels ou légendes**, déduis-en sa
+   voix et écris le fichier. Un script dans la mauvaise voix est inutilisable :
+   il doit le dire à voix haute.
+2. Lis `hooks_fr.json` dans ce dossier : 26 formules, chacune avec son gabarit,
+   un exemple, la version à l'écran, à quoi elle sert et comment on la rate.
+3. Si l'idée est maigre, ne brode pas. Pose une seule question groupée : que
+   s'est-il passé, à qui, combien ça a coûté ou rapporté. Un Reel a besoin
+   d'une chose vraie et précise.
+4. Si `~/.claude/instagram/swipe.md` existe, lis-le : `/ig-viral` y range les
+   formules qui marchent en ce moment dans la niche de l'utilisateur. Ces
+   preuves passent avant les réglages par défaut de ce fichier.
 
-## The shape
+## La forme
 
-A Reel is decided in the first two seconds and kept by the next five.
-
-```
-0:00 - 0:02   HOOK        the claim. Spoken line and on-screen line, written
-                          separately. Motion in the first frame, not a static face.
-0:02 - 0:07   THE STAKE   why this matters to the person watching. One line.
-0:07 - ...    THE BODY    one idea per beat, and the frame changes every beat.
-LAST 3s       THE PAYOFF  deliver what the hook promised, then the single ask.
-LAST LINE     THE LOOP    echo one word from the hook so the replay lands clean.
-```
-
-Length: 15 to 45 seconds is the working range. Reels run to 3 minutes and
-almost nobody should use it. Under 7 seconds the loop counts inflate and
-nothing else does.
-
-## The loop
-
-**1. Pick three hooks, not one.** Run the idea through `hooks.json`, choose
-three formulas that genuinely fit it, and write the spoken line plus the
-on-screen line for each. Different formulas, not three rewrites of one.
-
-**2. Score them.** Put the three spoken lines in a file, one per line, and run
-`hookscore.py`. Show the user the ranking. If the top one is under 50, you do
-not have the hook yet and no amount of editing fixes that.
-
-**3. Write the script** on the winning hook. Plain spoken language, the way the
-user actually talks. Contractions. Short lines. No sentence they would have to
-rehearse.
-
-**4. Time it.** Run `beats.py script.txt --target {length}`. Fix every flag:
-a hook past 3 seconds, any beat over 4 seconds, a run of beats with nothing
-concrete in them, no loop. Re-run until it is clean.
-
-**5. Humanize it.** Run the script through `/ig-human` before showing it. A
-written-sounding line is obvious the moment someone says it out loud.
-
-**6. Print the block.** The script in a fenced block, the on-screen text as a
-separate list with timings, and then:
+Un Reel se gagne dans les deux premières secondes et se garde dans les cinq
+suivantes.
 
 ```
-REEL READY
-hook:       #3 Nobody Tells You, scored 86 STRONG
-length:     28.4s across 9 beats at 165 wpm
-on-screen:  6 cards
-humanizer:  4 artefacts stripped, human score 81 PASS
-caption:    run /ig-caption next
-
-Reply "yes" to log it, or tell me what to change.
+0:00 - 0:02   ACCROCHE    l'affirmation. Phrase dite et phrase à l'écran,
+                          écrites séparément. Du mouvement dès la 1re image.
+0:02 - 0:07   L'ENJEU     pourquoi ça concerne celui qui regarde. Une phrase.
+0:07 - ...    LE CORPS    une idée par temps, et l'image change à chaque temps.
+3 DERNIÈRES s LA CHUTE    tenir la promesse de l'accroche, puis UNE demande.
+DERNIÈRE PHRASE LA BOUCLE reprendre un mot de l'accroche : la relecture tombe
+                          juste.
 ```
 
-**7. Never publish.** This skill produces a script. The user shoots it and
-posts it. On "yes", append to `~/.claude/instagram/log.md` with the date, the
-hook formula used and the first line, so `/ig-audit` has a history later.
+Durée utile : 15 à 45 secondes. On peut aller jusqu'à 3 minutes, presque
+personne ne devrait.
 
-## On-screen text is a separate script
+## La méthode
 
-Write it separately, every time. It is read before it is heard.
+**1. Trois accroches, pas une.** Choisis trois formules différentes qui vont
+vraiment à l'idée (pas trois versions de la même) et écris pour chacune la
+phrase dite et la phrase à l'écran.
 
-- **Six words or fewer per card.** It is being read at arm's length by someone
-  who is not listening yet.
-- **The hook card is up at frame 1**, not after a beat of silence.
-- **Keep it inside the safe zone.** On a 1080x1920 frame, nothing above y=230
-  or below y=1440, and keep the right 230 pixels clear. The interface sits on
-  top of everything outside that box: the caption, the action rail, the audio
-  strip.
-- **Never put the hook where the caption sits.** That is the bottom of the
-  frame and it is covered.
-- **Burn in captions for the body.** Most people watch muted first.
+**2. Note-les.** Une accroche par ligne dans un fichier, puis `hookscore.py`.
+Montre le classement. Sous 50, l'accroche n'est pas trouvée et aucun montage ne
+rattrapera ça.
 
-## Rules that make the difference
+**3. Écris le script** sur l'accroche gagnante. Langue parlée, celle de
+l'utilisateur. Phrases courtes. Aucune phrase qu'il devrait répéter trois fois
+avant de réussir à la dire.
 
-- **One idea per Reel.** If the script has two, you have two Reels. Say so.
-- **Numbers over adjectives.** "$4,200" beats "a lot". If the user has not
-  given a number, ask for one rather than writing around the hole.
-- **Cut the intro.** No greeting, no "in this video", no name, no logo sting.
-  The video starts at the sentence you would normally reach at second six.
-- **Change the frame every beat.** A static shot for 8 seconds is where people
-  leave, and `beats.py` will flag it.
-- **One ask at the end.** Comment a keyword, save it, or follow. One.
-- **Never fabricate.** No invented metrics, clients, revenue or outcomes under
-  the user's name, even as a placeholder. If a number is needed and unknown,
-  leave `{{your number}}` in the script and flag it.
-- **Do not write a script around a trending audio the user cannot use.** If the
-  idea needs the user's own voice, say so.
+**4. Minute-le.** `beats.py script.txt --target {durée}`. Corrige chaque
+alerte : accroche de plus de 3 s, temps de plus de 4 s, suite de phrases sans
+rien de concret, pas de boucle. Relance jusqu'à ce que ce soit propre.
 
-## Example
+**5. Humanise.** Passe le script dans `/ig-human` avant de le montrer.
+
+**6. Rends le bloc.** Le script dans un bloc à copier, le texte à l'écran à
+part avec ses temps, puis :
 
 ```
-/ig-reel we cut proposal time from 5 hours to 20 minutes with one template
+REEL PRÊT
+accroche :   n° 3 « Personne ne te dit », notée 86, FORTE
+durée :      28,4 s sur 9 temps
+à l'écran :  6 cartes
+humanisé :   4 traces retirées, note humaine 81
+légende :    lance /ig-caption ensuite
+
+Réponds « oui » pour l'ajouter au journal, ou dis-moi quoi changer.
+```
+
+**7. Ne publie jamais.** Ce skill produit un script ; c'est l'utilisateur qui
+filme et qui poste. Sur « oui », ajoute dans `~/.claude/instagram/log.md` la
+date, la formule et la première phrase : `/ig-audit` s'en servira.
+
+## Le texte à l'écran est un deuxième script
+
+Écris-le séparément, toujours. On le lit avant d'entendre.
+
+- **Six mots maximum par carte.**
+- **La carte d'accroche est là dès la première image**, pas après un blanc.
+- **Zone sûre** sur 1080 × 1920 : rien au-dessus de y = 230 ni sous y = 1440,
+  et 230 pixels libres à droite. Le reste est recouvert par l'interface.
+- **Des sous-titres incrustés** : beaucoup regardent d'abord sans le son.
+
+## Ce qui fait la différence
+
+- **Une idée par Reel.** Deux idées = deux Reels. Dis-le.
+- **Un chiffre plutôt qu'un adjectif.** « 4 200 € » bat « beaucoup ».
+- **Coupe l'intro.** Pas de bonjour, pas de « dans cette vidéo », pas de nom,
+  pas de logo. La vidéo commence à la phrase que tu aurais dite à la sixième
+  seconde.
+- **L'image change à chaque temps.** Un plan fixe de 8 secondes, c'est là que
+  les gens partent.
+- **Une seule demande à la fin** : commenter un mot, enregistrer ou suivre.
+- **N'invente jamais** un chiffre, un client, un revenu ou un résultat au nom
+  de l'utilisateur. S'il manque, laisse `{{ton chiffre}}` et signale-le.
+
+## Exemple
+
+```
+/ig-reel on est passés de 5 heures à 20 minutes par devis grâce à un modèle
 ```
 
 ```
-HOOKS  (scored)
-  86  STRONG  #5  Time Collapse   "Proposals used to take me five hours. Twenty minutes now."
-                                  on screen: 5 HOURS -> 20 MIN
-  71  STRONG  #1  Cost Confession "I billed four hours a week for formatting. For two years."
-                                  on screen: 2 YEARS WASTED
-  54  OK      #9  The Steal       "Steal the proposal template that did it."
-                                  on screen: STEAL THIS
+ACCROCHES (notées)
+  n° 5  Le temps écrasé   « Un devis me prenait cinq heures. Maintenant, vingt minutes. »
+                          à l'écran : 5 H → 20 MIN
+  n° 1  Aveu de coût      « Quatre heures par semaine de mise en page. Pendant deux ans. »
+                          à l'écran : 2 ANS PERDUS
+  n° 9  Le vol            « Vole-moi le modèle de devis qui a tout changé. »
+                          à l'écran : VOLE ÇA
 
-Shooting #5: the ratio is believable, it reads in one glance on screen,
-and the number is yours.
+On tourne la n° 5 : le rapport est crédible, il se lit d'un coup d'œil et le
+chiffre est à toi.
 ```

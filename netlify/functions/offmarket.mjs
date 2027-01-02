@@ -8,6 +8,7 @@ export default (req, context) =>
     store: getStore({ name: 'offmarket', consistency: 'strong' }),
     adminPassword: process.env.OFFMARKET_ADMIN_PASSWORD,
     contact: process.env.OFFMARKET_CONTACT,
+    whatsapp: process.env.OFFMARKET_WHATSAPP,
     alert: createAlert({
       apiKey: process.env.RESEND_API_KEY,
       to: process.env.OFFMARKET_ALERT_EMAIL,

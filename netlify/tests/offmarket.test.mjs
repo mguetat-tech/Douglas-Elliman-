@@ -194,3 +194,9 @@ test('le contact de l’agence accompagne les biens d’un client validé', asyn
   const m = await join(a);
   assert.equal((await a.call('listings', { auth: m.token })).data.contact, 'agence@example.com');
 });
+
+test('WhatsApp : numéro nettoyé, masqué s’il est inutilisable', async () => {
+  const shown = async (whatsapp) => (await app({ whatsapp }).call('config')).data.whatsapp;
+  for (const n of ['+33 (0)6 00 00 00 00', '0033 6 00 00 00 00', '33600000000']) assert.equal(await shown(n), '33600000000');
+  for (const n of [undefined, '', '06 00 00 00 00', 'abc']) assert.equal(await shown(n), '');
+});

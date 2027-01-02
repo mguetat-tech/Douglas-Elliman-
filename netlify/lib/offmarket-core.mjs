@@ -21,9 +21,11 @@ const sha = (s) => createHash('sha256').update(String(s)).digest();
 const oneOf = (v, list) => (list.includes(v) ? v : '');
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const bearer = (req) => (req.headers.get('authorization') || '').replace(/^Bearer /, '');
+/* Numéro international en chiffres seuls (format wa.me), vide s'il est inutilisable */
+const waNumber = (v) => { const n = String(v || '').replace(/\(0\)|\D/g, '').replace(/^00/, ''); return /^[1-9]\d{7,14}$/.test(n) ? n : ''; };
 const checkId = (id) => { if (!ID.test(id || '')) throw new HttpError(400, 'Identifiant invalide'); return id; };
 
-export function createHandler({ store, adminPassword, contact, alert = null, now = Date.now }) {
+export function createHandler({ store, adminPassword, contact, whatsapp, alert = null, now = Date.now }) {
   const read = (key) => store.get(key, { type: 'json' });
   const all = async (prefix) => {
     const { blobs } = await store.list({ prefix });
@@ -78,7 +80,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
   };
 
   const publicActions = {
-    config: async () => json({ contact: contact || '' }),
+    config: async () => json({ contact: contact || '', whatsapp: waNumber(whatsapp) }),
 
     request: async ({ body, ip }) => {
       if (body.website) return json({ ok: true }); // champ piège : robot

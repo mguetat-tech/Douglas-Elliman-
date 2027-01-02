@@ -190,6 +190,8 @@ const $=id=>document.getElementById(id);
 let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,nda=null,contact='',errKey='',errText='';
 const token=new URLSearchParams(location.hash.slice(1)).get('t');
 const source=new URLSearchParams(location.search).get('s')||'';
+/* Lien vendeur : ?p=sell coche « Vendre » d'avance */
+{const p=new URLSearchParams(location.search).get('p');for(const i of document.querySelectorAll('[name=profile]'))if(i.value===p)i.checked=true}
 const photos=new Map();
 /* Aperçu depuis l'administration : mêmes écrans que le client, aucune donnée envoyée */
 const preview=new URLSearchParams(location.search).has('apercu')&&parent!==window;

@@ -119,7 +119,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
     listings: async ({ member }) => {
       await store.setJSON(`member/${member.id}`, { ...member, lastVisit: new Date(now()).toISOString() });
       const items = (await all('listing/')).filter((l) => l.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-      return json({ name: member.name, lang: member.lang, interests: member.interests, visits: (member.visits || []).map((v) => v.id), listings: items });
+      return json({ name: member.name, lang: member.lang, interests: member.interests, visits: (member.visits || []).map((v) => v.id), contact: contact || '', listings: items });
     },
     photo: async ({ url }) => {
       const id = checkId(url.searchParams.get('id'));
@@ -162,7 +162,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
       }
       return json({ ok: true });
     },
-    'admin-data': async () => json({ members: await all('member/'), listings: await all('listing/') }),
+    'admin-data': async () => json({ contact: contact || '', members: await all('member/'), listings: await all('listing/') }),
     'admin-photo': async ({ url }) => photo(url.searchParams.get('id')),
 
     'admin-member': async ({ body }) => {
@@ -198,6 +198,9 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
       };
       if (!l.titleFr) throw new HttpError(400, 'Le titre français est obligatoire');
       if (l.price && !l.legal) throw new HttpError(400, 'Un prix affiché exige les mentions légales (honoraires, DPE/GES, Géorisques)');
+      if (l.published && Object.values(l).some((v) => typeof v === 'string' && /\[\s*à compléter/i.test(v.normalize('NFC')))) {
+        throw new HttpError(400, 'Il reste un « [à compléter] » dans la fiche : complétez-la ou enregistrez-la en brouillon');
+      }
       await store.setJSON(`listing/${l.id}`, l);
       for (const p of old ? old.photos : []) if (!l.photos.includes(p)) await store.delete(`photo/${p}`);
       return json({ listing: l });

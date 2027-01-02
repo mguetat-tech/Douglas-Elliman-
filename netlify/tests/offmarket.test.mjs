@@ -178,3 +178,19 @@ test('un prix exige les mentions légales ; seules les photos JPEG passent', asy
   assert.equal((await a.call('request', { method: 'GET' })).status, 405);
   assert.equal((await a.call('constructor')).status, 404);
 });
+
+test('« [à compléter] » bloque la publication, pas le brouillon', async () => {
+  const a = app();
+  const save = (published, legal) => a.call('admin-listing', { auth: PW, body: { titleFr: 'Chalet', legal, published } });
+  assert.equal((await save(true, 'DPE : [à compléter]')).status, 400);
+  assert.equal((await save(true, 'DPE : [À compléter : classe]'.normalize('NFD'))).status, 400);
+  assert.equal((await a.call('admin-data', { auth: PW })).data.listings.length, 0);
+  assert.equal((await save(false, 'DPE : [à compléter]')).status, 200);
+  assert.equal((await save(true, 'DPE : A')).status, 200);
+});
+
+test('le contact de l’agence accompagne les biens d’un client validé', async () => {
+  const a = app({ contact: 'agence@example.com' });
+  const m = await join(a);
+  assert.equal((await a.call('listings', { auth: m.token })).data.contact, 'agence@example.com');
+});

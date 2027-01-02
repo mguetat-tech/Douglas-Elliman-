@@ -21,6 +21,11 @@
   status = 302
 
 [[redirects]]
+  from = "/cercle-vendeur"
+  to = "/off-market.html?s=message&p=sell"
+  status = 302
+
+[[redirects]]
   from = "/api/claude"
   to = "/.netlify/functions/claude"
   status = 200

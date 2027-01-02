@@ -169,7 +169,7 @@ const T={
 fr:{lang:'EN',eyebrow:'Cercle privé',foot:'Megève · Sur invitation uniquement',title:'Off-market Megève',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
 name:'Nom et prénom',insta:'Compte Instagram (facultatif)',email:'E-mail',phone:'Téléphone (facultatif)',budget:'Budget ou valeur du bien',budget0:'Non précisé',project:'Quelques mots sur votre projet (facultatif)',
 profile:'Votre projet',buy:'Acheter',sell:'Vendre',both:'Les deux',timing:'Calendrier',tnow:'Dès maintenant',t6m:'Dans les 6 mois',tlater:'Plus tard',referral:'Recommandé par (facultatif)',
-s1:'Vous demandez votre accès en une minute.',s2:'Mathias Guetat étudie personnellement chaque demande.',s3:'Vous signez un engagement de confidentialité, puis découvrez les biens.',
+s1:'Vous demandez votre accès en une minute.',s2:'Mathias Guetat étudie personnellement chaque demande.',s3:'Vous signez un engagement de confidentialité, puis découvrez les biens.',s1Sell:'Vous présentez votre bien en une minute.',s3Sell:'Il vous contacte pour un premier échange confidentiel.',thanks2Sell:'Nous l’étudions personnellement et revenons vers vous.',
 visit:'Demander une visite privée',visited:'Visite demandée, nous vous contactons',
 consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour étudier ma demande, me contacter au sujet de mon projet et me présenter des biens off-market.',send:'Demander un accès',sending:'Envoi…',
 privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite, les biens qui vous intéressent et la page d’où vous venez. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
@@ -179,7 +179,7 @@ rooms:'chambres',see:'Découvrir ce bien',back:'‹ Tous les biens',close:'Ferme
 en:{lang:'FR',eyebrow:'Private circle',foot:'Megève · By invitation only',title:'Off-market Megève',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
 name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget or property value',budget0:'Not specified',project:'A few words about your project (optional)',
 profile:'Your project',buy:'Buy',sell:'Sell',both:'Both',timing:'Timing',tnow:'Right now',t6m:'Within 6 months',tlater:'Later',referral:'Referred by (optional)',
-s1:'You request your access in one minute.',s2:'Mathias Guetat reviews every request personally.',s3:'You sign a confidentiality undertaking, then view the properties.',
+s1:'You request your access in one minute.',s2:'Mathias Guetat reviews every request personally.',s3:'You sign a confidentiality undertaking, then view the properties.',s1Sell:'You tell us about your property in one minute.',s3Sell:'He contacts you for a first confidential conversation.',thanks2Sell:'We review each one personally and will come back to you.',
 visit:'Request a private viewing',visited:'Viewing requested, we will contact you',
 consent:'I agree that Douglas Elliman Megève may use this information to review my request, contact me about my project and show me off-market properties.',send:'Request access',sending:'Sending…',
 privacy:'Only the agency sees this information, along with the date of your last visit, the properties you like and the page you came from. You can ask for it to be deleted at any time.',contact:'Contact: ',
@@ -265,7 +265,8 @@ $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preven
 function fail(key,txt=''){errKey=key;errText=txt;$('error').hidden=!key&&!txt;$('error').textContent=txt||(key?T[lang][key]:'')}
 function render(){
   const t=T[lang];document.documentElement.lang=lang;$('lang').textContent=t.lang;
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+  const sell=document.querySelector('[name=profile]:checked').value==='sell';
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;e.textContent=sell&&t[k+'Sell']||t[k]});
   const who=data||nda;$('title').textContent=who?t.hello+who.name:t.title;$('intro').textContent=data?t.introIn:nda?t.ndaIntro:t.intro;
   $('nda').hidden=!nda||!!data;if(nda)$('ndaText').textContent=nda[lang];
   $('contact').textContent=contact?t.contact+contact:'';
@@ -277,6 +278,8 @@ function render(){
   }
 }
 $('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
+/* Un vendeur lit des étapes qui correspondent à sa démarche */
+document.querySelectorAll('[name=profile]').forEach(i=>i.onchange=render);
 $('form').onsubmit=async e=>{
   e.preventDefault();const b=$('send');b.disabled=true;b.textContent=T[lang].sending;fail('');
   const body={lang,consent:$('consent').checked,source,profile:document.querySelector('[name=profile]:checked').value};for(const k of['name','instagram','email','phone','budget','timing','project','referral','website'])body[k]=$(k).value;

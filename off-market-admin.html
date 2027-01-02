@@ -21,7 +21,7 @@ h1{font:400 28px 'Cormorant Garamond',serif}
 main{max-width:860px;margin:0 auto;padding:28px 18px 80px}
 h2{font:400 26px 'Cormorant Garamond',serif;margin:34px 0 12px}
 label{display:block;font-size:12px;font-weight:500;margin:14px 0 5px}
-input:not([type=checkbox]),textarea{width:100%;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:0;font:300 16px 'Montserrat',sans-serif}
+input:not([type=checkbox]),textarea,select{width:100%;padding:12px;background:var(--bg3);border:1px solid var(--border);border-radius:0;font:300 16px 'Montserrat',sans-serif}
 textarea{min-height:100px;resize:vertical}
 :focus-visible{outline:2px solid var(--royal);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
@@ -42,6 +42,9 @@ button:disabled{opacity:.5}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .thumbs button{padding:0;border:1px solid var(--border);position:relative}
 .thumbs img{width:96px;height:72px;object-fit:cover;display:block}
+.who{margin-top:16px;padding-top:4px;border-top:1px solid var(--border)}
+.who h3{font-size:13px;font-weight:500;margin-top:14px}
+.who .item{margin:10px 0 0}
 .pub{display:flex;gap:10px;align-items:center;font-size:14px}
 </style>
 </head>
@@ -64,7 +67,10 @@ button:disabled{opacity:.5}
         <div><label for="textFr">Texte français</label><textarea id="textFr" maxlength="4000"></textarea></div>
         <div><label for="textEn">Texte anglais</label><textarea id="textEn" maxlength="4000"></textarea></div>
       </div>
-      <label for="price">Prix (vide = « Prix sur demande »)</label><input id="price" maxlength="60"/>
+      <div class="two">
+        <div><label for="price">Prix (vide = « Prix sur demande »)</label><input id="price" maxlength="60"/></div>
+        <div><label for="band">Tranche de budget (visible de vous seul)</label><select id="band"><option value="">À choisir</option></select></div>
+      </div>
       <label for="legal">Mentions légales (obligatoires si prix : honoraires, DPE/GES, Géorisques…)</label><textarea id="legal" maxlength="1500"></textarea>
       <label for="files">Photos (12 maximum, touchez une photo pour la retirer)</label><input id="files" type="file" accept="image/*" multiple/><div class="thumbs" id="thumbs"></div>
       <label class="pub"><input id="published" type="checkbox"/> Visible par les clients validés</label>
@@ -72,9 +78,11 @@ button:disabled{opacity:.5}
     </form>
   </div>
 </main>
+<script src="/off-market-match.js"></script>
 <script>
-const $=id=>document.getElementById(id),F=['titleFr','titleEn','sector','surface','bedrooms','textFr','textEn','price','legal'];
-let pw='',db={members:[],listings:[]},editing=null,photos=[];const urls=new Map();
+const $=id=>document.getElementById(id),F=['titleFr','titleEn','sector','surface','bedrooms','textFr','textEn','price','band','legal'];
+const M=OffMarketMatch;M.BANDS.forEach(b=>$('band').append(new Option(b)));
+let who=null,pw='',db={members:[],listings:[]},editing=null,photos=[];const urls=new Map();
 async function api(action,{body,raw,query=''}={}){
   const r=await fetch('/api/offmarket?action='+action+query,{method:body||raw?'POST':'GET',body:raw||(body&&JSON.stringify(body)),headers:{Authorization:'Bearer '+pw}});
   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Connexion impossible');return r;
@@ -95,6 +103,29 @@ const visitsOf=m=>(m.visits||[]).map(v=>[db.listings.find(l=>l.id===v.id)?.title
 const STATUS={pending:'À valider',approved:'Accès ouvert',refused:'Refusé'};
 const day=d=>d?new Date(d).toLocaleDateString('fr-FR'):'jamais';
 const member=(m,op)=>async()=>{await api('admin-member',{body:{id:m.id,op}});await load();say(op==='approve'?'Accès ouvert. Copiez le message et envoyez-le au client.':'C’est fait.')};
+/* « Qui prévenir ? » : un client est noté prévenu dès qu'on ouvre ou copie son message, et cela s'annule */
+function notify(m,l){
+  const d=el('div','item'),n=(m.notified||[]).find(x=>x.id===l.id),r=el('div','row'),wa=M.whatsapp(m.phone),txt=M.message(m,location.origin);
+  const note=async(on,t)=>{await api('admin-notified',{body:{id:m.id,listing:l.id,on}});await load();say(t)};
+  const sent='Noté comme prévenu. Si vous n’envoyez pas le message, touchez « Annuler ».';
+  d.append(el('b','',m.name),el('p','dim',[m.budget||'Budget non précisé',TIMING[m.timing]||'calendrier non précisé',!m.nda&&'engagement pas encore signé'].filter(Boolean).join(' · ')));
+  if(n){d.append(el('p','tag approved','Prévenu le '+day(n.at)));r.append(btn('Annuler',()=>note(false,'Annulé : '+m.name+' n’est plus noté comme prévenu.')))}
+  else{
+    if(wa)r.append(btn('WhatsApp',()=>{window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(txt),'_blank','noopener');return note(true,sent)},'main'));
+    r.append(btn('E-mail',()=>{location.href='mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Off-market Megève')+'&body='+encodeURIComponent(txt);return note(true,sent)},wa?'':'main'),
+    btn('Copier le message',async()=>{await navigator.clipboard.writeText(txt);await note(true,'Message copié. '+sent)}));
+  }
+  d.append(r);return d;
+}
+function whoPanel(l){
+  const d=el('div','who');d.id='who';
+  if(!l.band){d.append(el('p','dim','Choisissez d’abord la tranche de budget de ce bien (bouton « Modifier »).'));return d}
+  const{matched,unknown}=M.match(l,db.members);
+  d.append(el('h3','','Acheteurs '+l.band+' ('+matched.length+')'));
+  d.append(...(matched.length?matched.map(m=>notify(m,l)):[el('p','dim','Aucun acheteur validé dans cette tranche pour le moment.')]));
+  if(unknown.length)d.append(el('h3','','Budget non précisé ('+unknown.length+')'),...unknown.map(m=>notify(m,l)));
+  return d;
+}
 function draw(){
   $('links').replaceChildren(...LINKS.map(([n,p])=>{const d=el('div','item');d.append(el('b','',n),el('p','dim',location.origin+p));const r=el('div','row');r.append(btn('Copier le lien',async()=>{await navigator.clipboard.writeText(location.origin+p);say('Lien copié : '+n)}));d.append(r);return d}));
   const by={};db.members.forEach(m=>{const s=SOURCE[m.source]||'Origine inconnue';by[s]=(by[s]||0)+1});
@@ -118,18 +149,18 @@ function draw(){
     d.append(r);return d}):[el('p','dim','Aucune demande pour le moment.')]));
   const ls=[...db.listings].sort((a,b)=>b.createdAt.localeCompare(a.createdAt));
   $('listings').replaceChildren(...(ls.length?ls.map(l=>{
-    const d=el('div','item'),h=el('p');h.append(el('b','',l.titleFr),el('span','tag '+(l.published?'approved':''),l.published?'Visible':'Brouillon'));
+    const d=el('div','item'),h=el('p'),told=db.members.filter(m=>(m.notified||[]).some(x=>x.id===l.id)).length;h.append(el('b','',l.titleFr),el('span','tag '+(l.published?'approved':''),l.published?'Visible':'Brouillon'));
     const n=db.members.filter(m=>m.interests.includes(l.id)).length;
-    d.append(h,el('p','dim',[l.sector,l.photos.length+' photo(s)',n+' intéressé(s)'].filter(Boolean).join(' · ')));
-    const r=el('div','row');r.append(btn('Modifier',()=>edit(l)),btn('Supprimer',async()=>{if(confirm('Supprimer « '+l.titleFr+' » et ses photos ?')){await api('admin-listing-delete',{body:{id:l.id}});if(editing===l.id)edit(null);await load();say('Bien supprimé.')}},'red'));
-    d.append(r);return d}):[el('p','dim','Aucun bien pour le moment.')]));
+    d.append(h,el('p','dim',[l.sector,l.photos.length+' photo(s)',n+' intéressé(s)',l.band,told&&told+' prévenu(s)'].filter(Boolean).join(' · ')));
+    const r=el('div','row');if(l.published)r.append(btn(who===l.id?'Fermer la liste':'Qui prévenir ?',()=>{who=who===l.id?null:l.id;draw()},'main'));r.append(btn('Modifier',()=>edit(l)),btn('Supprimer',async()=>{if(confirm('Supprimer « '+l.titleFr+' » et ses photos ?')){await api('admin-listing-delete',{body:{id:l.id}});if(editing===l.id)edit(null);await load();say('Bien supprimé.')}},'red'));
+    d.append(r);if(l.published&&who===l.id)d.append(whoPanel(l));return d}):[el('p','dim','Aucun bien pour le moment.')]));
 }
 function thumbs(){
   $('thumbs').replaceChildren(...photos.map((id,i)=>{const b=el('button'),im=el('img');b.type='button';b.setAttribute('aria-label','Retirer la photo '+(i+1));im.alt='';b.append(im);
     if(!urls.has(id))urls.set(id,api('admin-photo',{query:'&id='+id}).then(r=>r.blob()).then(x=>URL.createObjectURL(x)));
     urls.get(id).then(u=>im.src=u).catch(()=>{});b.onclick=()=>{photos.splice(i,1);thumbs()};return b}));
 }
-function edit(l){editing=l?l.id:null;photos=l?[...l.photos]:[];F.forEach(k=>$(k).value=l?l[k]:'');$('published').checked=!!l&&l.published;$('ftitle').textContent=l?'Modifier le bien':'Ajouter un bien';$('cancel').hidden=!l;thumbs();if(l)$('ftitle').scrollIntoView()}
+function edit(l){editing=l?l.id:null;photos=l?[...l.photos]:[];F.forEach(k=>$(k).value=l?l[k]||'':'');$('published').checked=!!l&&l.published;$('ftitle').textContent=l?'Modifier le bien':'Ajouter un bien';$('cancel').hidden=!l;thumbs();if(l)$('ftitle').scrollIntoView()}
 /* Réduit la photo et retire ses métadonnées (dont la position GPS) avant l'envoi */
 async function shrink(file){
   const bmp=await createImageBitmap(file),k=Math.min(1,1800/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
@@ -145,7 +176,8 @@ $('files').onchange=async e=>{
 $('form').onsubmit=async e=>{
   e.preventDefault();$('save').disabled=true;
   const body={photos,published:$('published').checked};if(editing)body.id=editing;F.forEach(k=>body[k]=$(k).value);
-  try{await api('admin-listing',{body});edit(null);await load();say(body.published?'Bien enregistré et visible.':'Bien enregistré en brouillon.')}catch(err){say(err.message,true)}
+  const fresh=body.published&&!db.listings.find(l=>l.id===editing)?.published;
+  try{const{listing}=await(await api('admin-listing',{body})).json();if(fresh)who=listing.id;edit(null);await load();if(fresh)$('who')?.scrollIntoView({block:'center'});say(body.published?'Bien enregistré et visible.':'Bien enregistré en brouillon.')}catch(err){say(err.message,true)}
   $('save').disabled=false;
 };
 $('cancel').onclick=()=>edit(null);

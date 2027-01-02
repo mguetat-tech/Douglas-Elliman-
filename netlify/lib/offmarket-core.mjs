@@ -3,6 +3,9 @@ import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypt
 import { AlertError } from './alert.mjs';
 import { NDA } from './nda.mjs';
 
+/* Mêmes tranches que le formulaire client et off-market-match.js (vérifié par un test) */
+export const BANDS = ['1,5 – 3 M€', '3 – 6 M€', '6 – 10 M€', '10 M€ +'];
+
 const MIN_PASSWORD = 12;
 const MAX_PHOTO = 3_000_000;
 const MAX_PHOTOS = 12;
@@ -118,7 +121,8 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
     },
     listings: async ({ member }) => {
       await store.setJSON(`member/${member.id}`, { ...member, lastVisit: new Date(now()).toISOString() });
-      const items = (await all('listing/')).filter((l) => l.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+      const items = (await all('listing/')).filter((l) => l.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+        .map(({ band, ...l }) => l); // la tranche de budget reste interne à l'agence
       return json({ name: member.name, lang: member.lang, interests: member.interests, visits: (member.visits || []).map((v) => v.id), listings: items });
     },
     photo: async ({ url }) => {
@@ -185,6 +189,20 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
       throw new HttpError(400, 'Action inconnue');
     },
 
+    'admin-notified': async ({ body }) => {
+      const m = await getMember(body.id);
+      const listing = checkId(body.listing);
+      let notified = m.notified || [];
+      if (body.on === true) {
+        const l = await read(`listing/${listing}`);
+        if (!l || !l.published) throw new HttpError(404, 'Bien introuvable ou non publié');
+        if (m.status !== 'approved') throw new HttpError(409, 'L’accès de ce client n’est plus ouvert');
+        if (!notified.some((n) => n.id === listing)) notified = [...notified, { id: listing, at: new Date(now()).toISOString() }];
+      } else notified = notified.filter((n) => n.id !== listing);
+      await store.setJSON(`member/${m.id}`, { ...m, notified });
+      return json({ ok: true });
+    },
+
     'admin-listing': async ({ body }) => {
       const old = body.id ? await read(`listing/${checkId(body.id)}`) : null;
       if (body.id && !old) throw new HttpError(404, 'Bien introuvable');
@@ -193,7 +211,7 @@ export function createHandler({ store, adminPassword, contact, alert = null, now
         titleFr: text(body.titleFr, 120), titleEn: text(body.titleEn, 120), sector: text(body.sector, 80),
         surface: text(body.surface, 20), bedrooms: text(body.bedrooms, 10),
         textFr: text(body.textFr, 4000), textEn: text(body.textEn, 4000),
-        price: text(body.price, 60), legal: text(body.legal, 1500), published: body.published === true,
+        price: text(body.price, 60), band: oneOf(body.band, BANDS), legal: text(body.legal, 1500), published: body.published === true,
         photos: (Array.isArray(body.photos) ? body.photos : []).slice(0, MAX_PHOTOS).map(checkId)
       };
       if (!l.titleFr) throw new HttpError(400, 'Le titre français est obligatoire');

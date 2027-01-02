@@ -178,3 +178,34 @@ test('un prix exige les mentions légales ; seules les photos JPEG passent', asy
   assert.equal((await a.call('request', { method: 'GET' })).status, 405);
   assert.equal((await a.call('constructor')).status, 404);
 });
+
+test('tranche de budget validée et jamais transmise au client', async () => {
+  const a = app();
+  const m = await join(a);
+  const mk = async (band) => (await a.call('admin-listing', { auth: PW, body: { titleFr: 'C', published: true, band } })).data.listing;
+  assert.equal((await mk('3 – 6 M€')).band, '3 – 6 M€');
+  assert.equal((await mk('n’importe quoi')).band, '');
+  const { listings } = (await a.call('listings', { auth: m.token })).data;
+  assert.equal(listings.length, 2);
+  for (const l of listings) assert.ok(!('band' in l));
+});
+
+test('client prévenu : noté une fois, annulable, réservé à l’administration', async () => {
+  const a = app();
+  const m = await join(a);
+  const mk = async (b) => (await a.call('admin-listing', { auth: PW, body: b })).data.listing;
+  const l = await mk({ titleFr: 'A', published: true }), draft = await mk({ titleFr: 'B' });
+  const note = (listing, on, auth = PW) => a.call('admin-notified', { auth, body: { id: m.id, listing, on } });
+  const notified = async () => (await a.call('admin-data', { auth: PW })).data.members[0].notified;
+  assert.equal((await note(l.id, true, m.token)).status, 401);
+  assert.equal((await note(draft.id, true)).status, 404);
+  assert.equal((await note(l.id, true)).status, 200);
+  a.skip(60_000);
+  await note(l.id, true);
+  assert.deepEqual(await notified(), [{ id: l.id, at: '2026-12-27T10:00:00.000Z' }]);
+  assert.ok(!('notified' in (await a.call('listings', { auth: m.token })).data));
+  await note(l.id, false);
+  assert.deepEqual(await notified(), []);
+  await a.call('admin-member', { auth: PW, body: { id: m.id, op: 'refuse' } });
+  assert.equal((await note(l.id, true)).status, 409);
+});

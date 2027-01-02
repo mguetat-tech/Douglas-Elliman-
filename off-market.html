@@ -77,6 +77,39 @@ footer{background:#0A0F24;color:#E9E6DE;text-align:center;padding:34px 20px 40px
 footer b{display:block;font:300 20px/1.3 'Cormorant Garamond',serif;letter-spacing:3px;text-transform:uppercase}
 .btn.alt{background:#fff;color:var(--navy);box-shadow:none}
 .btn.alt.done{background:#f0f7f2;color:var(--green)}
+/* Espace privé : en-tête court, catalogue, fiche et photos plein écran */
+.in-space .hero{padding:6px 20px 30px}
+.in-space .hero .mono,.in-space .hero .by,.in-space .ridge,.in-detail .hero{display:none}
+.in-space h1{font-size:clamp(30px,7vw,44px);margin-top:8px}
+.in-space .hero p:not(.eyebrow){margin-top:8px;font-size:13px}
+.in-space main{padding-top:28px}.in-detail main{padding-top:8px}.in-space .grid{margin-top:0}
+.open{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cover{position:relative;aspect-ratio:4/3;background:#E9E3D7;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+@media(hover:hover){.open:hover .cover img{transform:scale(1.03)}}
+.count{position:absolute;right:12px;bottom:12px;padding:5px 10px;background:rgba(10,15,36,.72);color:#fff;font-size:11px;font-weight:500;line-height:1.4;pointer-events:none}
+.mark{position:absolute;left:12px;bottom:12px;max-width:65%;color:#fff;font-size:11px;line-height:1.4;text-shadow:0 1px 4px #000,0 0 2px #000;pointer-events:none;overflow-wrap:anywhere}
+.more{display:block;margin-top:6px;padding-top:16px;border-top:1px solid var(--border);color:var(--navy);font-size:13px;font-weight:500}
+.back{background:none;border:0;padding:12px 0;min-height:44px;color:var(--navy);font:500 13px 'Montserrat',sans-serif;cursor:pointer}
+#detail .gal{position:relative;margin:8px -20px 0}
+#detail .shots{background:#E9E3D7}
+.shots{scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
+.shots button{width:100%;height:100%;flex:none;padding:0;border:0;background:none;scroll-snap-align:start;cursor:zoom-in}
+.sheet{padding-top:28px}.sheet h2:focus{outline:none}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));margin:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.figs div{padding:14px 0}.figs dt{font-size:12px;color:var(--dim)}.figs dd{font:400 24px/1.3 'Cormorant Garamond',serif}
+.sheet .desc{font-size:15px;max-width:65ch}.sheet .legal{margin-top:26px;max-width:75ch}
+.acts{display:grid;gap:10px;margin-top:28px}.acts .small{margin-top:6px;text-align:center}.acts a{color:var(--navy)}
+@media(min-width:900px){#detail .gal{margin:8px 0 0}#detail .shots{aspect-ratio:16/9}.sheet{display:grid;grid-template-columns:1fr 320px;gap:0 56px}.acts{align-content:start;margin-top:0}}
+#viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:#0A0F24;color:#fff}
+#viewer .shots{height:100%;aspect-ratio:auto;background:none}
+#viewer img{object-fit:contain;touch-action:pan-x pinch-zoom}
+#viewer .mark,#viewer .count{bottom:max(20px,env(safe-area-inset-bottom))}
+#viewer button{position:absolute;z-index:1;min-width:48px;min-height:48px;padding:0 14px;background:rgba(10,15,36,.72);color:#fff;border:0;font:500 13px 'Montserrat',sans-serif;cursor:pointer}
+#close{top:max(12px,env(safe-area-inset-top));right:12px}#prev{left:12px;top:50%}#next{right:12px;top:50%}
+#viewer :focus-visible{outline-color:#fff}
+@media(hover:none){#prev,#next{display:none}}
+@media(prefers-reduced-motion:reduce){.cover img{transition:none}}
 #ndaText{white-space:pre-line;margin-top:16px;padding:20px;background:var(--bg2);border:1px solid var(--border)}
 </style>
 </head>
@@ -127,8 +160,10 @@ footer b{display:block;font:300 20px/1.3 'Cormorant Garamond',serif;letter-spaci
     <p class="small" data-t="ndaKeep"></p>
   </form>
   <section id="space" hidden><p id="empty" class="center" data-t="empty" hidden></p><div class="grid" id="grid"></div></section>
+  <article id="detail" hidden></article>
 </main>
 <footer><svg class="mono" viewBox="54 47 1092 1092" aria-hidden="true"><circle cx="600" cy="593" r="515" fill="none" stroke="currentColor" stroke-width="54"/><path fill="currentColor" fill-rule="evenodd" d="M555 173.4A422 422 0 0 0 555 1012.6ZM462 292.1V893.9A331 331 0 0 1 462 292.1ZM645 173.4A422 422 0 0 1 1018.3 537H926.2A331 331 0 0 0 739 292.6V537H865V632H739V893.4A331 331 0 0 0 928.7 632H1020.2A422 422 0 0 1 645 1012.6Z"/></svg><b>Douglas Elliman</b><span data-t="foot"></span></footer>
+<dialog id="viewer"><button id="close" type="button"></button><button id="prev" type="button">‹</button><div class="shots" id="full"></div><button id="next" type="button">›</button><span class="mark"></span><span class="count"></span></dialog>
 <script>
 const T={
 fr:{lang:'EN',eyebrow:'Cercle privé',foot:'Megève · Sur invitation uniquement',title:'Off-market Megève',intro:'Des biens confidentiels à Megève et dans les Alpes, présentés sur invitation uniquement.',hello:'Bienvenue, ',introIn:'Votre sélection confidentielle. Merci de ne pas partager ce lien personnel.',
@@ -140,7 +175,7 @@ consent:'J’accepte que Douglas Elliman Megève utilise ces informations pour �
 privacy:'Seule l’agence consulte ces informations, ainsi que la date de votre dernière visite, les biens qui vous intéressent et la page d’où vous venez. Vous pouvez demander leur suppression à tout moment.',contact:'Contact : ',
 thanks:'Votre demande est bien reçue',thanks2:'Nous l’étudions personnellement et revenons vers vous avec votre accès.',empty:'Aucun bien n’est présenté en ce moment. Les prochains apparaîtront ici.',
 ndaTitle:'Engagement de confidentialité',ndaIntro:'Avant de découvrir les biens, merci de lire et de signer cet engagement.',ndaName:'Votre nom complet, valant signature',ndaOk:'J’ai lu cet engagement et je l’accepte.',ndaSend:'Signer et découvrir les biens',ndaKeep:'Votre nom, la date et le texte signé sont conservés par l’agence comme preuve de cet engagement.',
-rooms:'chambres',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
+rooms:'chambres',see:'Découvrir ce bien',back:'‹ Tous les biens',close:'Fermer',prev:'Photo précédente',next:'Photo suivante',enlarge:'Agrandir la photo ',size:'Surface',beds:'Chambres',conf:'Confidentiel · ',write:'Une question ? ',one:' photo',many:' photos',preview:'Aperçu client',onreq:'Prix sur demande',want:'Ce bien m’intéresse',wanted:'Intérêt transmis à l’agence',photo:'Photo ',bad:'Ce lien n’est plus valide. Vous pouvez demander un nouvel accès ci-dessous.',net:'Connexion impossible. Réessayez dans un instant.'},
 en:{lang:'FR',eyebrow:'Private circle',foot:'Megève · By invitation only',title:'Off-market Megève',intro:'Confidential properties in Megève and the Alps, shown by invitation only.',hello:'Welcome, ',introIn:'Your confidential selection. Please keep this personal link to yourself.',
 name:'Full name',insta:'Instagram account (optional)',email:'Email',phone:'Phone (optional)',budget:'Budget or property value',budget0:'Not specified',project:'A few words about your project (optional)',
 profile:'Your project',buy:'Buy',sell:'Sell',both:'Both',timing:'Timing',tnow:'Right now',t6m:'Within 6 months',tlater:'Later',referral:'Referred by (optional)',
@@ -150,12 +185,15 @@ consent:'I agree that Douglas Elliman Megève may use this information to review
 privacy:'Only the agency sees this information, along with the date of your last visit, the properties you like and the page you came from. You can ask for it to be deleted at any time.',contact:'Contact: ',
 thanks:'We have received your request',thanks2:'We review each one personally and will come back to you with your access.',empty:'No property is being shown right now. New ones will appear here.',
 ndaTitle:'Confidentiality undertaking',ndaIntro:'Before viewing the properties, please read and sign this undertaking.',ndaName:'Your full name, as your signature',ndaOk:'I have read this undertaking and I accept it.',ndaSend:'Sign and view the properties',ndaKeep:'Your name, the date and the signed text are kept by the agency as proof of this undertaking.',
-rooms:'bedrooms',onreq:'Price on request',want:'I am interested',wanted:'The agency has been told',photo:'Photo ',bad:'This link is no longer valid. You can request new access below.',net:'Connection failed. Please try again in a moment.'}};
+rooms:'bedrooms',see:'View this property',back:'‹ All properties',close:'Close',prev:'Previous photo',next:'Next photo',enlarge:'Enlarge photo ',size:'Living area',beds:'Bedrooms',conf:'Confidential · ',write:'Any questions? ',one:' photo',many:' photos',preview:'Client preview',onreq:'Price on request',want:'I am interested',wanted:'The agency has been told',photo:'Photo ',bad:'This link is no longer valid. You can request new access below.',net:'Connection failed. Please try again in a moment.'}};
 const $=id=>document.getElementById(id);
 let lang=(navigator.language||'fr').startsWith('fr')?'fr':'en',data=null,nda=null,contact='',errKey='',errText='';
 const token=new URLSearchParams(location.hash.slice(1)).get('t');
 const source=new URLSearchParams(location.search).get('s')||'';
 const photos=new Map();
+/* Aperçu depuis l'administration : mêmes écrans que le client, aucune donnée envoyée */
+const preview=new URLSearchParams(location.search).has('apercu')&&parent!==window;
+let current=null,viewing=null,listScroll=0;
 async function api(action,{body,query=''}={}){
   const r=await fetch('/api/offmarket?action='+action+query,{method:body?'POST':'GET',body:body&&JSON.stringify(body),headers:token?{Authorization:'Bearer '+token}:{}});
   if(!r.ok){const e=new Error((await r.json().catch(()=>({}))).error||'');e.status=r.status;throw e}
@@ -163,20 +201,65 @@ async function api(action,{body,query=''}={}){
 }
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
 function photo(id){if(!photos.has(id))photos.set(id,api('photo',{query:'&id='+id}).then(r=>r.blob()).then(b=>URL.createObjectURL(b)));return photos.get(id)}
+const loc=(l,k)=>(lang==='en'&&l[k+'En'])||l[k+'Fr'];
+function image(id,alt){const im=el('img');im.alt=alt;im.draggable=false;photo(id).then(u=>im.src=u).catch(()=>im.remove());return im}
+/* Les photos d'une galerie ne sont téléchargées qu'à l'approche */
+function strip(box,l,make){
+  const see=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;see.unobserve(e.target);e.target.append(image(l.photos[e.target.dataset.i],T[lang].photo+(+e.target.dataset.i+1)+' – '+loc(l,'title')))}),{root:box,rootMargin:'0px 100%'});
+  box.replaceChildren(...l.photos.map((id,i)=>{const c=make(i);c.dataset.i=i;see.observe(c);return c}));
+}
+const at=box=>Math.round(box.scrollLeft/(box.clientWidth||1));
+function counter(box,out,n){const f=()=>out.textContent=(at(box)+1)+' / '+n;box.onscroll=f;out.textContent='1 / '+n}
 function card(l){
-  const t=T[lang],c=el('article','card'),title=(lang==='en'&&l.titleEn)||l.titleFr;
-  if(l.photos.length){const s=el('div','shots');s.tabIndex=0;l.photos.forEach((id,i)=>{const im=el('img');im.alt=t.photo+(i+1)+' – '+title;photo(id).then(u=>im.src=u).catch(()=>im.remove());s.append(im)});c.append(s)}
-  const b=el('div','in');b.append(el('h2','',title));
+  const t=T[lang],c=el('article','card'),o=el('button','open'),n=l.photos.length;o.type='button';
+  if(n){const s=el('div','cover');s.append(image(l.photos[0],''),el('span','count',n+(n>1?t.many:t.one)));o.append(s)}
+  const b=el('div','in');b.append(el('h2','',loc(l,'title')));
   const facts=[l.sector,l.surface&&l.surface+' m²',l.bedrooms&&l.bedrooms+' '+t.rooms].filter(Boolean).join(' · ');
   if(facts)b.append(el('p','facts',facts));
-  b.append(el('p','desc',(lang==='en'&&l.textEn)||l.textFr),el('p','price',l.price||t.onreq));
-  if(l.legal)b.append(el('p','legal',l.legal));
-  const done=data.interests.includes(l.id),btn=el('button','btn'+(done?' done':''),done?t.wanted:t.want);btn.disabled=done;
-  btn.onclick=async()=>{btn.disabled=true;try{await api('interest',{body:{id:l.id}});data.interests.push(l.id);fail('');render()}catch{btn.disabled=false;fail('net')}};
-  const asked=data.visits.includes(l.id),v=el('button','btn alt'+(asked?' done':''),asked?t.visited:t.visit);v.disabled=asked;
-  v.onclick=async()=>{v.disabled=true;try{await api('visit',{body:{id:l.id}});data.visits.push(l.id);fail('');render()}catch{v.disabled=false;fail('net')}};
-  b.append(btn,v);c.append(b);return c;
+  b.append(el('p','',l.price||t.onreq),el('span','more',t.see));
+  o.append(b);o.onclick=()=>{listScroll=scrollY;go({b:l.id})};c.append(o);return c;
 }
+function action(l,list,name,cls,ask,ok){
+  const done=list.includes(l.id),b=el('button','btn '+cls+(done?' done':''),done?ok:ask);b.type='button';b.disabled=done;
+  b.onclick=async()=>{b.disabled=true;try{if(!preview)await api(name,{body:{id:l.id}});list.push(l.id);fail('');const keep=$('detail').querySelector('.shots');const x=keep?keep.scrollLeft:0;render();const s=$('detail').querySelector('.shots');if(s)s.scrollLeft=x}catch{b.disabled=false;fail('net');$('error').scrollIntoView({block:'center'})}};
+  return b;
+}
+function detail(l){
+  const t=T[lang],d=$('detail'),back=el('button','back',preview?t.preview:t.back),out=[back],n=l.photos.length;
+  back.type='button';back.disabled=preview;back.onclick=()=>history.back();
+  let box;
+  if(n){const g=el('div','gal'),c=el('span','count');box=el('div','shots');g.append(box,el('span','mark',t.conf+data.name),c);counter(box,c,n);out.push(g)}
+  const s=el('div','sheet'),main=el('div'),h=el('h2','',loc(l,'title')),f=el('dl','figs'),acts=el('div','acts');h.tabIndex=-1;main.append(h);
+  if(l.sector)main.append(el('p','facts',l.sector));
+  for(const[k,v]of[[t.size,l.surface&&l.surface+' m²'],[t.beds,l.bedrooms]])if(v){const x=el('div');x.append(el('dt','',k),el('dd','',v));f.append(x)}
+  if(f.children.length)main.append(f);
+  main.append(el('p','desc',loc(l,'text')));
+  acts.append(el('p','price',l.price||t.onreq),action(l,data.visits,'visit','',t.visit,t.visited),action(l,data.interests,'interest','alt',t.want,t.wanted));
+  if(data.contact){const q=el('p','small',t.write);const m=data.contact.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);if(m){const w=el('a','',data.contact);w.href='mailto:'+m[0]+'?subject='+encodeURIComponent(loc(l,'title'));q.append(w)}else q.append(data.contact);acts.append(q)}
+  s.append(main,acts);if(l.legal)s.append(el('p','legal',l.legal));out.push(s);d.replaceChildren(...out);
+  if(box)strip(box,l,i=>{const b=el('button');b.type='button';b.setAttribute('aria-label',t.enlarge+(i+1));b.onclick=()=>go({b:l.id,v:i});return b});
+}
+/* Le bouton retour du téléphone ferme la photo, puis la fiche */
+function go(state){if(!preview)history.pushState(state,'');show(state)}
+function show(state){
+  const l=state&&data&&data.listings.find(x=>x.id===state.b),was=current,v=$('viewer');
+  current=l?l.id:null;viewing=l&&l.photos[state.v]?state.v:null;
+  if(viewing===null&&v.open)v.close();
+  if(current!==was){fail('');render();if(current){scrollTo(0,0);$('detail').querySelector('h2').focus({preventScroll:true})}else scrollTo(0,listScroll)}
+  if(viewing!==null){
+    const t=T[lang],f=$('full');$('close').textContent=t.close;$('prev').setAttribute('aria-label',t.prev);$('next').setAttribute('aria-label',t.next);
+    v.setAttribute('aria-label',loc(l,'title'));v.querySelector('.mark').textContent=t.conf+data.name;
+    if(!v.open)v.showModal();
+    strip(f,l,()=>{const c=el('div');c.style.cssText='width:100%;height:100%;flex:none;scroll-snap-align:start';return c});
+    counter(f,v.querySelector('.count'),l.photos.length);f.scrollLeft=viewing*f.clientWidth;
+  }
+}
+addEventListener('popstate',e=>{if(data)show(e.state)});
+const quit=()=>preview?show({b:current}):history.back();
+const step=n=>$('full').scrollBy({left:n*$('full').clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('close').onclick=quit;$('viewer').addEventListener('cancel',e=>{e.preventDefault();quit()});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('viewer').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};
 function fail(key,txt=''){errKey=key;errText=txt;$('error').hidden=!key&&!txt;$('error').textContent=txt||(key?T[lang][key]:'')}
 function render(){
   const t=T[lang];document.documentElement.lang=lang;$('lang').textContent=t.lang;
@@ -185,7 +268,11 @@ function render(){
   $('nda').hidden=!nda||!!data;if(nda)$('ndaText').textContent=nda[lang];
   $('contact').textContent=contact?t.contact+contact:'';
   if(errKey)$('error').textContent=t[errKey];
-  if(data){$('main').className='wide';$('space').hidden=false;$('empty').hidden=data.listings.length>0;$('grid').replaceChildren(...data.listings.map(card))}
+  if(data){
+    const l=data.listings.find(x=>x.id===current);document.body.className='in-space'+(l?' in-detail':'');
+    $('main').className='wide';$('space').hidden=!!l;$('detail').hidden=!l;$('empty').hidden=data.listings.length>0;
+    if(l)detail(l);else $('grid').replaceChildren(...data.listings.map(card));
+  }
 }
 $('lang').onclick=()=>{lang=lang==='fr'?'en':'fr';render()};
 $('form').onsubmit=async e=>{
@@ -195,7 +282,7 @@ $('form').onsubmit=async e=>{
   catch(err){err.status&&err.status<500&&lang==='fr'?fail('',err.message):fail('net')}
   b.disabled=false;b.textContent=T[lang].send;
 };
-async function open(){data=await(await api('listings')).json();fail('');render();scrollTo(0,0)}
+async function open(){data=await(await api('listings')).json();fail('');render();scrollTo(0,0);if(history.state)show(history.state)}
 $('nda').onsubmit=async e=>{
   e.preventDefault();const b=$('ndaSend');b.disabled=true;fail('');
   try{await api('sign',{body:{version:nda.version,name:$('ndaName').value,accept:$('ndaOk').checked,lang}});await open()}
@@ -204,6 +291,14 @@ $('nda').onsubmit=async e=>{
 };
 (async()=>{
   render();
+  if(preview){
+    addEventListener('message',e=>{
+      if(e.origin!==location.origin||e.source!==parent||!e.data||!e.data.listing)return;
+      const m=e.data;photos.clear();for(const[id,u]of Object.entries(m.photos))photos.set(id,Promise.resolve(u));
+      data={name:m.name,interests:[],visits:[],contact:m.contact,listings:[m.listing]};current=m.listing.id;render();
+    });
+    return parent.postMessage('apercu-pret',location.origin);
+  }
   if(token){
     try{nda=await(await api('nda')).json();lang=nda.lang;if(nda.signed)return await open();return render()}
     catch(err){if(err.status!==401)return fail('net');fail('bad')}
